@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang = "en">
+	<head>
+		<title> Island Spice SS </title>
+
+		<meta charset = "UTF-8" />
+		<meta name = "author" content = "Rebecca Chan" /> <!--date of creation; Tuesday, December 1, 2026-->
+		<meta name = "viewport" content = "width=device-width,initial-scale=1,shrink-to-fit=no" />
+
+		<!--browser icon-->
+		<link 	rel = "icon" 
+      			href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌴</text></svg>' />
+
+      	<!--custom css-->
+		<link rel = "stylesheet" href = "css/style.css" />
+
+		<!--font awesome link-->
+        <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+        <!--google fonts: Lato for body and Playfair display for titles-->
+        <link rel = "preconnect" href = "https://fonts.googleapis.com" />
+		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin />
+		<link href = "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel = "stylesheet" />
+		<link href = "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel = "stylesheet" />
+
+		<noscript>
+			<style>
+				.reveal 
+				{ 
+					opacity: 1; 
+					translate: none; 
+				}
+			</style>
+		</noscript>
+	</head>
+
+	<body>
+
+		<!--header stripe-->
+		<div class = "header-stripe" id = "header-stripe" role = "region" aria-label = "Announcements">
+			<div class = "container">
+
+				<!--rotating announcements (add data-until to hide a message after a date; keep +02:00 for Juba)-->
+				<div class = "stripe-rotator" aria-live = "polite">
+					<p class = "stripe-msg is-active">
+						<i class = "fas fa-music stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> R&amp;B Brunch every Sunday </span>
+						<a href = "contact.html" class = "stripe-cta"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+					<p class = "stripe-msg" data-until = "2026-12-25T00:00:00+02:00">
+						<i class = "fas fa-champagne-glasses stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec, 6 pm </span>
+						<a href = "events.html?christmas-eve" class = "stripe-cta"> Get tickets <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+					<p class = "stripe-msg">
+						<i class = "fas fa-bag-shopping stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Order in </span>
+						<a href = "tel:+211922177153" class = "stripe-cta"> +211 922 177 153 </a>
+					</p>
+				</div>
+				<!--rotating announcements end-->
+
+				<!--controls & socials-->
+				<div class = "stripe-end">
+					<button type = "button" class = "stripe-pause" aria-pressed = "false" aria-label = "Pause announcements" hidden>
+						<i class = "fas fa-pause" aria-hidden = "true"></i>
+					</button>
+
+					<div class = "stripe-social">
+						<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+						<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
+						<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+					</div>
+				</div>
+				<!--controls & socials end-->
+
+			</div>
+		</div>
+		<!--header stripe end-->
+
+		<!--header-->
+		<header id = "site-header">
+			<div class = "container">
+				<!--hamburger-->
+				<input type = "checkbox" id = "check" />
+				<label for = "check" class = "checkbtn" aria-label = "Toggle menu">
+					<i class = "fas fa-bars checkbtn-icon" id = "checkbtn-icon"></i>
+				</label>
+				<!--hamburger end-->
+
+				<!--logo-->
+				<a href = "index.html" class = "logo">
+					<img src = "images/logo-white.png" alt = "Island Spice SS" />
+				</a>
+				<!--logo end-->
+
+				<!--nav-->
+				<nav class = "main-nav" id = "main-nav" aria-label = "Main">
+					<a href = "index.html"> Home </a>
+					<a href = "menu.html" class = "active"> Menu </a>
+					<a href = "events.html"> Events </a>
+					<a href = "about.html"> About Us </a>
+					<a href = "contact.html" class = "nav-cta"> Talk to Us </a>
+				</nav>
+				<!--nav end-->
+
+				<!--overlay (closes the mobile menu when tapped)-->
+				<label for = "check" class = "nav-overlay"></label>
+			</div>
+		</header>
+		<!--header end-->
+
+		<!--page intro-->
+		<section class = "page-intro page-intro--menu">
+			<!--decorative plate (cut-out png), spins slowly on the right-->
+			<img class = "page-intro-plate" src = "images/food.png" alt = "" aria-hidden = "true" width = "800" height = "800" />
+
+			<div class = "container">
+				<nav class = "breadcrumb" aria-label = "Breadcrumb">
+					<ol>
+						<li> <a href = "index.html"> Island Spice </a> </li>
+						<li aria-current = "page"> Menu </li>
+					</ol>
+				</nav>
+
+				<h1 class = "page-title"> Our Menu </h1>
+
+				<p class = "page-lede"> Caribbean and international dishes, coffee, cocktails and more. <br/> Dine in with us, or call <a href = "tel:+211922177153"> +211 922 177 153 </a> to order. </p>
+
+				<!--jump links to each catalogue on this page-->
+				<nav class = "menu-jump" aria-label = "Menu sections">
+					<span class = "menu-jump-label"> Jump to </span>
+					<ul class = "menu-jump-list">
+						<li> <a href = "#breakfast"> <i class = "fas fa-mug-hot" aria-hidden = "true"></i> Breakfast </a> </li>
+						<li> <a href = "#lunch-and-dinner"> <i class = "fas fa-utensils" aria-hidden = "true"></i> Lunch &amp; Dinner </a> </li>
+						<li> <a href = "#dessert"> <i class = "fas fa-ice-cream" aria-hidden = "true"></i> Dessert </a> </li>
+						<li> <a href = "#drinks"> <i class = "fas fa-mug-saucer" aria-hidden = "true"></i> Drinks </a> </li>
+						<li> <a href = "#alcoholic"> <i class = "fas fa-wine-glass" aria-hidden = "true"></i> Alcoholic drinks </a> </li>
+					</ul>
+				</nav>
+			</div>
+		</section>
+		<!--page intro end-->
+
+		<!--food menu-->
+		<section class = "food-menu" id = "food-menu">
+			<div class = "container">
+
+				<p class = "food-menu-note reveal"> <i class = "fas fa-circle-info" aria-hidden = "true"></i> All prices are in US dollars (USD). </p>
+
+				<!--breakfast-->
+				<div class = "catalogue" id = "breakfast">
+					<header class = "catalogue-head reveal">
+						<span class = "catalogue-icon" aria-hidden = "true"> <i class = "fas fa-mug-hot"></i> </span>
+						<h2 class = "catalogue-title"> Breakfast </h2>
+						<p class = "catalogue-blurb"> Eggs, toast, hot drinks and bites to start the day. </p>
+					</header>
+
+					<ul class = "dish-list">
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/toast.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Toast </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/omelette.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Omelette </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/bacon.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Bacon </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/cereal.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Cereal </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/milk.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Milk </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/coffee.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Coffee </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/tea.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Tea </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/hot-chocolate.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Hot chocolate </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/muffins.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Muffins </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/boiled-eggs.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Boiled eggs </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/scrambled-eggs.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Scrambled eggs </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/sausages.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Sausages </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/breakfast/samosas.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Samosas </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+					</ul>
+				</div>
+				<!--breakfast end-->
+
+				<!--lunch and dinner-->
+				<div class = "catalogue" id = "lunch-and-dinner">
+					<header class = "catalogue-head reveal">
+						<span class = "catalogue-icon" aria-hidden = "true"> <i class = "fas fa-utensils"></i> </span>
+						<h2 class = "catalogue-title"> Lunch &amp; Dinner </h2>
+						<p class = "catalogue-blurb"> Curries, grills, burgers and pizza. </p>
+					</header>
+
+					<ul class = "dish-list">
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/lunch-and-dinner/chicken-curry.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Chicken curry </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/lunch-and-dinner/grilled-chicken.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Grilled chicken </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/lunch-and-dinner/grilled-beef.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Grilled beef </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/lunch-and-dinner/burger.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Burgers </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/lunch-and-dinner/pizza.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Pizzas </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+					</ul>
+				</div>
+				<!--lunch and dinner end-->
+
+				<!--dessert-->
+				<div class = "catalogue" id = "dessert">
+					<header class = "catalogue-head reveal">
+						<span class = "catalogue-icon" aria-hidden = "true"> <i class = "fas fa-ice-cream"></i> </span>
+						<h2 class = "catalogue-title"> Dessert </h2>
+						<p class = "catalogue-blurb"> Something sweet to finish. </p>
+					</header>
+
+					<ul class = "dish-list">
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/dessert/cake.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Cake </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/dessert/fruit-salad.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Fruit salad </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/dessert/cookies.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Cookies </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+						<li class = "dish-row reveal">
+							<img class = "dish-thumb" src = "images/dessert/pie.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+							<h3 class = "dish-name"> Pies </h3>
+							<span class = "dish-leader" aria-hidden = "true"></span>
+							<span class = "dish-price"> $0.00 </span>
+						</li>
+					</ul>
+				</div>
+				<!--dessert end-->
+
+			</div>
+		</section>
+		<!--food menu end-->
+
+		<!--drinks menu-->
+		<section class = "drinks-menu" id = "drinks-menu">
+			<div class = "container">
+
+				<!--non alcoholic drinks-->
+				<div class = "catalogue" id = "drinks">
+					<header class = "catalogue-head reveal">
+						<span class = "catalogue-icon" aria-hidden = "true"> <i class = "fas fa-glass-water"></i> </span>
+						<h2 class = "catalogue-title"> Drinks </h2>
+						<p class = "catalogue-blurb"> Non-alcoholic: water, sodas, juices, coffee, mocktails and shakes. </p>
+						<ul class = "catalogue-links" aria-label = "Drinks types">
+							<li><a href = "#water"> Water </a></li>
+							<li><a href = "#sodas"> Sodas </a></li>
+							<li><a href = "#juices"> Juices </a></li>
+							<li><a href = "#hot-beverages"> Hot Beverages </a></li>
+							<li><a href = "#energy-drinks"> Energy Drinks </a></li>
+							<li><a href = "#mocktails"> Mocktails </a></li>
+							<li><a href = "#dairy-and-blended"> Dairy &amp; Blended </a></li>
+						</ul>
+					</header>
+
+					<div class = "drink-types">
+						<div class = "drink-type" id = "water">
+							<h3 class = "drink-type-title reveal"> Water </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/water/still-water.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Still Water </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/water/sparkling-water.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Sparkling Water </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "sodas">
+							<h3 class = "drink-type-title reveal"> Sodas </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/coca-cola.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Coca-Cola </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/fanta-orange.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Fanta Orange </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/sprite.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Sprite </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/krest.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Krest </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/stoney.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Stoney </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/tonic-water.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Tonic Water </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "juices">
+							<h3 class = "drink-type-title reveal"> Juices </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/juices/orange.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Orange Juice </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/juices/mango.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Mango Juice </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/juices/pineapple.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Pineapple Juice </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/juices/avacado.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Avocado Juice </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/juices/lemonade.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Lemonade </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "hot-beverages">
+							<h3 class = "drink-type-title reveal"> Hot Beverages </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/hot-beverages/coffee.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Coffee </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/hot-beverages/tea.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Tea </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/hot-beverages/hot-chocolate.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Hot Chocolate </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "energy-drinks">
+							<h3 class = "drink-type-title reveal"> Energy Drinks </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/energy-drinks/red-bull.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Red Bull </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/energy-drinks/monster.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Monster </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/energy-drinks/shark.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Shark </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "mocktails">
+							<h3 class = "drink-type-title reveal"> Mocktails </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/mocktails/virgin-mojito.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Virgin Mojito </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/mocktails/pina-colada.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Virgin Pi&ntilde;a Colada </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/mocktails/virgin-mary.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Virgin Mary </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "dairy-and-blended">
+							<h3 class = "drink-type-title reveal"> Dairy &amp; Blended </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/dairy-and-blended/chocolate-milkshake.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Chocolate Milkshake </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/dairy-and-blended/vanilla-milkshake.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Vanilla Milkshake </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/non-alcoholic/dairy-and-blended/strawberry-banana-smoothie.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Strawberry Banana Smoothie </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<!--alcoholic drinks-->
+				<div class = "catalogue" id = "alcoholic">
+					<header class = "catalogue-head reveal">
+						<span class = "catalogue-icon" aria-hidden = "true"> <i class = "fas fa-wine-glass"></i> </span>
+						<h2 class = "catalogue-title"> Alcoholic Drinks </h2>
+						<p class = "catalogue-blurb"> Beers, wines, spirits and cocktails from the bar. </p>
+						<p class = "catalogue-warning"> <i class = "fas fa-circle-exclamation" aria-hidden = "true"></i> Please drink responsibly </p>
+						<ul class = "catalogue-links" aria-label = "Alcoholic Drinks types">
+							<li><a href = "#beers-and-ciders"> Beers &amp; Ciders </a></li>
+							<li><a href = "#wines"> Wines </a></li>
+							<li><a href = "#spirits-and-liquor"> Spirits &amp; Liquor </a></li>
+							<li><a href = "#cocktails"> Cocktails </a></li>
+						</ul>
+					</header>
+
+					<div class = "drink-types">
+						<div class = "drink-type" id = "beers-and-ciders">
+							<h3 class = "drink-type-title reveal"> Beers &amp; Ciders </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/tusker-lager.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Tusker Lager </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/tusker-lite.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Tusker Lite </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/tusker-cider.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Tusker Cider </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/white-cap.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> White Cap </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/guinness.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Guinness </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/heineken.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Heineken </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/hunters-gold.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Hunter's Gold </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/savanna-dry.jpeg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Savanna Dry </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "wines">
+							<h3 class = "drink-type-title reveal"> Wines </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/wines/cabernet-sauvignon.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Cabernet Sauvignon </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/wines/merlot-red.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Merlot </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/wines/four-cousins-red.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Four Cousins Sweet Red </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/wines/nederburg.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Nederburg </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/wines/uneori-moscato-rose.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Uneori Moscato Ros&eacute; </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "spirits-and-liquor">
+							<h3 class = "drink-type-title reveal"> Spirits &amp; Liquor </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/jack-daniels.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Jack Daniel's </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/hennessy.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Hennessy </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/bacardi.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Bacardi </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/gordons.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Gordon's Gin </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/grey-goose.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Grey Goose </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/don-julio.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Don Julio </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+
+						<div class = "drink-type" id = "cocktails">
+							<h3 class = "drink-type-title reveal"> Cocktails </h3>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/cocktails/margarita.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Margarita </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/cocktails/martini.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Martini </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/cocktails/negroni.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Negroni </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+								<li class = "dish-row reveal">
+									<img class = "dish-thumb" src = "images/drinks/alcoholic/cocktails/tequila-sunrise.jpg" alt = "" loading = "lazy" width = "88" height = "88" />
+									<h4 class = "dish-name"> Tequila Sunrise </h4>
+									<span class = "dish-leader" aria-hidden = "true"></span>
+									<span class = "dish-price"> $0.00 </span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</section>
+		<!--drinks menu end-->
+		
+		<!--footer-->
+		<footer class = "ft" id = "site-footer">
+
+			<!--call to action band-->
+			<div class = "ft-cta">
+				<div class = "container">
+					<h2 class = "ft-cta-title"> Good food, great drinks and amazing music in Juba. </h2>
+					<div class = "ft-cta-actions">
+						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+						<a href = "https://wa.me/211927053537" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+					</div>
+				</div>
+			</div>
+			<!--call to action band end-->
+
+			<!--main footer-->
+			<div class = "ft-main">
+				<div class = "container">
+
+					<!--brand-->
+					<div class = "ft-brand">
+						<a href = "index.html" class = "ft-logo" aria-label = "Island Spice SS home">
+							<img src = "images/logo-white.png" alt = "Island Spice SS" loading = "lazy" />
+						</a>
+						<p class = "ft-about"> A Jamaican-inspired restaurant and social lounge serving Caribbean and international dishes, coffee, cocktails and nightlife. </p>
+
+						<div class = "ft-social">
+							<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
+							<a href = "https://www.facebook.com/Islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "Facebook"> <i class = "fab fa-facebook-f" aria-hidden = "true"></i> </a>
+							<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+							<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+						</div>
+					</div>
+					<!--brand end-->
+
+					<!--explore-->
+					<nav class = "ft-col" aria-label = "Footer">
+						<h3 class = "ft-title"> Explore </h3>
+						<ul class = "ft-links">
+							<li> <a href = "index.html"> Home </a> </li>
+							<li> <a href = "menu.html"> Menu </a> </li>
+							<li> <a href = "events.html"> Events </a> </li>
+							<li> <a href = "about.html"> About Us </a> </li>
+							<li> <a href = "contact.html"> Talk to Us </a> </li>
+						</ul>
+					</nav>
+					<!--explore end-->
+
+					<!--visit-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Visit </h3>
+						<a href = "https://www.google.com/maps/search/?api=1&amp;query=Pope+Francis+Road+Juba+South+Sudan" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+							<i class = "fas fa-location-dot" aria-hidden = "true"></i>
+							<span> Pope Francis Road, next to Sector 4, Juba, South Sudan <span class = "ft-item-link"> Get directions </span> </span>
+						</a>
+					</div>
+					<!--visit end-->
+
+					<!--contact-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Contact </h3>
+						<ul class = "ft-contact">
+							<li>
+								<a href = "tel:+211927053537" class = "ft-item">
+									<i class = "fas fa-phone" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Phone </span> +211 927 053 537 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "https://wa.me/211927053537" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+									<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> WhatsApp </span> +211 927 053 537 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "tel:+211922177153" class = "ft-item">
+									<i class = "fas fa-bag-shopping" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Orders </span> +211 922 177 153 </span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<!--contact end-->
+
+				</div>
+			</div>
+			<!--main footer end-->
+
+			<!--footer bottom-->
+			<div class = "ft-bottom">
+				<div class = "container">
+					<p> &copy; 2026 Island Spice SS </p>
+					<p> Designed by <a href = "#"> R.Chan </a> </p>
+				</div>
+			</div>
+			<!--footer bottom end-->
+
+		</footer>
+		<!--footer end-->
+
+		<!--floating buttons: go up (appears after scrolling) and whatsapp-->
+		<div class = "float-actions">
+			<button type = "button" class = "to-top" aria-label = "Back to top" hidden>
+				<i class = "fas fa-arrow-up" aria-hidden = "true"></i>
+			</button>
+			<a href = "https://wa.me/211927053537" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
+				<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+				<span class = "wa-float-label" aria-hidden = "true"> Chat with us </span>
+			</a>
+		</div>
+		<!--floating buttons end-->
+
+		<!--js link-->
+		<script src = "js/script.js"></script>
+		<!--js link end-->
+
+	</body>
+</html>

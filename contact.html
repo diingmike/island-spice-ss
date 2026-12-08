@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang = "en">
+	<head>
+		<title> Island Spice SS </title>
+
+		<meta charset = "UTF-8" />
+		<meta name = "author" content = "Rebecca Chan" /> <!--date of creation; Tuesday, December 1, 2026-->
+		<meta name = "viewport" content = "width=device-width,initial-scale=1,shrink-to-fit=no" />
+
+		<!--browser icon-->
+		<link 	rel = "icon" 
+      			href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌴</text></svg>' />
+
+      	<!--custom css-->
+		<link rel = "stylesheet" href = "css/style.css" />
+
+		<!--font awesome link-->
+        <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+        <!--google fonts: Lato for body and Playfair display for titles-->
+        <link rel = "preconnect" href = "https://fonts.googleapis.com" />
+		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin />
+		<link href = "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel = "stylesheet" />
+		<link href = "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel = "stylesheet" />
+
+		<noscript>
+			<style>
+				.reveal 
+				{ 
+					opacity: 1; 
+					translate: none; 
+				}
+			</style>
+		</noscript>
+	</head>
+
+	<body>
+
+		<!--header stripe-->
+		<div class = "header-stripe" id = "header-stripe" role = "region" aria-label = "Announcements">
+			<div class = "container">
+
+				<!--rotating announcements (add data-until to hide a message after a date; keep +02:00 for Juba)-->
+				<div class = "stripe-rotator" aria-live = "polite">
+					<p class = "stripe-msg is-active">
+						<i class = "fas fa-music stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> R&amp;B Brunch every Sunday </span>
+						<a href = "contact.html" class = "stripe-cta"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+					<p class = "stripe-msg" data-until = "2026-12-25T00:00:00+02:00">
+						<i class = "fas fa-champagne-glasses stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec, 6 pm </span>
+						<a href = "events.html?christmas-eve" class = "stripe-cta"> Get tickets <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+					<p class = "stripe-msg">
+						<i class = "fas fa-bag-shopping stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Order in </span>
+						<a href = "tel:+211922177153" class = "stripe-cta"> +211 922 177 153 </a>
+					</p>
+				</div>
+				<!--rotating announcements end-->
+
+				<!--controls & socials-->
+				<div class = "stripe-end">
+					<button type = "button" class = "stripe-pause" aria-pressed = "false" aria-label = "Pause announcements" hidden>
+						<i class = "fas fa-pause" aria-hidden = "true"></i>
+					</button>
+
+					<div class = "stripe-social">
+						<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+						<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
+						<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+					</div>
+				</div>
+				<!--controls & socials end-->
+
+			</div>
+		</div>
+		<!--header stripe end-->
+
+		<!--header-->
+		<header id = "site-header">
+			<div class = "container">
+				<!--hamburger-->
+				<input type = "checkbox" id = "check" />
+				<label for = "check" class = "checkbtn" aria-label = "Toggle menu">
+					<i class = "fas fa-bars checkbtn-icon" id = "checkbtn-icon"></i>
+				</label>
+				<!--hamburger end-->
+
+				<!--logo-->
+				<a href = "index.html" class = "logo">
+					<img src = "images/logo-white.png" alt = "Island Spice SS" />
+				</a>
+				<!--logo end-->
+
+				<!--nav-->
+				<nav class = "main-nav" id = "main-nav" aria-label = "Main">
+					<a href = "index.html"> Home </a>
+					<a href = "menu.html"> Menu </a>
+					<a href = "events.html"> Events </a>
+					<a href = "about.html"> About Us </a>
+					<a href = "contact.html" class = "nav-cta active"> Talk to Us </a>
+				</nav>
+				<!--nav end-->
+
+				<!--overlay (closes the mobile menu when tapped)-->
+				<label for = "check" class = "nav-overlay"></label>
+			</div>
+		</header>
+		<!--header end-->
+
+		<!--page intro-->
+		<section class = "page-intro page-intro--contact">
+			<!--decorative postcard addressed to Island Spice, floats on the right (hidden from screen readers)-->
+			<div class = "contact-postcard" aria-hidden = "true">
+				<div class = "pc-message">
+					<p class = "pc-greeting"> Hello Island Spice, </p>
+					<p class = "pc-note"> Save us a table by the music. We are coming hungry! </p>
+					<p class = "pc-sign"> See you soon x </p>
+				</div>
+
+				<div class = "pc-address">
+					<!--stamp with the logo, and a round Juba postmark over it-->
+					<div class = "pc-stamp"> <img src = "images/logo-white.png" alt = "" width = "120" height = "120" /> </div>
+					<svg class = "pc-postmark" viewBox = "0 0 120 120">
+						<defs> <path id = "pc-ring" d = "M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" /> </defs>
+						<circle cx = "60" cy = "60" r = "54" />
+						<circle cx = "60" cy = "60" r = "30" />
+						<text> <textPath href = "#pc-ring"> JUBA &#183; SOUTH SUDAN &#183; JUBA &#183; </textPath> </text>
+						<text x = "60" y = "66" text-anchor = "middle" class = "pc-postmark-date"> &#9733; </text>
+					</svg>
+
+					<ul class = "pc-lines">
+						<li> Island Spice SS </li>
+						<li> Pope Francis Road </li>
+						<li> Juba, South Sudan </li>
+					</ul>
+				</div>
+			</div>
+
+			<div class = "container">
+				<nav class = "breadcrumb" aria-label = "Breadcrumb">
+					<ol>
+						<li> <a href = "index.html"> Island Spice </a> </li>
+						<li aria-current = "page"> Contact </li>
+					</ol>
+				</nav>
+
+				<h1 class = "page-title"> Talk to Us </h1>
+
+				<p class = "page-lede"> Book a table, plan a party or just say hello. Find us on Pope Francis Road in Juba, or reach us by phone or <a href = "https://wa.me/211927053537?text=Hi%20Island%20Spice%21" target = "_blank" rel = "noopener noreferrer"> WhatsApp</a>. </p>
+
+				<!--quick ways to reach us (same chip style as the menu, events and about intros)-->
+				<nav class = "menu-jump" aria-label = "Quick contact">
+					<span class = "menu-jump-label"> Reach us </span>
+					<ul class = "menu-jump-list">
+						<li> <a href = "tel:+211927053537"> <i class = "fas fa-phone" aria-hidden = "true"></i> Call </a> </li>
+						<li> <a href = "https://wa.me/211927053537?text=Hi%20Island%20Spice%21" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp </a> </li>
+						<li> <a href = "https://www.google.com/maps/search/?api=1&amp;query=Pope+Francis+Road+Juba+South+Sudan" target = "_blank" rel = "noopener noreferrer"> <i class = "fas fa-location-dot" aria-hidden = "true"></i> Directions </a> </li>
+						<li> <a href = "#get-in-touch"> <i class = "fas fa-arrow-down" aria-hidden = "true"></i> All the ways </a> </li>
+					</ul>
+				</nav>
+			</div>
+		</section>
+		<!--page intro end-->
+
+		<!--get in touch-->
+		<section class = "contact-info jump-target" id = "get-in-touch">
+			<div class = "container">
+
+				<!--heading-->
+				<div class = "about-head reveal">
+					<h2 class = "about-title"> Get in Touch </h2>
+				</div>
+				<!--heading end-->
+
+				<div class = "contact-layout">
+
+					<!--ways to reach us: one row each (label, details, action)-->
+					<ul class = "contact-list">
+						<li class = "contact-row reveal">
+							<span class = "contact-label"> Visit us </span>
+							<p class = "contact-value"> Pope Francis Road <span> Juba, South Sudan </span> </p>
+							<a href = "https://www.google.com/maps/search/?api=1&amp;query=Pope+Francis+Road+Juba+South+Sudan" class = "contact-action" target = "_blank" rel = "noopener noreferrer"> Get directions <span aria-hidden = "true">&rarr;</span> </a>
+						</li>
+
+						<li class = "contact-row reveal">
+							<span class = "contact-label"> Call us </span>
+							<p class = "contact-value"> +211 927 053 537 <span> Bookings, events and questions </span> </p>
+							<a href = "tel:+211927053537" class = "contact-action"> Call now <span aria-hidden = "true">&rarr;</span> </a>
+						</li>
+
+						<li class = "contact-row reveal">
+							<span class = "contact-label"> WhatsApp </span>
+							<p class = "contact-value"> +211 927 053 537 <span> Send us a message any time </span> </p>
+							<a href = "https://wa.me/211927053537?text=Hi%20Island%20Spice%21" class = "contact-action" target = "_blank" rel = "noopener noreferrer"> Chat with us <span aria-hidden = "true">&rarr;</span> </a>
+						</li>
+
+						<li class = "contact-row reveal">
+							<span class = "contact-label"> Follow us </span>
+							<p class = "contact-value"> @islandspicess <span> Photos, events and specials </span> </p>
+							<div class = "contact-socials">
+								<a href = "https://www.instagram.com/islandspicess/" class = "contact-social" target = "_blank" rel = "noopener noreferrer"> Instagram </a>
+								<a href = "https://www.facebook.com/Islandspicess" class = "contact-social" target = "_blank" rel = "noopener noreferrer"> Facebook </a>
+								<a href = "https://www.tiktok.com/@islandspicess" class = "contact-social" target = "_blank" rel = "noopener noreferrer"> TikTok </a>
+							</div>
+						</li>
+					</ul>
+					<!--ways to reach us end-->
+
+					<!--order card-->
+					<aside class = "contact-order reveal">
+						<h3 class = "contact-order-title"> Hungry? Order through us </h3>
+						<p class = "contact-order-text"> Call us, tell us what you would like, and we will have it ready. </p>
+						<a href = "tel:+211922177153" class = "contact-order-number"> +211 922 177 153 </a>
+						<div class = "contact-order-actions">
+							<a href = "tel:+211922177153" class = "btn-sunset"> Call to order </a>
+							<a href = "menu.html" class = "contact-order-menu"> See the menu <span aria-hidden = "true">&rarr;</span> </a>
+						</div>
+					</aside>
+					<!--order card end-->
+
+				</div>
+
+			</div>
+		</section>
+		<!--get in touch end-->
+
+		<!--footer-->
+		<footer class = "ft" id = "site-footer">
+
+			<!--call to action band-->
+			<div class = "ft-cta">
+				<div class = "container">
+					<h2 class = "ft-cta-title"> Good food, great drinks and amazing music in Juba. </h2>
+					<div class = "ft-cta-actions">
+						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+						<a href = "https://wa.me/211927053537" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+					</div>
+				</div>
+			</div>
+			<!--call to action band end-->
+
+			<!--main footer-->
+			<div class = "ft-main">
+				<div class = "container">
+
+					<!--brand-->
+					<div class = "ft-brand">
+						<a href = "index.html" class = "ft-logo" aria-label = "Island Spice SS home">
+							<img src = "images/logo-white.png" alt = "Island Spice SS" loading = "lazy" />
+						</a>
+						<p class = "ft-about"> A Jamaican-inspired restaurant and social lounge serving Caribbean and international dishes, coffee, cocktails and nightlife. </p>
+
+						<div class = "ft-social">
+							<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
+							<a href = "https://www.facebook.com/Islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "Facebook"> <i class = "fab fa-facebook-f" aria-hidden = "true"></i> </a>
+							<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+							<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+						</div>
+					</div>
+					<!--brand end-->
+
+					<!--explore-->
+					<nav class = "ft-col" aria-label = "Footer">
+						<h3 class = "ft-title"> Explore </h3>
+						<ul class = "ft-links">
+							<li> <a href = "index.html"> Home </a> </li>
+							<li> <a href = "menu.html"> Menu </a> </li>
+							<li> <a href = "events.html"> Events </a> </li>
+							<li> <a href = "about.html"> About Us </a> </li>
+							<li> <a href = "contact.html"> Talk to Us </a> </li>
+						</ul>
+					</nav>
+					<!--explore end-->
+
+					<!--visit-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Visit </h3>
+						<a href = "https://www.google.com/maps/search/?api=1&amp;query=Pope+Francis+Road+Juba+South+Sudan" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+							<i class = "fas fa-location-dot" aria-hidden = "true"></i>
+							<span> Pope Francis Road, next to Sector 4, Juba, South Sudan <span class = "ft-item-link"> Get directions </span> </span>
+						</a>
+					</div>
+					<!--visit end-->
+
+					<!--contact-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Contact </h3>
+						<ul class = "ft-contact">
+							<li>
+								<a href = "tel:+211927053537" class = "ft-item">
+									<i class = "fas fa-phone" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Phone </span> +211 927 053 537 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "https://wa.me/211927053537" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+									<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> WhatsApp </span> +211 927 053 537 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "tel:+211922177153" class = "ft-item">
+									<i class = "fas fa-bag-shopping" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Orders </span> +211 922 177 153 </span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<!--contact end-->
+
+				</div>
+			</div>
+			<!--main footer end-->
+
+			<!--footer bottom-->
+			<div class = "ft-bottom">
+				<div class = "container">
+					<p> &copy; 2026 Island Spice SS </p>
+					<p> Designed by <a href = "#"> R.Chan </a> </p>
+				</div>
+			</div>
+			<!--footer bottom end-->
+
+		</footer>
+		<!--footer end-->
+
+		<!--floating buttons: go up (appears after scrolling) and whatsapp-->
+		<div class = "float-actions">
+			<button type = "button" class = "to-top" aria-label = "Back to top" hidden>
+				<i class = "fas fa-arrow-up" aria-hidden = "true"></i>
+			</button>
+			<a href = "https://wa.me/211927053537" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
+				<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+				<span class = "wa-float-label" aria-hidden = "true"> Chat with us </span>
+			</a>
+		</div>
+		<!--floating buttons end-->
+
+		<!--js link-->
+		<script src = "js/script.js"></script>
+		<!--js link end-->
+
+	</body>
+</html>

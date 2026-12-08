@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang = "en">
+	<head>
+		<title> Island Spice SS </title>
+
+		<meta charset = "UTF-8" />
+		<meta name = "author" content = "Rebecca Chan" /> <!--date of creation; Tuesday, December 1, 2026-->
+		<meta name = "viewport" content = "width=device-width,initial-scale=1,shrink-to-fit=no" />
+
+		<!--browser icon-->
+		<link 	rel = "icon" 
+      			href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌴</text></svg>' />
+
+      	<!--custom css-->
+		<link rel = "stylesheet" href = "css/style.css" />
+
+		<!--font awesome link-->
+        <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+        <!--google fonts: Lato for body and Playfair display for titles-->
+        <link rel = "preconnect" href = "https://fonts.googleapis.com" />
+		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin />
+		<link href = "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel = "stylesheet" />
+		<link href = "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel = "stylesheet" />
+
+		<noscript>
+			<style>
+				.reveal 
+				{ 
+					opacity: 1; 
+					translate: none; 
+				}
+			</style>
+		</noscript>
+	</head>
+
+	<body>
+
+		<!--header stripe-->
+		<div class = "header-stripe" id = "header-stripe" role = "region" aria-label = "Announcements">
+			<div class = "container">
+
+				<!--rotating announcements (add data-until to hide a message after a date; keep +02:00 for Juba)-->
+				<div class = "stripe-rotator" aria-live = "polite">
+					<p class = "stripe-msg is-active">
+						<i class = "fas fa-music stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> R&amp;B Brunch every Sunday </span>
+						<a href = "contact.html" class = "stripe-cta"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+					<p class = "stripe-msg" data-until = "2026-12-25T00:00:00+02:00">
+						<i class = "fas fa-champagne-glasses stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec, 6 pm </span>
+						<a href = "events.html?christmas-eve" class = "stripe-cta"> Get tickets <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+					<p class = "stripe-msg">
+						<i class = "fas fa-bag-shopping stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Order in </span>
+						<a href = "tel:+211922177153" class = "stripe-cta"> +211 922 177 153 </a>
+					</p>
+				</div>
+				<!--rotating announcements end-->
+
+				<!--controls & socials-->
+				<div class = "stripe-end">
+					<button type = "button" class = "stripe-pause" aria-pressed = "false" aria-label = "Pause announcements" hidden>
+						<i class = "fas fa-pause" aria-hidden = "true"></i>
+					</button>
+
+					<div class = "stripe-social">
+						<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+						<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
+						<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+					</div>
+				</div>
+				<!--controls & socials end-->
+
+			</div>
+		</div>
+		<!--header stripe end-->
+
+		<!--header-->
+		<header id = "site-header">
+			<div class = "container">
+				<!--hamburger-->
+				<input type = "checkbox" id = "check" />
+				<label for = "check" class = "checkbtn" aria-label = "Toggle menu">
+					<i class = "fas fa-bars checkbtn-icon" id = "checkbtn-icon"></i>
+				</label>
+				<!--hamburger end-->
+
+				<!--logo-->
+				<a href = "index.html" class = "logo">
+					<img src = "images/logo-white.png" alt = "Island Spice SS" />
+				</a>
+				<!--logo end-->
+
+				<!--nav-->
+				<nav class = "main-nav" id = "main-nav" aria-label = "Main">
+					<a href = "index.html"> Home </a>
+					<a href = "menu.html"> Menu </a>
+					<a href = "events.html"> Events </a>
+					<a href = "about.html" class = "active"> About Us </a>
+					<a href = "contact.html" class = "nav-cta"> Talk to Us </a>
+				</nav>
+				<!--nav end-->
+
+				<!--overlay (closes the mobile menu when tapped)-->
+				<label for = "check" class = "nav-overlay"></label>
+			</div>
+		</header>
+		<!--header end-->
+
+		<!--page intro-->
+		<section class = "page-intro page-intro--about">
+			<!--decorative photo stack (three polaroids), floats gently on the right-->
+			<div class = "about-intro-photos" aria-hidden = "true">
+				<figure class = "aip aip--kitchen">
+					<img src = "images/kitchen.jpg" alt = "" width = "800" height = "533" />
+					<figcaption> The kitchen </figcaption>
+				</figure>
+				<figure class = "aip aip--lounge">
+					<img src = "images/guest.jpg" alt = "" width = "800" height = "450" />
+					<figcaption> The lounge </figcaption>
+				</figure>
+				<figure class = "aip aip--music">
+					<img src = "images/dj.jpg" alt = "" width = "800" height = "1200" />
+					<figcaption> Friday nights </figcaption>
+				</figure>
+			</div>
+
+			<div class = "container">
+				<nav class = "breadcrumb" aria-label = "Breadcrumb">
+					<ol>
+						<li> <a href = "index.html"> Island Spice </a> </li>
+						<li aria-current = "page"> About </li>
+					</ol>
+				</nav>
+
+				<h1 class = "page-title"> About Us </h1>
+
+				<p class = "page-lede"> A Jamaican-inspired restaurant and lounge on Pope Francis Road, next to Sector 4 in Juba. <br/> Island flavours, good drinks and music, all under one roof. </p>
+
+				<!--jump links to each part of this page (same style as the menu and events pages)-->
+				<nav class = "menu-jump" aria-label = "About sections">
+					<span class = "menu-jump-label"> Jump to </span>
+					<ul class = "menu-jump-list">
+						<li> <a href = "#our-story"> <i class = "fas fa-book-open" aria-hidden = "true"></i> Our story </a> </li>
+						<li> <a href = "#our-kitchen"> <i class = "fas fa-utensils" aria-hidden = "true"></i> Kitchen </a> </li>
+						<li> <a href = "#our-drinks"> <i class = "fas fa-martini-glass-citrus" aria-hidden = "true"></i> Drinks </a> </li>
+						<li> <a href = "#order"> <i class = "fas fa-bag-shopping" aria-hidden = "true"></i> Order </a> </li>
+						<li> <a href = "#music-events"> <i class = "fas fa-music" aria-hidden = "true"></i> Music &amp; events </a> </li>
+						<li> <a href = "#our-values"> <i class = "fas fa-heart" aria-hidden = "true"></i> Values </a> </li>
+					</ul>
+				</nav>
+			</div>
+		</section>
+		<!--page intro end-->
+
+		<!--our story-->
+		<section class = "about-story jump-target" id = "our-story">
+			<div class = "container">
+				<div class = "story-grid">
+
+					<!--logo: large, on a white circle with a sunset ring-->
+					<div class = "story-media reveal">
+						<div class = "story-logo">
+							<img src = "images/logo-black.png" alt = "Island Spice: food, drinks" width = "780" height = "997" loading = "lazy" />
+						</div>
+					</div>
+					<!--logo end-->
+
+					<!--text-->
+					<div class = "story-text-col reveal">
+						<h2 class = "story-title"> Our Story </h2>
+
+						<p class = "story-lead"> Island Spice is a Jamaican-inspired restaurant and social lounge in Juba. We started with a simple idea: bring the warmth of the Caribbean to South Sudan through good food, great drinks and unforgettable nights. </p>
+
+						<!--add one or two sentences here: who started Island Spice, when, and why-->
+
+						<p class = "story-text"> From Caribbean and international dishes to coffee, cocktails and nights filled with music, we built Island Spice as a place to eat well, relax and celebrate together. Whether you are here for breakfast, a long dinner, R&amp;B brunch on a Sunday or a night out with friends, there is always a seat for you. </p>
+
+						<!--the four promises from the homepage hero-->
+						<ul class = "story-promises">
+							<li>
+								<span> <strong> Good Food </strong> Caribbean and international plates, from breakfast to dinner. </span>
+							</li>
+							<li>
+								<span> <strong> Great Drinks </strong> Coffee, fresh juices, cocktails and a full bar. </span>
+							</li>
+							<li>
+								<span> <strong> Amazing Music </strong> DJs on Fridays and R&amp;B on Sundays. </span>
+							</li>
+							<li>
+								<span> <strong> Unforgettable Nights </strong> Parties and holidays worth dressing up for. </span>
+							</li>
+						</ul>
+					</div>
+					<!--text end-->
+
+				</div>
+			</div>
+		</section>
+		<!--our story end-->				
+
+		<!--our kitchen-->
+		<section class = "about-kitchen jump-target" id = "our-kitchen">
+			<div class = "container">
+				<div class = "kitchen-grid">
+
+					<!--photos: tall chef photo left, two smaller photos stacked right (photos live in images/kitchen/)-->
+					<div class = "kitchen-media reveal">
+						<img class = "kitchen-photo kitchen-photo--tall" src = "images/chef.jpg" alt = "A smiling chef cooking at the stove" width = "800" height = "1169" loading = "lazy" />
+						<img class = "kitchen-photo" src = "images/chef-two.jpg" alt = "A chef plating fresh food in the kitchen" width = "800" height = "533" loading = "lazy" />
+						<img class = "kitchen-photo" src = "images/kitchen.jpg" alt = "Fresh tomatoes, herbs, bread and juice on the kitchen counter" width = "800" height = "546" loading = "lazy" />
+					</div>
+					<!--photos end-->
+
+					<!--text-->
+					<div class = "kitchen-text-col reveal">
+						<h2 class = "kitchen-title"> Our Kitchen </h2>
+
+						<p class = "kitchen-lead"> Behind every plate is our kitchen team. </p>
+						<!--add the head chef's name, role and a line about their experience here, e.g. "Led by Chef ..., who ..."-->
+
+						<p class = "kitchen-text"> They cook Caribbean and international favourites, from chicken curry and grilled meats to burgers and pizzas, with breakfast to start your day and dessert to finish it. </p>
+						<!--add your signature dishes here if you want to name them-->
+
+						<ol class = "kitchen-points">
+							<li> <span class = "kitchen-point-num" aria-hidden = "true"> 01 </span> Caribbean-inspired flavour </li>
+							<li> <span class = "kitchen-point-num" aria-hidden = "true"> 02 </span> Breakfast, lunch, dinner and dessert </li>
+							<li> <span class = "kitchen-point-num" aria-hidden = "true"> 03 </span> Dine in or order through us </li>
+						</ol>
+
+						<a href = "menu.html" class = "btn-sunset"> View the full menu <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</div>
+					<!--text end-->
+
+				</div>
+			</div>
+		</section>
+		<!--our kitchen end-->
+
+		<!--the drinks-->
+		<section class = "about-drinks jump-target" id = "our-drinks">
+			<div class = "container">
+
+				<!--heading-->
+				<div class = "about-head reveal">
+					<h2 class = "about-title"> The Drinks </h2>
+				</div>
+				<!--heading end-->
+
+				<!--two drink cards: non-alcoholic and alcoholic (photos from the drinks menu, change the src to swap them)-->
+				<div class = "drinks-pair">
+					<a href = "menu.html?drinks" class = "dp-card reveal">
+						<img src = "images/drinks/non-alcoholic/juices/orange.jpg" alt = "Two glasses of fresh orange juice with mint" width = "800" height = "1200" loading = "lazy" />
+						<div class = "dp-body">
+							<h3 class = "dp-title"> Fresh &amp; Alcohol&#8209;free </h3>
+							<p class = "dp-text"> Water, sodas, fresh juices, coffee and tea, energy drinks, mocktails, milkshakes and smoothies. </p>
+							<span class = "dp-link"> See the drinks <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </span>
+						</div>
+					</a>
+
+					<a href = "menu.html?alcoholic" class = "dp-card reveal">
+						<img src = "images/drinks/alcoholic/cocktails/negroni.jpg" alt = "A negroni cocktail with an orange slice" width = "800" height = "533" loading = "lazy" />
+						<div class = "dp-body">
+							<h3 class = "dp-title"> From the Bar </h3>
+							<p class = "dp-text"> Beers and ciders, red and white wines, spirits and classic cocktails. Please drink responsibly. </p>
+							<span class = "dp-link"> See the bar menu <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </span>
+						</div>
+					</a>
+				</div>
+				<!--drink cards end-->
+
+			</div>
+		</section>
+		<!--the drinks end-->
+
+		<!--order from us-->
+		<section class = "about-order" id = "order">
+			<div class = "container">
+				<div class = "order-grid">
+
+					<!--text-->
+					<div class = "order-text-col reveal">
+						<h2 class = "order-title"> Order From Us </h2>
+						<p class = "order-text"> Can't dine in? Order your favourites through us. </p>
+						<!--add your delivery / pickup details and ordering hours here-->
+
+						<ol class = "order-steps">
+							<li>
+								<span class = "order-step-num"> 1 </span>
+								<div>
+									<h3 class = "order-step-title"> Choose from the menu </h3>
+									<p class = "order-step-text"> Browse our food and drinks catalogues. </p>
+								</div>
+							</li>
+							<li>
+								<span class = "order-step-num"> 2 </span>
+								<div>
+									<h3 class = "order-step-title"> Call or message us </h3>
+									<p class = "order-step-text"> Tell us what you would like. </p>
+								</div>
+							</li>
+							<li>
+								<span class = "order-step-num"> 3 </span>
+								<div>
+									<h3 class = "order-step-title"> Enjoy </h3>
+									<p class = "order-step-text"> Sit back and enjoy your meal. </p>
+								</div>
+							</li>
+						</ol>
+
+						<div class = "order-actions">
+							<a href = "tel:+211922177153" class = "order-btn order-btn--solid"> <i class = "fas fa-phone"></i> Call +211 922 177 153 </a>
+							<a href = "https://wa.me/211927053537?text=Hi%20Island%20Spice%2C%20I%27d%20like%20to%20place%20an%20order." class = "order-btn order-btn--ghost" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp"></i> WhatsApp us </a>
+						</div>
+					</div>
+					<!--text end-->
+
+					<!--photo-->
+					<div class = "order-media reveal">
+						<img class = "order-photo" src = "images/food.png" alt = "A packed Island Spice order ready to go" loading = "lazy" />
+					</div>
+					<!--photo end-->
+
+				</div>
+			</div>
+		</section>
+		<!--order from us end-->
+
+		<!--music and events-->
+		<section class = "about-music jump-target" id = "music-events">
+			<div class = "container">
+
+				<!--heading-->
+				<div class = "about-head about-head--light reveal">
+					<div class = "eq" aria-hidden = "true">
+						<span></span><span></span><span></span><span></span><span></span>
+					</div>
+					<h2 class = "about-title"> Music &amp; Events </h2>
+				</div>
+				<!--heading end-->
+
+				<div class = "music-grid">
+
+					<!--our djs (swap images/dj.jpg for each DJ's own photo)-->
+					<div class = "music-col reveal">
+						<h3 class = "music-sub"> Our DJs </h3>
+
+						<ul class = "dj-list">
+							<li class = "dj-row">
+								<img class = "dj-photo" src = "images/dj.jpg" alt = "DJ Wes" width = "800" height = "1200" loading = "lazy" />
+								<div>
+									<h4 class = "dj-name"> DJ Wes </h4>
+									<p class = "dj-night"> R&amp;B Sundays </p>
+									<p class = "dj-time"> Sundays &middot; from 11 am </p>
+								</div>
+							</li>
+							<li class = "dj-row">
+								<img class = "dj-photo" src = "images/dj.jpg" alt = "DJ Kym" width = "800" height = "1200" loading = "lazy" />
+								<div>
+									<h4 class = "dj-name"> DJ Kym </h4>
+									<p class = "dj-night"> Social Fridays </p>
+									<p class = "dj-time"> Fridays &middot; from 5 pm </p>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<!--our djs end-->
+
+					<!--our events (the dates we celebrate every year)-->
+					<div class = "music-col reveal">
+						<h3 class = "music-sub"> Our Events </h3>
+
+						<p class = "music-text"> From Halloween to South Sudan's Independence Day to our Christmas Eve party, we love a good celebration. </p>
+						<!--if you host birthdays, private parties or bookings, add a sentence here and how to enquire-->
+
+						<!--yearly events: data-date is the month-day (MM-DD). The Upcoming / Today / Past label is filled in by js (module 8) from today's date in Juba-->
+						<ul class = "music-dates">
+							<li data-date = "07-09">
+								<span class = "md-date"> <span class = "md-day"> 9 </span> Jul </span>
+								<div class = "md-info">
+									<span class = "md-name"> South Sudan Independence Day </span>
+									<p class = "md-desc"> We celebrate South Sudan with music, food and friends. </p>
+								</div>
+								<span class = "md-status" hidden></span>
+							</li>
+							<li data-date = "10-31">
+								<span class = "md-date"> <span class = "md-day"> 31 </span> Oct </span>
+								<div class = "md-info">
+									<span class = "md-name"> Halloween at Island Spice </span>
+									<p class = "md-desc"> Our yearly costume party. Dress up and dance. </p>
+								</div>
+								<span class = "md-status" hidden></span>
+							</li>
+							<li data-date = "12-24">
+								<span class = "md-date"> <span class = "md-day"> 24 </span> Dec </span>
+								<div class = "md-info">
+									<span class = "md-name"> Christmas Eve Party </span>
+									<p class = "md-desc"> Music by DJ Wes from 6 pm. </p>
+								</div>
+								<span class = "md-status" hidden></span>
+							</li>
+						</ul>
+
+						<a href = "events.html" class = "btn-sunset"> See all events <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</div>
+					<!--our events end-->
+
+				</div>
+
+			</div>
+		</section>
+		<!--music and events end-->
+
+		<!--our values-->
+		<section class = "about-values jump-target" id = "our-values">
+			<div class = "container">
+
+				<!--heading-->
+				<div class = "about-head reveal">
+					<h2 class = "about-title"> Our Values </h2>
+				</div>
+				<!--heading end-->
+
+				<!--value cards (numbered, no icons)-->
+				<div class = "values-grid">
+					<article class = "value-card reveal">
+						<span class = "value-num" aria-hidden = "true"> 01 </span>
+						<h3 class = "value-title"> Warm Hospitality </h3>
+						<p class = "value-text"> Everyone is welcome here. Come as you are and we will make you feel at home. </p>
+					</article>
+
+					<article class = "value-card reveal">
+						<span class = "value-num" aria-hidden = "true"> 02 </span>
+						<h3 class = "value-title"> Good Food, Made with Care </h3>
+						<p class = "value-text"> Caribbean and international dishes, prepared with care and served with pride. </p>
+					</article>
+
+					<article class = "value-card reveal">
+						<span class = "value-num" aria-hidden = "true"> 03 </span>
+						<h3 class = "value-title"> Good Vibes </h3>
+						<p class = "value-text"> Great music, good company and a lounge made for lingering. </p>
+					</article>
+
+					<article class = "value-card reveal">
+						<span class = "value-num" aria-hidden = "true"> 04 </span>
+						<h3 class = "value-title"> Community </h3>
+						<p class = "value-text"> A place to gather and celebrate the moments that matter to Juba. </p>
+					</article>
+				</div>
+				<!--value cards end-->
+
+			</div>
+		</section>
+		<!--our values end-->
+
+		<!--footer-->
+		<footer class = "ft" id = "site-footer">
+
+			<!--call to action band-->
+			<div class = "ft-cta">
+				<div class = "container">
+					<h2 class = "ft-cta-title"> Good food, great drinks and amazing music in Juba. </h2>
+					<div class = "ft-cta-actions">
+						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+						<a href = "https://wa.me/211927053537" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+					</div>
+				</div>
+			</div>
+			<!--call to action band end-->
+
+			<!--main footer-->
+			<div class = "ft-main">
+				<div class = "container">
+
+					<!--brand-->
+					<div class = "ft-brand">
+						<a href = "index.html" class = "ft-logo" aria-label = "Island Spice SS home">
+							<img src = "images/logo-white.png" alt = "Island Spice SS" loading = "lazy" />
+						</a>
+						<p class = "ft-about"> A Jamaican-inspired restaurant and social lounge serving Caribbean and international dishes, coffee, cocktails and nightlife. </p>
+
+						<div class = "ft-social">
+							<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
+							<a href = "https://www.facebook.com/Islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "Facebook"> <i class = "fab fa-facebook-f" aria-hidden = "true"></i> </a>
+							<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+							<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+						</div>
+					</div>
+					<!--brand end-->
+
+					<!--explore-->
+					<nav class = "ft-col" aria-label = "Footer">
+						<h3 class = "ft-title"> Explore </h3>
+						<ul class = "ft-links">
+							<li> <a href = "index.html"> Home </a> </li>
+							<li> <a href = "menu.html"> Menu </a> </li>
+							<li> <a href = "events.html"> Events </a> </li>
+							<li> <a href = "about.html"> About Us </a> </li>
+							<li> <a href = "contact.html"> Talk to Us </a> </li>
+						</ul>
+					</nav>
+					<!--explore end-->
+
+					<!--visit-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Visit </h3>
+						<a href = "https://www.google.com/maps/search/?api=1&amp;query=Pope+Francis+Road+Juba+South+Sudan" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+							<i class = "fas fa-location-dot" aria-hidden = "true"></i>
+							<span> Pope Francis Road, next to Sector 4, Juba, South Sudan <span class = "ft-item-link"> Get directions </span> </span>
+						</a>
+					</div>
+					<!--visit end-->
+
+					<!--contact-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Contact </h3>
+						<ul class = "ft-contact">
+							<li>
+								<a href = "tel:+211927053537" class = "ft-item">
+									<i class = "fas fa-phone" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Phone </span> +211 927 053 537 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "https://wa.me/211927053537" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+									<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> WhatsApp </span> +211 927 053 537 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "tel:+211922177153" class = "ft-item">
+									<i class = "fas fa-bag-shopping" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Orders </span> +211 922 177 153 </span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<!--contact end-->
+
+				</div>
+			</div>
+			<!--main footer end-->
+
+			<!--footer bottom-->
+			<div class = "ft-bottom">
+				<div class = "container">
+					<p> &copy; 2026 Island Spice SS </p>
+					<p> Designed by <a href = "#"> R.Chan </a> </p>
+				</div>
+			</div>
+			<!--footer bottom end-->
+
+		</footer>
+		<!--footer end-->
+
+		<!--floating buttons: go up (appears after scrolling) and whatsapp-->
+		<div class = "float-actions">
+			<button type = "button" class = "to-top" aria-label = "Back to top" hidden>
+				<i class = "fas fa-arrow-up" aria-hidden = "true"></i>
+			</button>
+			<a href = "https://wa.me/211927053537" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
+				<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+				<span class = "wa-float-label" aria-hidden = "true"> Chat with us </span>
+			</a>
+		</div>
+		<!--floating buttons end-->
+
+		<!--js link-->
+		<script src = "js/script.js"></script>
+		<script src = "js/about.js"></script>
+		<!--js link end-->
+
+	</body>
+</html>
