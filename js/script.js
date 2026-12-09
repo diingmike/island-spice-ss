@@ -410,42 +410,6 @@ Date of Creation: Tuesday, December 1, 2026;
 	}
 })();
 
-/* module 5b: homepage "What's On" (shows the soonest event that hasn't ended, else the "no events" card) */
-(() => {
-	"use strict";
-
-	const initWhatsOn = () => {
-		const wrap = document.querySelector(".wo-featured");
-		if (!wrap) return;
-
-		const fallback = wrap.querySelector("[data-fallback]");
-		const events = Array.from(wrap.querySelectorAll(".wo-event"));
-
-		const pick = () => {
-			const now = Date.now();
-			const upcoming = events
-				.map((el) => ({ el, until: Date.parse(el.dataset.until || "") }))
-				.filter((e) => Number.isNaN(e.until) || e.until > now)
-				.sort((a, b) => (Number.isNaN(a.until) ? Infinity : a.until) - (Number.isNaN(b.until) ? Infinity : b.until));
-
-			const chosen = upcoming.length ? upcoming[0].el : fallback;
-			[...events, fallback].forEach((el) => { if (el) el.hidden = el !== chosen; });
-
-			// swap again the moment the shown event ends, if the page is still open
-			const next = upcoming.length ? upcoming[0].until - now : NaN;
-			if (Number.isFinite(next) && next < 2 ** 31 - 1) setTimeout(pick, next + 1000);
-		};
-
-		pick();
-	};
-
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", initWhatsOn);
-	} else {
-		initWhatsOn();
-	}
-})();
-
 /* module 6: menu page, jump to a catalogue from ?breakfast, ?lunch-and-dinner, ?drinks, ?dessert */
 (() => {
 	"use strict";

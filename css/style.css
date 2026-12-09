@@ -10,31 +10,60 @@ Date of Creation: Tuesday, December 1, 2026;
 
 :root
 {
-	
-  	/* brand & accents */
-	--color-primary: #E55033;
-	--color-primary-hover: #C93E23;
-	--color-accent: #FDB927;
-	--color-accent-light: #FEE169;
 
-	/* neutrals & surfaces */
-	--bg-light: #FFF8F2;
-	--bg-light-2: #F1EBE4;
-	--bg-card-light: #FFFFFF;
-	--bg-dark: #231110;
-	--bg-darker: #1A0C0B;
-	--bg-card-dark: #381A18;
+	/* dark green (the main brand colour) */
+	--green-950: #0C1F16;   /* deepest, for the darkest bands */
+	--green-900: #12291D;   /* dark section backgrounds */
+	--green-800: #1A3A2A;   /* cards on dark green */
+	--green-700: #24503A;   /* brand green: buttons, links, headings accents */
+	--green-600: #2F6649;   /* hover on light backgrounds */
+	--green-200: #C9D8CD;   /* soft green tint, for tags or highlights on beige */
+	--green-100: #E3ECE5;   /* palest green tint */
 
-	/* typography */
-	--text-dark: #231110;
-	--text-muted-dark: #6E4A47;
-	--text-light: #FFF8F2;
-	--text-muted-light: #D9C3BE;
+	/* beige */
+	--beige-50:  #FBF8F2;   /* page background */
+	--beige-100: #F4EDE1;   /* alternate light sections */
+	--beige-200: #E9DDC8;   /* accent on dark green: text, buttons, highlights */
+	--beige-300: #D9C7A7;   /* borders on beige, hover for beige buttons */
+	--beige-700: #7A6648;   /* beige that is dark enough for small text on light backgrounds */
 
-	/* borders & overlays */
-	--border-light: #EEDBD3;
-	--border-dark: #59241E;
-	--gradient-sunset: linear-gradient(135deg, #E55033 0%, #FDB927 100%);
+	/* black, white, gray */
+	--black: #111111;
+	--white: #FFFFFF;
+	--gray-100: #EFEEEA;
+	--gray-300: #CFCDC6;
+	--gray-500: #8E8C85;
+	--gray-700: #55534E;
+
+	/* ===== what each part of the site uses (the names the CSS already relies on) ===== */
+
+	/* brand & accents */
+	--color-primary: var(--green-700);
+	--color-primary-hover: var(--green-600);
+	--color-accent: var(--beige-200);          /* use on dark green */
+	--color-accent-light: var(--beige-100);
+
+	/* surfaces */
+	--bg-light: var(--beige-50);
+	--bg-light-2: var(--beige-100);
+	--bg-card-light: var(--white);
+	--bg-dark: var(--green-900);
+	--bg-darker: var(--green-950);
+	--bg-card-dark: var(--green-800);
+	--bg-black: var(--black);
+
+	/* text */
+	--text-dark: var(--black);
+	--text-muted-dark: var(--gray-700);
+	--text-light: var(--beige-50);
+	--text-muted-light: #C7CCC3;               /* gray with a touch of green, for body text on dark green */
+
+	/* borders */
+	--border-light: #E4DACB;
+	--border-dark: #2E4A3B;
+
+	/* no gradients any more: this old name is now a solid colour so older sections still work until they are redesigned */
+	--gradient-sunset: var(--green-700);
 
 	/* typography */
 	--font-body: "Lato", sans-serif;
@@ -45,8 +74,8 @@ Date of Creation: Tuesday, December 1, 2026;
 	--stripe-h: 42px;
 	--logo-h: 170px;
 	--header-h: calc(var(--logo-h) + 20px);
-	--logo-h-scrolled: 90px;       
-	--header-h-scrolled: 110px;    
+	--logo-h-scrolled: 90px;
+	--header-h-scrolled: 110px;
 }
 
 *, *::before, *::after 
@@ -107,7 +136,7 @@ body
 
 /* css for all pages end */
 
-/* header stripe */
+/* header stripe (beige band, dark green text, solid colours only) */
 
 .header-stripe
 {
@@ -119,9 +148,8 @@ body
 
 	height: var(--stripe-h);
 
-	/* solid deep espresso */
-	background: var(--bg-darker);
-	color: var(--text-light);
+	background: var(--beige-200);
+	color: var(--green-900);
 	font-family: var(--font-body-two);
 	transition: transform 0.4s ease, opacity 0.4s ease;
 }
@@ -164,12 +192,12 @@ body
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 10px;
+	gap: 14px;
 	min-width: 0;
 
-	font-size: 0.85rem;
-	font-weight: 500;
-	letter-spacing: 0.04em;
+	font-size: 0.86rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
 	white-space: nowrap;
 
 	opacity: 0;
@@ -201,7 +229,7 @@ body
 .stripe-msg-icon
 {
 	flex-shrink: 0;
-	color: var(--color-accent);
+	color: var(--green-700);
 	font-size: 0.8rem;
 }
 
@@ -211,30 +239,34 @@ body
 	text-overflow: ellipsis;
 }
 
+/* the action: a small solid green pill */
 .stripe-cta
 {
 	flex-shrink: 0;
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	padding: 4px 2px;
+	gap: 7px;
+	min-height: 28px;
+	padding: 4px 14px;
+	border-radius: 999px;
 
-	color: var(--color-accent);
+	background: var(--green-700);
+	color: var(--white);
+	font-size: 0.78rem;
 	font-weight: 700;
-	border-bottom: 1px solid transparent;
-	transition: color 0.25s ease, border-color 0.25s ease;
-}
-
-.stripe-cta i
-{
-	font-size: 0.7rem;
-	transition: transform 0.25s ease;
+	letter-spacing: 0.04em;
+	transition: background-color 0.25s ease;
 }
 
 .stripe-cta:hover
 {
-	color: var(--color-accent-light);
-	border-color: currentColor;
+	background: var(--green-900);
+}
+
+.stripe-cta i
+{
+	font-size: 0.68rem;
+	transition: transform 0.25s ease;
 }
 
 .stripe-cta:hover i
@@ -262,7 +294,7 @@ body
 	height: 32px;
 	border-radius: 50%;
 
-	color: var(--text-muted-light);
+	color: var(--green-700);
 	font-size: 0.85rem;
 	transition: color 0.25s ease, background-color 0.25s ease;
 }
@@ -270,7 +302,8 @@ body
 .stripe-pause
 {
 	font-size: 0.7rem;
-	border: 1px solid var(--border-dark);
+	border: 1px solid var(--beige-300);
+	background: transparent;
 }
 
 .stripe-pause[hidden]
@@ -284,23 +317,22 @@ body
 	align-items: center;
 	gap: 2px;
 	padding-left: 14px;
-	border-left: 1px solid var(--border-dark);
+	border-left: 1px solid var(--beige-300);
 }
 
 .stripe-pause:hover,
 .stripe-social a:hover
 {
-	color: var(--bg-darker);
-	background: var(--color-accent);
+	color: var(--beige-50);
+	background: var(--green-700);
 }
 
 /* visible keyboard focus everywhere in the stripe */
 .header-stripe a:focus-visible,
 .header-stripe button:focus-visible
 {
-	outline: 2px solid var(--color-accent);
+	outline: 2px solid var(--green-900);
 	outline-offset: 2px;
-	border-radius: 4px;
 }
 
 .stripe-pause:focus-visible,
@@ -330,10 +362,10 @@ body
 	gap: 10px;
 	min-width: 0;
 
-	color: var(--text-light);
-	font-size: 0.85rem;
-	font-weight: 500;
-	letter-spacing: 0.05em;
+	color: var(--green-900);
+	font-size: 0.86rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
 }
 
 .header-stripe-text span
@@ -385,8 +417,14 @@ body
 
 	.stripe-msg
 	{
+		gap: 10px;
 		font-size: 0.78rem;
-		gap: 8px;
+	}
+
+	.stripe-cta
+	{
+		padding: 3px 11px;
+		font-size: 0.72rem;
 	}
 
 	.stripe-msg-icon
@@ -423,14 +461,14 @@ body.stripe-is-hidden #site-header
 	top: 0;
 }
 
-/* solid frosted espresso state on scroll */
+/* solid dark green state on scroll */
 #site-header.header-scrolled
 {
 	height: var(--header-h-scrolled);
-	background: rgba(35, 17, 16, 0.94);
+	background: rgba(12, 31, 22, 0.96);
 	backdrop-filter: blur(14px);
 	-webkit-backdrop-filter: blur(14px);
-	box-shadow: 0 10px 30px rgba(35, 17, 16, 0.35);
+	box-shadow: 0 10px 30px rgba(12, 31, 22, 0.35);
 }
 
 #site-header .container
@@ -494,7 +532,7 @@ body.stripe-is-hidden #site-header
 	transition: color 0.3s ease;
 }
 
-/* golden sun animated underline */
+/* beige animated underline */
 .main-nav a::after
 {
 	content: "";
@@ -503,7 +541,7 @@ body.stripe-is-hidden #site-header
 	bottom: 0;
 	width: 100%;
 	height: 2px;
-	background: var(--gradient-sunset);
+	background: var(--color-accent);
 	transform: scaleX(0);
 	transform-origin: right;
 	transition: transform 0.35s ease;
@@ -547,7 +585,7 @@ body.stripe-is-hidden #site-header
 .checkbtn:hover
 {
 	color: var(--color-accent);
-	background-color: rgba(255, 248, 242, 0.08);
+	background-color: rgba(251, 248, 242, 0.08);
 }
 
 .nav-overlay
@@ -587,6 +625,12 @@ body.stripe-is-hidden #site-header
 	border-radius: 4px;
 }
 
+/* drawer-only extras (contact shortcuts, socials, address) stay hidden on desktop */
+.nav-extra
+{
+	display: none;
+}
+
 /* header end */
 
 /* header responsive */
@@ -623,7 +667,7 @@ body.stripe-is-hidden #site-header
 	#check:checked + .checkbtn
 	{
 		color: var(--color-accent);
-		background-color: rgba(255, 248, 242, 0.08);
+		background-color: rgba(251, 248, 242, 0.08);
 	}
 
 	/* mobile slide-out drawer: deep espresso with a soft sunset glow in the corner */
@@ -647,7 +691,6 @@ body.stripe-is-hidden #site-header
 		padding: calc(var(--stripe-h) + var(--header-h) - 8px) 28px 28px;
 
 		background: var(--bg-darker);
-			
 		box-shadow: -16px 0 40px rgba(0, 0, 0, 0.55);
 
 		/* hidden (and out of the tab order) until opened */
@@ -757,7 +800,7 @@ body.stripe-is-hidden #site-header
 		color: var(--bg-darker);
 		font-size: 1.05rem;
 		letter-spacing: 0.04em;
-		/* box-shadow: 0 12px 28px rgba(229, 80, 51, 0.3); */
+		box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
 	}
 
 	.main-nav > a.nav-cta::after
@@ -770,6 +813,25 @@ body.stripe-is-hidden #site-header
 	{
 		color: var(--bg-darker);
 		filter: brightness(1.06);
+	}
+
+	/* contact shortcuts, socials and address, pinned to the bottom of the drawer */
+	.nav-extra
+	{
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		margin-top: auto;
+		padding-top: 32px;
+
+		opacity: 0;
+		transition: opacity 0.35s ease;
+	}
+
+	#check:checked ~ .main-nav .nav-extra
+	{
+		opacity: 1;
+		transition-delay: 0.35s;
 	}
 
 	.nav-quick
@@ -864,7 +926,7 @@ body.stripe-is-hidden #site-header
 		position: fixed;
 		inset: 0;
 		z-index: 200;
-		background: rgba(26, 12, 11, 0.7);
+		background: rgba(12, 31, 22, 0.7);
 		backdrop-filter: blur(4px);
 		-webkit-backdrop-filter: blur(4px);
 
@@ -974,6 +1036,8 @@ body.stripe-is-hidden #site-header
 	background-size: cover;
 	background-position: 62% center;
 	background-repeat: no-repeat;
+	/* black and white photo, so the green tint above gives it the new colours instead of the orange sunset */
+	filter: grayscale(1) contrast(1.08);
 	transform: scale(1.04);
 	animation: heroZoom 18s ease-out forwards;
 }
@@ -990,26 +1054,14 @@ body.stripe-is-hidden #site-header
 	}
 }
 
-/* directional espresso vignette: keeps left text crisp while letting sun & palms shine */
+/* flat dark green tint over the photo (no gradient) so the text reads clearly */
 .hero-overlay
 {
 	position: absolute;
 	inset: 0;
 	z-index: 2;
 
-	background:
-		linear-gradient(
-			180deg,
-			rgba(35, 17, 16, 0.58) 0%,
-			rgba(35, 17, 16, 0.12) 32%,
-			rgba(35, 17, 16, 0.45) 100%
-		),
-		linear-gradient(
-			90deg,
-			rgba(35, 17, 16, 0.78) 0%,
-			rgba(35, 17, 16, 0.48) 48%,
-			rgba(35, 17, 16, 0.15) 100%
-		);
+	background: rgba(12, 31, 22, 0.62);
 }
 
 /* layout: text on the left, event poster on the right */
@@ -1045,7 +1097,7 @@ body.stripe-is-hidden #site-header
 	text-transform: uppercase;
 	color: var(--text-light);
 	margin-bottom: 18px;
-	text-shadow: 0 6px 28px rgba(35, 17, 16, 0.5);
+	text-shadow: 0 6px 28px rgba(12, 31, 22, 0.5);
 }
 
 /* "Join us and enjoy" + rotating words */
@@ -1057,7 +1109,7 @@ body.stripe-is-hidden #site-header
 	line-height: 1.2;
 	color: var(--text-light);
 	margin-bottom: 36px;
-	text-shadow: 0 4px 18px rgba(35, 17, 16, 0.4);
+	text-shadow: 0 4px 18px rgba(12, 31, 22, 0.4);
 }
 
 /* shared look: "SPICE" and the rotating words */
@@ -1069,13 +1121,9 @@ body.stripe-is-hidden #site-header
 	font-weight: 800;
 	line-height: 1.1;
 
-	background: var(--gradient-sunset);
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-	color: transparent;
-	text-shadow: none;
-	filter: drop-shadow(0 6px 20px rgba(35, 17, 16, 0.45));
+	/* solid beige now (the class name is kept so the html does not change) */
+	color: var(--beige-200);
+	text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
 .hero-sub .gradient-text
@@ -1162,8 +1210,8 @@ body.stripe-is-hidden #site-header
 	position: relative;
 	overflow: hidden;
 	box-shadow:
-		0 30px 60px rgba(26, 12, 11, 0.55),
-		0 0 0 1px rgba(255, 248, 242, 0.08);
+		0 30px 60px rgba(12, 31, 22, 0.55),
+		0 0 0 1px rgba(251, 248, 242, 0.08);
 	transform: rotate(1.5deg);
 	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
 }
@@ -1198,7 +1246,7 @@ body.stripe-is-hidden #site-header
 {
 	padding: 4px 12px;
 	border-radius: 999px;
-	background: var(--gradient-sunset);
+	background: var(--color-accent);
 	color: var(--bg-darker);
 	font-size: 0.78rem;
 	font-weight: 700;
@@ -1254,8 +1302,8 @@ body.stripe-is-hidden #site-header
 	{
 		transform: rotate(0deg) translateY(-4px);
 		box-shadow:
-			0 40px 70px rgba(26, 12, 11, 0.6),
-			0 0 0 1px rgba(253, 185, 39, 0.35);
+			0 40px 70px rgba(12, 31, 22, 0.6),
+			0 0 0 1px rgba(233, 221, 200, 0.45);
 	}
 }
 
@@ -1290,12 +1338,7 @@ body.stripe-is-hidden #site-header
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(
-		180deg,
-		rgba(26, 12, 11, 0.1) 0%,
-		rgba(26, 12, 11, 0.35) 40%,
-		rgba(26, 12, 11, 0.92) 100%
-	);
+	background: rgba(12, 31, 22, 0.72);
 }
 
 .poster-made > span
@@ -1340,7 +1383,7 @@ body.stripe-is-hidden #site-header
 .poster-made-foot
 {
 	padding-top: 12px;
-	border-top: 1px solid rgba(255, 248, 242, 0.2);
+	border-top: 1px solid rgba(251, 248, 242, 0.2);
 	color: var(--text-muted-light);
 	font-size: 0.85rem;
 }
@@ -1436,15 +1479,10 @@ body.stripe-is-hidden #site-header
 		background-position: 58% center;
 	}
 
-	/* stronger bottom gradient on mobile so lower-aligned text stays legible over palms */
+	/* a little darker on mobile so the text stays clear over the palms */
 	.hero-overlay
 	{
-		background: linear-gradient(
-			180deg,
-			rgba(35, 17, 16, 0.52) 0%,
-			rgba(35, 17, 16, 0.22) 40%,
-			rgba(35, 17, 16, 0.88) 100%
-		);
+		background: rgba(12, 31, 22, 0.7);
 	}
 
 	.hero .container
@@ -1462,7 +1500,7 @@ body.stripe-is-hidden #site-header
 		letter-spacing: 0.16em;
 	}
 
-		/* no movement on tablet/mobile: no slide-up, no zoom, rotating words only fade */
+	/* no movement on tablet/mobile: no slide-up, no zoom, rotating words only fade */
 	.hero-img
 	{
 		animation: none;
@@ -1553,7 +1591,7 @@ body.stripe-is-hidden #site-header
 
 /* hero responsive end */
 
-/* menu overview */
+/* menu overview (new colours: green, beige, white; no gradients) */
 
 .menu-overview
 {
@@ -1643,37 +1681,31 @@ body.stripe-is-hidden #site-header
 
 .menu-btn--solid
 {
-	background: var(--bg-dark);
-	color: var(--text-light);
-	box-shadow: 0 12px 26px rgba(35, 17, 16, 0.18);
+	background: var(--green-700);
+	color: var(--white);
+	box-shadow: 0 12px 26px rgba(12, 31, 22, 0.18);
 }
 
 .menu-btn--solid i
 {
-	color: var(--color-accent);
+	color: var(--beige-200);
 }
 
 .menu-btn--solid:hover
 {
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
-}
-
-.menu-btn--solid:hover i
-{
-	color: var(--bg-darker);
+	background: var(--green-900);
 }
 
 .menu-btn--outline
 {
-	border: 1.5px solid var(--text-dark);
-	color: var(--text-dark);
+	border: 1.5px solid var(--green-700);
+	color: var(--green-700);
 }
 
 .menu-btn--outline:hover
 {
-	background: var(--text-dark);
-	color: var(--text-light);
+	background: var(--green-700);
+	color: var(--white);
 }
 
 .menu-btn--outline:hover i
@@ -1698,13 +1730,15 @@ body.stripe-is-hidden #site-header
 
 	background: var(--bg-card-light);
 	border: 1px solid var(--border-light);
-	box-shadow: 0 10px 30px rgba(35, 17, 16, 0.06);
+	box-shadow: 0 10px 30px rgba(12, 31, 22, 0.06);
 }
 
 /* cards appear one after another as they scroll in */
 .menu-card.reveal:nth-child(2) { transition-delay: 0.08s; }
 .menu-card.reveal:nth-child(3) { transition-delay: 0.16s; }
 .menu-card.reveal:nth-child(4) { transition-delay: 0.24s; }
+.menu-card.reveal:nth-child(5) { transition-delay: 0.08s; }
+.menu-card.reveal:nth-child(6) { transition-delay: 0.16s; }
 
 /* photo on the left of the card, full height */
 .menu-card-photo
@@ -1712,7 +1746,7 @@ body.stripe-is-hidden #site-header
 	flex: 0 0 40%;
 	min-height: 260px;
 	overflow: hidden;
-	background: var(--bg-dark);
+	background: var(--green-900);
 }
 
 .menu-card-photo img
@@ -1737,10 +1771,10 @@ body.stripe-is-hidden #site-header
 	height: 46px;
 	border-radius: 50%;
 
-	background: var(--gradient-sunset);
-	color: var(--bg-dark);
+	background: var(--green-700);
+	color: var(--beige-200);
 	font-size: 1.1rem;
-	box-shadow: 0 0 0 4px var(--bg-card-light), 0 8px 18px rgba(229, 80, 51, 0.3);
+	box-shadow: 0 0 0 4px var(--bg-card-light), 0 8px 18px rgba(12, 31, 22, 0.25);
 }
 
 .menu-card-body
@@ -1753,9 +1787,43 @@ body.stripe-is-hidden #site-header
 	padding: 30px 28px 24px 42px;
 }
 
-.menu-card-title
+/* title with the starting price on the right */
+.menu-card-head
+{
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 4px;
+}
+
+.menu-card-price
+{
+	flex-shrink: 0;
+	padding: 5px 12px;
+	border-radius: 999px;
+
+	background: var(--green-100);
+	color: var(--green-700);
+	font-family: var(--font-body-two);
+	font-size: 0.85rem;
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+.menu-card-sub
 {
 	margin-bottom: 16px;
+	color: var(--beige-700);
+	font-family: var(--font-body-two);
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.menu-card-title
+{
 
 	font-family: var(--font-body-two);
 	font-size: 1.4rem;
@@ -1778,8 +1846,8 @@ body.stripe-is-hidden #site-header
 	padding: 6px 12px;
 	border-radius: 999px;
 
-	background: var(--bg-light-2);
-	color: var(--text-muted-dark);
+	background: var(--beige-100);
+	color: var(--gray-700);
 	font-size: 0.9rem;
 	line-height: 1.35;
 }
@@ -1795,7 +1863,7 @@ body.stripe-is-hidden #site-header
 	gap: 10px;
 	min-height: 44px;
 
-	color: var(--color-primary-hover);
+	color: var(--green-700);
 	font-family: var(--font-body-two);
 	font-size: 1rem;
 	font-weight: 700;
@@ -1822,7 +1890,7 @@ body.stripe-is-hidden #site-header
 .menu-btn:focus-visible,
 .menu-link:focus-visible
 {
-	outline: 3px solid var(--color-accent);
+	outline: 3px solid var(--green-700);
 	outline-offset: 3px;
 }
 
@@ -1832,7 +1900,7 @@ body.stripe-is-hidden #site-header
 	.menu-card:hover
 	{
 		transform: translateY(-6px);
-		box-shadow: 0 22px 44px rgba(35, 17, 16, 0.14);
+		box-shadow: 0 22px 44px rgba(12, 31, 22, 0.14);
 	}
 
 	.menu-card:hover .menu-card-photo img
@@ -1988,19 +2056,16 @@ body.stripe-is-hidden #site-header
 
 /* menu overview responsive end */
 
-/* events overview (homepage "What's On"; the events page keeps its own .events-overview styles above) */
+/* events overview, homepage "What's On" (new colours: dark green, beige, white; no gradients) */
 
-.whats-on
+.eo
 {
 	padding: 100px 0 110px;
-	background: var(--bg-dark);
-		/* radial-gradient(70% 60% at 100% 0%, rgba(229, 80, 51, 0.18) 0%, transparent 60%),
-		radial-gradient(60% 50% at 0% 100%, rgba(253, 185, 39, 0.10) 0%, transparent 60%), */
-		
+	background: var(--green-900);
 	color: var(--text-light);
 }
 
-.whats-on .container
+.eo .container
 {
 	width: 100%;
 	max-width: 1300px;
@@ -2009,17 +2074,22 @@ body.stripe-is-hidden #site-header
 }
 
 /* heading: title + intro left, "All events" right */
-.wo-head
+.eo-head
 {
 	display: flex;
 	align-items: flex-end;
 	justify-content: space-between;
 	flex-wrap: wrap;
-	gap: 20px 40px;
+	gap: 24px 48px;
 	margin-bottom: 48px;
 }
 
-.wo-title
+.eo-head-text
+{
+	max-width: 620px;
+}
+
+.eo-title
 {
 	margin-bottom: 14px;
 
@@ -2029,232 +2099,18 @@ body.stripe-is-hidden #site-header
 	line-height: 1.05;
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
-	color: var(--text-light);
+	color: var(--beige-50);
 }
 
-.wo-intro
+.eo-intro
 {
 	font-size: 1.1rem;
 	line-height: 1.7;
 	color: var(--text-muted-light);
 }
 
-.wo-all
-{
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	min-height: 44px;
-
-	color: var(--color-accent);
-	font-family: var(--font-body-two);
-	font-weight: 700;
-	border-bottom: 2px solid transparent;
-	transition: border-color 0.3s ease;
-}
-
-.wo-all i
-{
-	font-size: 0.85rem;
-	transition: transform 0.3s ease;
-}
-
-.wo-all:hover
-{
-	border-bottom-color: currentColor;
-}
-
-.wo-all:hover i
-{
-	transform: translateX(5px);
-}
-
-/* featured event card: poster left, details right */
-.wo-event
-{
-	display: grid;
-	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-	gap: clamp(28px, 4vw, 56px);
-	align-items: center;
-	padding: clamp(20px, 3vw, 36px);
-
-	background: var(--bg-card-dark);
-	border: 1px solid var(--border-dark);
-	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
-}
-
-.wo-event[hidden],
-.wo-empty[hidden]
-{
-	display: none;
-}
-
-.wo-poster
-{
-	display: block;
-	overflow: hidden;
-	background: var(--bg-darker);
-	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-}
-
-.wo-poster img
-{
-	width: 100%;
-	height: auto;
-	max-height: 560px;
-	object-fit: contain;
-	transition: transform 0.6s ease;
-}
-
-/* date tile + tag + name */
-.wo-top
-{
-	display: flex;
-	align-items: center;
-	gap: 20px;
-	margin-bottom: 24px;
-}
-
-.wo-date
-{
-	flex-shrink: 0;
-	display: grid;
-	place-items: center;
-	align-content: center;
-	width: 84px;
-	height: 84px;
-	border-radius: 18px;
-
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
-	font-family: var(--font-body-two);
-	line-height: 1;
-}
-
-.wo-date-day
-{
-	font-size: 2.1rem;
-	font-weight: 900;
-}
-
-.wo-date-month
-{
-	margin-top: 4px;
-	font-size: 0.85rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-}
-
-.wo-tag
-{
-	display: inline-block;
-	margin-bottom: 8px;
-	color: var(--color-accent);
-	font-family: var(--font-body-two);
-	font-size: 0.9rem;
-	font-weight: 600;
-}
-
-.wo-name
-{
-	font-family: var(--font-body-two);
-	font-size: clamp(1.6rem, 3vw, 2.4rem);
-	font-weight: 800;
-	line-height: 1.1;
-	color: var(--text-light);
-}
-
-.wo-meta
-{
-	display: grid;
-	gap: 12px;
-	margin-bottom: 28px;
-}
-
-.wo-meta li
-{
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	color: var(--text-muted-light);
-	font-size: 1.05rem;
-}
-
-.wo-meta i
-{
-	width: 18px;
-	text-align: center;
-	color: var(--color-accent);
-}
-
-/* countdown, restyled for the dark card */
-.whats-on .events-countdown
-{
-	margin-bottom: 28px;
-}
-
-.whats-on .countdown-grid
-{
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 10px;
-	max-width: 420px;
-}
-
-.whats-on .countdown-unit
-{
-	display: grid;
-	justify-items: center;
-	gap: 4px;
-	padding: 14px 6px;
-	border-radius: 14px;
-	background: var(--bg-darker);
-	border: 1px solid var(--border-dark);
-}
-
-.whats-on .countdown-num
-{
-	font-family: var(--font-body-two);
-	font-size: clamp(1.5rem, 3vw, 2rem);
-	font-weight: 800;
-	line-height: 1;
-	color: var(--text-light);
-	font-variant-numeric: tabular-nums;
-}
-
-.whats-on .countdown-label
-{
-	color: var(--text-muted-light);
-	font-size: 0.75rem;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-
-.whats-on .countdown-note
-{
-	margin-top: 10px;
-	color: var(--text-muted-light);
-	font-size: 0.85rem;
-}
-
-.whats-on .countdown-message
-{
-	color: var(--color-accent);
-	font-family: var(--font-body-two);
-	font-size: 1.2rem;
-	font-weight: 700;
-}
-
 /* buttons */
-.wo-actions
-{
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px;
-}
-
-.wo-btn
+.eo-btn
 {
 	display: inline-flex;
 	align-items: center;
@@ -2266,518 +2122,553 @@ body.stripe-is-hidden #site-header
 
 	font-family: var(--font-body-two);
 	font-size: 0.98rem;
-	font-weight: 700;
+	font-weight: 600;
 	white-space: nowrap;
-	transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
+	transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.wo-btn i
+.eo-btn i
 {
+	font-size: 0.9rem;
 	transition: transform 0.3s ease;
 }
 
-.wo-btn--solid
+.eo-btn--solid
 {
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
-	box-shadow: 0 12px 28px rgba(229, 80, 51, 0.1);
+	background: var(--beige-200);
+	color: var(--green-900);
 }
 
-.wo-btn--solid:hover
+.eo-btn--solid:hover
 {
-	filter: brightness(1.06);
+	background: var(--beige-50);
 }
 
-.wo-btn--solid:hover i
+.eo-btn--outline
+{
+	border: 1.5px solid var(--beige-200);
+	color: var(--beige-200);
+}
+
+.eo-btn--outline:hover
+{
+	background: var(--beige-200);
+	color: var(--green-900);
+}
+
+.eo-btn:hover .fa-arrow-right
 {
 	transform: translateX(4px);
 }
 
-.wo-btn--outline
-{
-	border: 1.5px solid rgba(255, 248, 242, 0.35);
-	color: var(--text-light);
-}
-
-.wo-btn--outline:hover
-{
-	border-color: var(--color-accent);
-	color: var(--color-accent);
-}
-
-/* "no events" card */
-.wo-empty
+/* next event: poster left, details right */
+.eo-next
 {
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+	gap: 48px;
 	align-items: center;
-	gap: 24px;
-	padding: 32px 36px;
+	padding: 24px;
 
-	background: var(--bg-card-dark);
-	border: 1px dashed var(--border-dark);
-	border-radius: 24px;
+	background: var(--green-800);
+	border: 1px solid var(--border-dark);
 }
 
-.wo-empty-icon
+/* posters (the big one and the weekly ones) */
+.eo-poster,
+.eo-week-poster
+{
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+	background: var(--green-950);
+}
+
+.eo-poster img,
+.eo-week-poster img
+{
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+/* "poster coming soon" panel, sits under the image and shows when the image is missing */
+.eo-poster-missing
+{
+	position: absolute;
+	inset: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 20px;
+
+	border: 1px solid var(--border-dark);
+	
+	text-align: center;
+}
+
+.eo-poster-missing-name
+{
+	font-family: var(--font-display);
+	font-size: clamp(1.4rem, 3vw, 2.4rem);
+	font-style: italic;
+	line-height: 1.15;
+	color: var(--beige-200);
+}
+
+.eo-week-poster .eo-poster-missing-name
+{
+	font-size: 1.35rem;
+}
+
+.eo-poster-missing-note
+{
+	font-family: var(--font-body-two);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--gray-300);
+}
+
+.is-missing img
+{
+	visibility: hidden;
+}
+
+/* details */
+.eo-details
+{
+	padding: 12px 24px 12px 0;
+}
+
+.eo-top
+{
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 26px;
+}
+
+/* date tile */
+.eo-date
+{
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 84px;
+	height: 84px;
+
+	background: var(--beige-200);
+	
+	color: var(--green-900);
+	font-family: var(--font-body-two);
+	line-height: 1;
+}
+
+.eo-date-day
+{
+	font-size: 2.1rem;
+	font-weight: 800;
+}
+
+.eo-date-month
+{
+	margin-top: 4px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.eo-tag
+{
+	display: inline-block;
+	margin-bottom: 8px;
+	padding: 5px 12px;
+	border: 1px solid var(--beige-200);
+	border-radius: 999px;
+
+	font-family: var(--font-body-two);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--beige-200);
+}
+
+/* a special event gets a filled beige tag */
+.eo-next.is-special .eo-tag
+{
+	background: var(--beige-200);
+	color: var(--green-900);
+}
+
+.eo-name
+{
+	font-family: var(--font-body-two);
+	font-size: clamp(2rem, 4vw, 3.2rem);
+	font-weight: 700;
+	line-height: 1.08;
+	color: var(--white);
+}
+
+.eo-meta
 {
 	display: grid;
-	place-items: center;
-	width: 64px;
-	height: 64px;
-	border-radius: 50%;
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
-	font-size: 1.5rem;
+	gap: 12px;
+	margin-bottom: 30px;
+	padding: 22px 0;
+	border-top: 1px solid var(--border-dark);
+	border-bottom: 1px solid var(--border-dark);
+	list-style: none;
 }
 
-.wo-empty .wo-name
+.eo-meta li
 {
-	font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-	margin-bottom: 8px;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-size: 1.05rem;
+	color: var(--beige-50);
 }
 
-.wo-empty-text
+.eo-meta i
 {
+	width: 20px;
+	text-align: center;
+	color: var(--beige-200);
+}
+
+/* countdown */
+.eo-countdown
+{
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+	max-width: 440px;
+	margin-bottom: 30px;
+}
+
+.eo-countdown[hidden]
+{
+	display: none;
+}
+
+.eo-count
+{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 14px 6px 12px;
+
+	background: var(--green-900);
+	border: 1px solid var(--border-dark);
+	
+}
+
+.eo-count-num
+{
+	font-family: var(--font-body-two);
+	font-size: 1.9rem;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: var(--white);
+}
+
+.eo-count-label
+{
+	margin-top: 6px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
 	color: var(--text-muted-light);
-	line-height: 1.6;
+}
+
+.eo-actions
+{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
 }
 
 /* weekly nights */
-.wo-sub
+.eo-sub
 {
 	margin: 64px 0 24px;
 
 	font-family: var(--font-body-two);
-	font-size: clamp(1.4rem, 2.6vw, 2rem);
-	font-weight: 700;
-	color: var(--text-light);
+	font-size: 1.8rem;
+	font-weight: 900;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--beige-200);
 }
 
-.wo-weekly
+.eo-weekly
 {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 24px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	list-style: none;
 }
 
-.wo-week
-{
-	position: relative;
-	isolation: isolate;
-	overflow: hidden;
-	min-height: 300px;
+.eo-week.reveal:nth-child(2) { transition-delay: 0.08s; }
+.eo-week.reveal:nth-child(3) { transition-delay: 0.16s; }
+.eo-week.reveal:nth-child(4) { transition-delay: 0.24s; }
 
+.eo-week-link
+{
 	display: flex;
 	flex-direction: column;
-	justify-content: flex-end;
-	gap: 8px;
-	padding: 28px;
+	height: 100%;
+	overflow: hidden;
 
-	background-size: cover;
-	background-position: center 30%;
-	color: var(--text-light);
+	background: var(--green-800);
+	border: 1px solid var(--border-dark);
+	color: inherit;
+	transition: border-color 0.3s ease;
+}
+
+.eo-week-body
+{
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 18px 20px 22px;
+}
+
+.eo-week-day
+{
 	font-family: var(--font-body-two);
-}
-
-/* espresso wash so the text reads over the photo */
-.wo-week::before
-{
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: linear-gradient(180deg, rgba(26, 12, 11, 0.05) 0%, rgba(26, 12, 11, 0.4) 45%, rgba(26, 12, 11, 0.92) 100%);
-	transition: background-color 0.4s ease;
-}
-
-.wo-week-day
-{
-	align-self: flex-start;
-	padding: 4px 12px;
-	border-radius: 999px;
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
-	font-size: 0.8rem;
+	font-size: 0.78rem;
 	font-weight: 700;
-}
-
-.wo-week-name
-{
-	font-size: clamp(1.7rem, 3vw, 2.4rem);
-	font-weight: 900;
-	line-height: 1.05;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
+	color: var(--beige-200);
 }
 
-.wo-week-text
+.eo-week-name
 {
-	color: var(--text-muted-light);
-	font-family: var(--font-body);
-	font-size: 1rem;
-}
-
-.wo-week-link
-{
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	margin-top: 6px;
-	color: var(--color-accent);
+	font-family: var(--font-body-two);
+	font-size: 1.4rem;
 	font-weight: 700;
+	line-height: 1.2;
+	color: var(--white);
 }
 
-.wo-week-link i
+.eo-week-dj
 {
-	font-size: 0.85rem;
-	transition: transform 0.3s ease;
+	font-size: 0.95rem;
+	line-height: 1.5;
+	color: var(--text-muted-light);
+	font-weight: bold;
 }
 
-.wo-all:focus-visible,
-.wo-btn:focus-visible,
-.wo-poster:focus-visible,
-.wo-week:focus-visible
+/* "Next up" flag shows on the weekly night that is in the big card */
+.eo-week-flag
 {
-	outline: 3px solid var(--color-accent);
+	display: none;
+	margin-top: auto;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--beige-200);
+
+	font-family: var(--font-body-two);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--green-900);
+}
+
+.eo-week.is-next .eo-week-flag
+{
+	display: inline-block;
+}
+
+.eo-week.is-next .eo-week-body
+{
+	padding-bottom: 20px;
+}
+
+/* keyboard focus */
+.eo-btn:focus-visible,
+.eo-poster:focus-visible,
+.eo-week-link:focus-visible
+{
+	outline: 2px solid var(--beige-200);
 	outline-offset: 3px;
 }
 
 @media (hover: hover)
 {
-	.wo-poster:hover img
+	.eo-poster:hover img,
+	.eo-week-link:hover img
 	{
-		transform: scale(1.03);
-	}
-
-	.wo-week:hover
-	{
-		transform: translateY(-6px);
-		box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-	}
-
-	.wo-week:hover .wo-week-link i
-	{
-		transform: translateX(5px);
+		transform: scale(1.04);
 	}
 }
 
-/* events overview (what's on) end */
+/* events overview end */
 
-/* events overview (what's on) responsive */
+/* events overview responsive */
 
-@media (max-width: 900px)
+@media (max-width: 1024px)
 {
-	/* poster on top, details underneath */
-	.wo-event
+	.eo-next
 	{
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+		gap: 32px;
 	}
 
-	.wo-poster
+	.eo-weekly
 	{
-		max-width: 420px;
-	}
-
-	.wo-empty
-	{
-		grid-template-columns: auto minmax(0, 1fr);
-	}
-
-	.wo-empty .wo-btn
-	{
-		grid-column: 1 / -1;
-		justify-self: start;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (max-width: 768px)
 {
-	.whats-on
+	.eo
 	{
 		padding: 80px 0 90px;
 	}
 
-	.whats-on .container
+	.eo .container
 	{
 		padding: 0 24px;
 	}
 
-	.wo-weekly
+	/* poster on top, details underneath */
+	.eo-next
 	{
 		grid-template-columns: minmax(0, 1fr);
-		gap: 20px;
+		gap: 26px;
+		padding: 18px;
 	}
 
-	.wo-week
+	.eo-poster
 	{
-		min-height: 260px;
+		width: 100%;
+		max-width: 420px;
+	}
+
+	.eo-details
+	{
+		padding: 0 6px 10px;
+	}
+
+	.eo-sub
+	{
+		margin-top: 52px;
 	}
 }
 
 @media (max-width: 480px)
 {
-	.whats-on
+	.eo
 	{
 		padding: 60px 0 70px;
 	}
 
-	.whats-on .container
+	.eo .container
 	{
 		padding: 0 16px;
 	}
 
-	.wo-event
+	.eo-next
 	{
-		padding: 16px 16px 22px;
+		padding: 14px;
 	}
 
-	.wo-poster
-	{
-		max-width: none;
-	}
-
-	.wo-date
-	{
-		width: 68px;
-		height: 68px;
-		border-radius: 14px;
-	}
-
-	.wo-date-day
-	{
-		font-size: 1.7rem;
-	}
-
-	.wo-top
+	.eo-top
 	{
 		gap: 14px;
 	}
 
-	.whats-on .countdown-grid
+	.eo-date
+	{
+		width: 68px;
+		height: 68px;
+	}
+
+	.eo-date-day
+	{
+		font-size: 1.7rem;
+	}
+
+	.eo-countdown
 	{
 		gap: 6px;
 	}
 
-	.wo-actions,
-	.wo-btn
+	.eo-count-num
+	{
+		font-size: 1.5rem;
+	}
+
+	.eo-actions,
+	.eo-actions .eo-btn
 	{
 		width: 100%;
 	}
 
-	.wo-empty
+	/* weekly nights: small poster on the left, text on the right */
+	.eo-weekly
 	{
 		grid-template-columns: minmax(0, 1fr);
-		padding: 26px 22px;
+		gap: 14px;
 	}
 
-	.wo-empty .wo-btn
+	.eo-week-link
 	{
-		width: 100%;
+		flex-direction: row;
 	}
 
-	.wo-week
+	.eo-week-poster
 	{
-		padding: 22px;
+		flex: none;
+		width: 110px;
+		aspect-ratio: auto;
 	}
-}
 
-/* events overview (what's on) responsive end */
-
-/* about page intro (adds to the shared page intro; only about.html uses .page-intro--about). Reuses the menu page's .page-lede and .menu-jump styles */
-
-/* ".page-intro.page-intro--about" (two classes) so this always wins over the shared .page-intro photo background, wherever it sits in style.css */
-.page-intro.page-intro--about
-{
-	padding-bottom: 72px;
-	background:	var(--bg-dark);
-}
-
-/* no photo tint needed here: the polaroids are the picture */
-.page-intro.page-intro--about::before
-{
-	display: none;
-}
-
-/* the sections below have their own top padding, so the jump links only need to clear the header */
-.page-intro--about ~ .jump-target
-{
-	scroll-margin-top: var(--header-h-scrolled);
-}
-
-/* three polaroids fanned out on the right */
-.about-intro-photos
-{
-	position: absolute;
-	top: calc(50% + (var(--stripe-h) + var(--header-h)) / 2);
-	right: 3%;
-	width: min(38vw, 520px);
-	height: min(30vw, 400px);
-	translate: 0 -50%;
-	pointer-events: none;
-}
-
-.aip
-{
-	position: absolute;
-	margin: 0;
-	padding: 10px 10px 0;
-
-	background: #FFF8F2;
-	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
-	animation: aipFloat 7s ease-in-out infinite;
-}
-
-.aip img
-{
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 4 / 3;
-	object-fit: cover;
-}
-
-.aip figcaption
-{
-	padding: 8px 4px 10px;
-	color: var(--text-dark);
-	font-family: var(--font-body);
-	font-size: clamp(0.8rem, 1.1vw, 1rem);
-	font-weight: bold;
-	text-align: center;
-}
-
-.aip--kitchen
-{
-	left: 0;
-	top: 0;
-	width: 50%;
-	rotate: -8deg;
-}
-
-.aip--lounge
-{
-	right: 0;
-	bottom: 0;
-	width: 50%;
-	rotate: 6deg;
-	animation-delay: -2.5s;
-}
-
-/* the front photo covers the right of the kitchen photo, so its caption sits left */
-.aip--kitchen figcaption
-{
-	padding-left: 12px;
-	text-align: left;
-}
-
-/* front photo, portrait, between the other two */
-.aip--music
-{
-	left: 33%;
-	top: 8%;
-	z-index: 1;
-	width: 34%;
-	rotate: -2deg;
-	animation-delay: -5s;
-}
-
-.aip--music img
-{
-	aspect-ratio: 3 / 4;
-	object-position: center 20%;
-}
-
-@keyframes aipFloat
-{
-	0%, 100% { translate: 0 0; }
-	50% { translate: 0 -8px; }
-}
-
-.page-intro--about .breadcrumb,
-.page-intro--about .page-title,
-.page-intro--about .page-lede,
-.page-intro--about .menu-jump
-{
-	max-width: min(560px, 50vw);
-}
-
-@media (prefers-reduced-motion: reduce)
-{
-	.aip
+	.eo-week-poster .eo-poster-missing
 	{
-		animation: none;
+		inset: 8px;
+		padding: 8px;
+	}
+
+	.eo-week-poster .eo-poster-missing-name
+	{
+		font-size: 1rem;
+	}
+
+	.eo-week-body
+	{
+		padding: 16px;
 	}
 }
 
-/* about page intro end */
+/* events overview responsive end */
 
-/* about page intro responsive */
-
-/* tablet and phones: the polaroids sit under the text, smaller */
-@media (max-width: 900px)
-{
-	.about-intro-photos
-	{
-		position: relative;
-		top: auto;
-		right: auto;
-		z-index: 1;
-		width: min(100% - 48px, 460px);
-		height: 300px;
-		margin: 40px auto 0;
-		translate: none;
-	}
-
-	.aip figcaption
-	{
-		font-size: 0.9rem;
-	}
-
-	.page-intro--about .breadcrumb,
-	.page-intro--about .page-title,
-	.page-intro--about .page-lede,
-	.page-intro--about .menu-jump
-	{
-		max-width: 640px;
-	}
-
-	/* the photos come after the text on small screens */
-	.page-intro.page-intro--about
-	{
-		display: flex;
-		flex-direction: column-reverse;
-		padding-bottom: 56px;
-	}
-}
-
-@media (max-width: 480px)
-{
-	.about-intro-photos
-	{
-		width: calc(100% - 40px);
-		height: 230px;
-		margin-top: 32px;
-	}
-
-	.aip
-	{
-		padding: 6px 6px 0;
-	}
-
-	.aip figcaption
-	{
-		padding: 6px 2px 7px;
-		font-size: 0.78rem;
-	}
-}
-
-/* about page intro responsive end */
-
-/* footer (homepage; the other pages keep the .site-footer styles above until they get this markup) */
+/* footer (homepage; new colours: beige call to action band, deep green footer, no gradients) */
 
 .ft
 {
-	background: var(--bg-darker);
+	background: var(--green-950);
 	color: var(--text-light);
 }
 
@@ -2789,11 +2680,11 @@ body.stripe-is-hidden #site-header
 	padding: 0 40px;
 }
 
-/* call to action band in the sunset gradient */
+/* call to action band in solid beige */
 .ft-cta
 {
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
+	background: var(--beige-200);
+	color: var(--green-900);
 }
 
 .ft-cta .container
@@ -2803,8 +2694,8 @@ body.stripe-is-hidden #site-header
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: 24px 48px;
-	padding-top: 48px;
-	padding-bottom: 48px;
+	padding-top: 52px;
+	padding-bottom: 52px;
 }
 
 .ft-cta-title
@@ -2816,6 +2707,7 @@ body.stripe-is-hidden #site-header
 	font-weight: 800;
 	line-height: 1.15;
 	text-wrap: balance;
+	color: var(--green-900);
 }
 
 .ft-cta-actions
@@ -2839,7 +2731,7 @@ body.stripe-is-hidden #site-header
 	font-size: 1rem;
 	font-weight: 700;
 	white-space: nowrap;
-	transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+	transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .ft-btn i
@@ -2849,13 +2741,13 @@ body.stripe-is-hidden #site-header
 
 .ft-btn--dark
 {
-	background: var(--bg-darker);
-	color: var(--text-light);
+	background: var(--green-700);
+	color: var(--white);
 }
 
 .ft-btn--dark:hover
 {
-	background: var(--bg-card-dark);
+	background: var(--green-900);
 }
 
 .ft-btn--dark:hover i
@@ -2865,26 +2757,26 @@ body.stripe-is-hidden #site-header
 
 .ft-btn--light
 {
-	border: 2px solid var(--bg-darker);
-	color: var(--bg-darker);
+	border: 2px solid var(--green-700);
+	color: var(--green-700);
 }
 
 .ft-btn--light:hover
 {
-	background: var(--bg-darker);
-	color: var(--text-light);
+	background: var(--green-700);
+	color: var(--white);
 }
 
 /* main footer: brand + three columns */
 .ft-main
 {
-	padding: 72px 0 56px;
+	padding: 76px 0 60px;
 }
 
 .ft-main .container
 {
 	display: grid;
-	grid-template-columns: 1.4fr 0.8fr 1fr 1.1fr;
+	grid-template-columns: 1.4fr 0.8fr 1.1fr 1.1fr;
 	gap: 48px;
 	align-items: start;
 }
@@ -2931,16 +2823,16 @@ body.stripe-is-hidden #site-header
 	border-radius: 50%;
 
 	border: 1px solid var(--border-dark);
-	color: var(--text-muted-light);
+	color: var(--beige-200);
 	font-size: 1.05rem;
 	transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
 .ft-social a:hover
 {
-	background: var(--color-accent);
-	border-color: var(--color-accent);
-	color: var(--bg-darker);
+	background: var(--beige-200);
+	border-color: var(--beige-200);
+	color: var(--green-950);
 }
 
 .ft-title
@@ -2948,9 +2840,11 @@ body.stripe-is-hidden #site-header
 	margin-bottom: 20px;
 
 	font-family: var(--font-body-two);
-	font-size: 1.1rem;
+	font-size: 0.85rem;
 	font-weight: 700;
-	color: var(--text-light);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--beige-200);
 }
 
 .ft-links
@@ -2970,7 +2864,7 @@ body.stripe-is-hidden #site-header
 
 .ft-links a:hover
 {
-	color: var(--color-accent);
+	color: var(--beige-50);
 	translate: 4px 0;
 }
 
@@ -2996,28 +2890,56 @@ body.stripe-is-hidden #site-header
 	width: 18px;
 	margin-top: 4px;
 	text-align: center;
-	color: var(--color-accent);
+	color: var(--beige-200);
 }
 
-.ft-item:hover
+a.ft-item:hover
 {
-	color: var(--text-light);
+	color: var(--beige-50);
 }
 
 .ft-label
 {
 	display: block;
-	color: var(--text-light);
+	color: var(--beige-50);
 	font-size: 0.8rem;
 	font-weight: 700;
 }
 
-.ft-item-link
+/* address + a big "Get directions" button */
+.ft-address
 {
-	display: block;
-	margin-top: 8px;
-	color: var(--color-accent);
+	margin-bottom: 20px;
+	font-size: 1.05rem;
+	color: var(--beige-50);
+}
+
+.ft-directions
+{
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 52px;
+	padding: 12px 26px;
+	border-radius: 999px;
+
+	background: var(--beige-200);
+	color: var(--green-900);
+	font-family: var(--font-body-two);
+	font-size: 1.1rem;
 	font-weight: 700;
+	white-space: nowrap;
+	transition: background 0.3s ease;
+}
+
+.ft-directions i
+{
+	font-size: 1.15rem;
+}
+
+.ft-directions:hover
+{
+	background: var(--beige-50);
 }
 
 /* bottom bar */
@@ -3041,7 +2963,7 @@ body.stripe-is-hidden #site-header
 
 .ft-bottom a
 {
-	color: var(--color-accent);
+	color: var(--beige-200);
 	font-weight: 700;
 	border-bottom: 2px solid transparent;
 	transition: border-color 0.25s ease;
@@ -3054,150 +2976,17 @@ body.stripe-is-hidden #site-header
 
 .ft a:focus-visible
 {
-	outline: 3px solid var(--color-accent);
+	outline: 3px solid var(--beige-200);
 	outline-offset: 3px;
 	border-radius: 6px;
 }
 
 .ft-cta a:focus-visible
 {
-	outline-color: var(--bg-darker);
+	outline-color: var(--green-900);
 }
 
 /* footer end */
-
-/* floating buttons: go up + whatsapp (bottom right, stacked so they never overlap) */
-
-.float-actions
-{
-	position: fixed;
-	right: max(20px, env(safe-area-inset-right));
-	bottom: max(20px, env(safe-area-inset-bottom));
-	z-index: 180; /* under the header (190), so the mobile menu covers them */
-
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 12px;
-	pointer-events: none;
-}
-
-.float-actions > *
-{
-	pointer-events: auto;
-}
-
-/* go up: hidden until the visitor has scrolled down (js adds .is-shown) */
-.to-top
-{
-	display: grid;
-	place-items: center;
-	width: 46px;
-	height: 46px;
-	margin-right: 5px; /* centres it over the larger whatsapp button */
-	border-radius: 50%;
-
-	/* ring fills up as you scroll (js sets --progress from 0 to 1) */
-	background:
-		radial-gradient(circle, var(--bg-darker) 0 19px, transparent 20px),
-		conic-gradient(var(--color-accent) calc(var(--progress, 0) * 360deg), var(--border-dark) 0);
-	color: var(--text-light);
-	font-size: 0.95rem;
-	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-
-	opacity: 0;
-	translate: 0 12px;
-	visibility: hidden;
-	transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s linear 0.3s, color 0.25s ease;
-}
-
-.to-top[hidden]
-{
-	display: none;
-}
-
-.to-top.is-shown
-{
-	opacity: 1;
-	translate: 0 0;
-	visibility: visible;
-	transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s, color 0.25s ease;
-}
-
-.to-top:hover
-{
-	color: var(--color-accent);
-}
-
-/* whatsapp: always there */
-.wa-float
-{
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	height: 56px;
-	min-width: 56px;
-	padding: 0 16px;
-	border-radius: 999px;
-
-	background: #25D366;
-	color: #FFFFFF;
-	font-family: var(--font-body-two);
-	font-weight: 700;
-	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-	transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.wa-float i
-{
-	font-size: 1.65rem;
-	margin: 0 auto;
-}
-
-/* "Chat with us" label slides out on hover (desktop only) */
-.wa-float-label
-{
-	max-width: 0;
-	overflow: hidden;
-	white-space: nowrap;
-	transition: max-width 0.35s ease;
-}
-
-@media (hover: hover)
-{
-	.wa-float:hover
-	{
-		transform: translateY(-3px);
-		box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-	}
-
-	.wa-float:hover .wa-float-label,
-	.wa-float:focus-visible .wa-float-label
-	{
-		max-width: 120px;
-	}
-}
-
-.to-top:focus-visible,
-.wa-float:focus-visible
-{
-	outline: 3px solid var(--color-accent);
-	outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce)
-{
-	.to-top,
-	.to-top.is-shown,
-	.wa-float,
-	.wa-float-label
-	{
-		transition: opacity 0.2s ease, visibility 0s;
-		translate: none;
-	}
-}
-
-/* floating buttons end */
 
 /* footer responsive */
 
@@ -3253,9 +3042,15 @@ body.stripe-is-hidden #site-header
 	}
 
 	.ft-cta-actions,
-	.ft-btn
+	.ft-btn,
+	.ft-directions
 	{
 		width: 100%;
+	}
+
+	.ft-directions
+	{
+		justify-content: center;
 	}
 
 	.ft-logo img
@@ -3286,6 +3081,317 @@ body.stripe-is-hidden #site-header
 }
 
 /* footer responsive end */
+
+/* floating buttons: go up + whatsapp (bottom right, stacked so they never overlap). New colours, no gradients */
+
+.float-actions
+{
+	position: fixed;
+	right: max(20px, env(safe-area-inset-right));
+	bottom: max(20px, env(safe-area-inset-bottom));
+	z-index: 180; /* under the header (190), so the mobile menu covers them */
+
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+	pointer-events: none;
+}
+
+.float-actions > *
+{
+	pointer-events: auto;
+}
+
+/* go up: hidden until the visitor has scrolled down (js adds .is-shown) */
+.to-top
+{
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin-right: 4px; /* centres it over the larger whatsapp button */
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	cursor: pointer;
+
+	background: var(--green-950);
+	color: var(--beige-200);
+	font-size: 0.95rem;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+
+	opacity: 0;
+	translate: 0 12px;
+	visibility: hidden;
+	transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s linear 0.3s, background 0.25s ease;
+}
+
+.to-top[hidden]
+{
+	display: none;
+}
+
+.to-top.is-shown
+{
+	opacity: 1;
+	translate: 0 0;
+	visibility: visible;
+	transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s, background 0.25s ease;
+}
+
+.to-top:hover
+{
+	background: var(--green-800);
+}
+
+/* ring fills up as you scroll (js sets --progress from 0 to 1) */
+.to-top-ring
+{
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	rotate: -90deg;
+}
+
+.to-top-ring circle
+{
+	fill: none;
+	stroke-width: 3;
+}
+
+.to-top-track
+{
+	stroke: var(--border-dark);
+}
+
+.to-top-bar
+{
+	stroke: var(--beige-200);
+	stroke-linecap: round;
+	stroke-dasharray: 100;
+	stroke-dashoffset: calc(100 - var(--progress, 0) * 100);
+}
+
+.to-top i
+{
+	position: relative;
+}
+
+/* whatsapp: always there */
+.wa-float
+{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 56px;
+	min-width: 56px;
+	padding: 0 16px;
+	border: 2px solid var(--beige-200);
+	border-radius: 999px;
+
+	background: var(--green-700);
+	color: var(--white);
+	font-family: var(--font-body-two);
+	font-weight: 700;
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+	transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.wa-float i
+{
+	font-size: 1.6rem;
+	margin: 0 auto;
+}
+
+/* "Chat with us" label slides out on hover (desktop only) */
+.wa-float-label
+{
+	max-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	transition: max-width 0.35s ease;
+}
+
+@media (hover: hover)
+{
+	.wa-float:hover
+	{
+		background: var(--green-600);
+		transform: translateY(-3px);
+		box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+	}
+
+	.wa-float:hover .wa-float-label,
+	.wa-float:focus-visible .wa-float-label
+	{
+		max-width: 120px;
+	}
+}
+
+.to-top:focus-visible,
+.wa-float:focus-visible
+{
+	outline: 3px solid var(--beige-200);
+	outline-offset: 3px;
+}
+
+@media (max-width: 480px)
+{
+	.float-actions
+	{
+		right: max(16px, env(safe-area-inset-right));
+		bottom: max(16px, env(safe-area-inset-bottom));
+	}
+
+	.wa-float
+	{
+		height: 54px;
+		min-width: 54px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+	.to-top,
+	.to-top.is-shown,
+	.wa-float,
+	.wa-float-label
+	{
+		transition: opacity 0.2s ease, visibility 0s;
+		translate: none;
+	}
+}
+
+/* floating buttons end */
+
+/* menu page intro, new colours (dark green, beige; no gradients).
+   Two-class selectors (.page-intro.page-intro--menu) so these win over the older rules wherever they sit in style.css */
+
+.page-intro.page-intro--menu
+{
+	padding-bottom: 80px;
+	background: var(--green-900);
+}
+
+/* solid beige line along the bottom edge */
+.page-intro.page-intro--menu::after
+{
+	height: 4px;
+	background: var(--beige-200);
+}
+
+.page-intro--menu .page-intro-plate
+{
+	filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45));
+}
+
+/* breadcrumb */
+.page-intro--menu .breadcrumb li + li::before
+{
+	color: var(--beige-200);
+}
+
+.page-intro--menu .breadcrumb a
+{
+	color: var(--text-muted-light);
+}
+
+.page-intro--menu .breadcrumb a:hover,
+.page-intro--menu .breadcrumb [aria-current]
+{
+	color: var(--beige-200);
+}
+
+/* title with a short solid beige underline */
+.page-intro--menu .page-title
+{
+	color: var(--beige-50);
+	text-shadow: none;
+}
+
+.page-intro--menu .page-title::after
+{
+	background: var(--beige-200);
+}
+
+.page-intro--menu .page-lede
+{
+	color: var(--text-muted-light);
+}
+
+.page-intro--menu .page-lede a
+{
+	color: var(--beige-200);
+}
+
+/* jump links: green pills, beige icons, fill beige on hover */
+.page-intro--menu .menu-jump-label
+{
+	color: var(--beige-200);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.page-intro--menu .menu-jump-list a
+{
+	background: var(--green-800);
+	border: 1px solid var(--border-dark);
+	color: var(--beige-50);
+}
+
+.page-intro--menu .menu-jump-list a i
+{
+	color: var(--beige-200);
+}
+
+.page-intro--menu .menu-jump-list a:hover
+{
+	background: var(--beige-200);
+	border-color: var(--beige-200);
+	color: var(--green-900);
+}
+
+.page-intro--menu .menu-jump-list a:hover i
+{
+	color: var(--green-900);
+}
+
+.page-intro--menu .page-lede a:focus-visible,
+.page-intro--menu .menu-jump-list a:focus-visible
+{
+	outline-color: var(--beige-200);
+}
+
+/* tablet and phones: circle follows the plate into the bottom-right corner */
+@media (max-width: 900px)
+{
+	.page-intro.page-intro--menu::before
+	{
+		top: auto;
+		bottom: -150px;
+		right: -160px;
+		width: 420px;
+		translate: none;
+		opacity: 0.7;
+	}
+}
+
+@media (max-width: 600px)
+{
+	.page-intro.page-intro--menu::before
+	{
+		bottom: -120px;
+		right: -150px;
+		width: 330px;
+	}
+}
+
+/* menu page intro (new colours) end */
 
 /* page intro (shared by menu.html, events.html, about.html, contact.html) */
 
@@ -3641,12 +3747,14 @@ body.stripe-is-hidden #site-header
 
 /* menu page intro responsive end */
 
-/* food menu (menu page): printed-menu layout, category on the left, dishes as rows with a plate photo, dotted leader and price */
+/* food menu (menu page): printed-menu layout in the new colours (beige, green, black; no gradients).
+   Category on the left (stays in view while you scroll), dishes on the right as name, dotted line and price.
+   .catalogue, .dish-row, .dish-name, .dish-price are shared with the drinks menu, so the photo rows (.dish-thumb) still work there. */
 
 .food-menu
 {
 	padding: 90px 0 100px;
-	background: var(--bg-light);
+	background: var(--beige-50);
 	color: var(--text-dark);
 }
 
@@ -3668,31 +3776,31 @@ body.stripe-is-hidden #site-header
 	padding: 10px 18px;
 	border-radius: 999px;
 
-	background: var(--bg-light-2);
-	color: var(--text-muted-dark);
+	background: var(--green-100);
+	color: var(--green-900);
 	font-size: 0.98rem;
 	font-weight: 700;
 }
 
 .food-menu-note i
 {
-	color: var(--color-primary);
+	color: var(--green-700);
 }
 
 /* one category: heading column + dishes column */
-.food-menu .catalogue
+.catalogue
 {
 	display: grid;
-	grid-template-columns: 300px minmax(0, 1fr);
-	gap: 56px;
+	grid-template-columns: 320px minmax(0, 1fr);
+	gap: 64px;
 	align-items: start;
 	scroll-margin-top: calc(var(--header-h-scrolled) + 24px);
 }
 
-.food-menu .catalogue + .catalogue
+.catalogue + .catalogue
 {
-	margin-top: 72px;
-	padding-top: 72px;
+	margin-top: 80px;
+	padding-top: 80px;
 	border-top: 1px solid var(--border-light);
 }
 
@@ -3712,13 +3820,12 @@ body.stripe-is-hidden #site-header
 	margin-bottom: 18px;
 	border-radius: 50%;
 
-	background: var(--gradient-sunset);
-	color: var(--bg-dark);
+	background: var(--green-700);
+	color: var(--beige-200);
 	font-size: 1.3rem;
-	box-shadow: 0 10px 24px rgba(229, 80, 51, 0.25);
 }
 
-.food-menu .catalogue-title
+.catalogue-title
 {
 	display: block;
 	margin-bottom: 12px;
@@ -3729,13 +3836,7 @@ body.stripe-is-hidden #site-header
 	line-height: 1.05;
 	letter-spacing: 0.01em;
 	text-transform: uppercase;
-	color: var(--text-dark);
-}
-
-/* the drinks menu's line after the title isn't used here */
-.food-menu .catalogue-title::after
-{
-	display: none;
+	color: var(--black);
 }
 
 .catalogue-blurb
@@ -3744,6 +3845,56 @@ body.stripe-is-hidden #site-header
 	color: var(--text-muted-dark);
 	font-size: 1.05rem;
 	line-height: 1.6;
+}
+
+.catalogue-count
+{
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 999px;
+
+	border: 1px solid var(--beige-300);
+	color: var(--beige-700);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+/* a photo under the heading (desktop only) */
+.catalogue-photo
+{
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	margin-top: 26px;
+	
+	object-fit: cover;
+}
+
+/* groups inside a category (Starters, Mains, Burger corner...) */
+.food-groups
+{
+	display: grid;
+	gap: 44px;
+}
+
+.food-group
+{
+	scroll-margin-top: calc(var(--header-h-scrolled) + 24px);
+}
+
+.food-group-title
+{
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 10px;
+
+	font-family: var(--font-body-two);
+	font-size: 0.9rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--green-700);
 }
 
 /* dishes: two columns of rows */
@@ -3765,7 +3916,21 @@ body.stripe-is-hidden #site-header
 	transition: background 0.3s ease;
 }
 
-/* round photo, like a plate seen from above */
+/* food menu rows have no photo, so they are slimmer */
+.food-menu .dish-list
+{
+	gap: 2px 40px;
+}
+
+.food-menu .dish-row
+{
+	gap: 12px;
+	min-height: 58px;
+	padding: 10px 14px;
+	border-radius: 12px;
+}
+
+/* round photo, like a plate seen from above (drinks menu) */
 .dish-thumb
 {
 	flex-shrink: 0;
@@ -3774,18 +3939,29 @@ body.stripe-is-hidden #site-header
 	border-radius: 50%;
 	object-fit: cover;
 
-	background: var(--bg-light-2);
-	box-shadow: 0 0 0 4px var(--bg-card-light), 0 10px 22px rgba(35, 17, 16, 0.16);
+	background: var(--beige-100);
+	box-shadow: 0 0 0 4px var(--white), 0 10px 22px rgba(12, 31, 22, 0.14);
 	transition: transform 0.5s ease;
 }
 
-.food-menu .dish-name
+.dish-name
 {
 	font-family: var(--font-body-two);
-	font-size: 1.15rem;
+	font-size: 1.12rem;
 	font-weight: 700;
 	line-height: 1.25;
-	color: var(--text-dark);
+	color: var(--black);
+}
+
+/* small note under a dish name, e.g. "Cow legs" */
+.dish-note
+{
+	display: block;
+	margin-top: 2px;
+	font-family: var(--font-body);
+	font-size: 0.88rem;
+	font-weight: 400;
+	color: var(--text-muted-dark);
 }
 
 /* dotted line between name and price */
@@ -3795,18 +3971,18 @@ body.stripe-is-hidden #site-header
 	min-width: 20px;
 	align-self: center;
 	margin-top: 6px;
-	border-bottom: 2px dotted var(--border-light);
+	border-bottom: 2px dotted var(--beige-300);
 }
 
-.food-menu .dish-price
+.dish-price
 {
 	flex-shrink: 0;
 	padding: 0;
 	background: none;
 
-	color: var(--color-primary-hover);
+	color: var(--green-700);
 	font-family: var(--font-body-two);
-	font-size: 1.15rem;
+	font-size: 1.12rem;
 	font-weight: 800;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
@@ -3816,7 +3992,7 @@ body.stripe-is-hidden #site-header
 {
 	.dish-row:hover
 	{
-		background: var(--bg-card-light);
+		background: var(--white);
 	}
 
 	.dish-row:hover .dish-thumb
@@ -3832,7 +4008,7 @@ body.stripe-is-hidden #site-header
 /* tablet: heading on top (no longer sticky), dishes underneath */
 @media (max-width: 1000px)
 {
-	.food-menu .catalogue
+	.catalogue
 	{
 		grid-template-columns: minmax(0, 1fr);
 		gap: 28px;
@@ -3853,7 +4029,7 @@ body.stripe-is-hidden #site-header
 		margin-bottom: 0;
 	}
 
-	.food-menu .catalogue-title
+	.catalogue-title
 	{
 		margin-bottom: 4px;
 	}
@@ -3872,6 +4048,11 @@ body.stripe-is-hidden #site-header
 	.catalogue-count
 	{
 		justify-self: start;
+	}
+
+	.catalogue-photo
+	{
+		display: none;
 	}
 }
 
@@ -3892,13 +4073,14 @@ body.stripe-is-hidden #site-header
 		margin-bottom: 40px;
 	}
 
-	.food-menu .catalogue + .catalogue
+	.catalogue + .catalogue
 	{
-		margin-top: 52px;
-		padding-top: 52px;
+		margin-top: 56px;
+		padding-top: 56px;
 	}
 
-	.dish-list
+	.dish-list,
+	.food-menu .dish-list
 	{
 		column-gap: 24px;
 	}
@@ -3913,15 +4095,26 @@ body.stripe-is-hidden #site-header
 	{
 		min-height: 88px;
 	}
+
+	.food-menu .dish-row
+	{
+		min-height: 54px;
+	}
+
+	.food-groups
+	{
+		gap: 36px;
+	}
 }
 
 /* phones: one column of dishes */
 @media (max-width: 640px)
 {
-	.dish-list
+	.dish-list,
+	.food-menu .dish-list
 	{
 		grid-template-columns: minmax(0, 1fr);
-		gap: 4px;
+		gap: 2px;
 	}
 }
 
@@ -3957,14 +4150,20 @@ body.stripe-is-hidden #site-header
 		padding: 6px 4px;
 	}
 
+	.food-menu .dish-row
+	{
+		min-height: 52px;
+		padding: 8px 6px;
+	}
+
 	.dish-thumb
 	{
 		width: 62px;
 		height: 62px;
 	}
 
-	.food-menu .dish-name,
-	.food-menu .dish-price
+	.dish-name,
+	.dish-price
 	{
 		font-size: 1.02rem;
 	}
@@ -3972,14 +4171,13 @@ body.stripe-is-hidden #site-header
 
 /* food menu responsive end */
 
-/* drinks menu (menu page): same layout as the food menu (sticky heading left, rows with round photo, dotted line and price), on a grey background, with drinks grouped by type */
+/* drinks menu (menu page): same layout as the food menu, in the new colours (beige, green, black; no gradients).
+   Priced drinks from the printed menu are plain rows; the cold drinks, beers, wines and spirits keep their round photos */
 
 .drinks-menu
 {
-	--bg-grey: #E4E2E0;
-
 	padding: 90px 0 100px;
-	background: var(--bg-grey);
+	background: var(--beige-100);
 	color: var(--text-dark);
 }
 
@@ -3991,23 +4189,21 @@ body.stripe-is-hidden #site-header
 	padding: 0 40px;
 }
 
-/* food menu colours tuned for the grey background */
-/* the drinks layout is set here as well, so it holds even if an older copy of the food menu css is in place:
-   heading column left, drinks right, so the sticky heading never sits on top of the rows */
+/* the layout is set here as well, so it holds even if an older copy of the food menu css is in place */
 .drinks-menu .catalogue
 {
 	display: grid;
-	grid-template-columns: 300px minmax(0, 1fr);
-	gap: 56px;
+	grid-template-columns: 320px minmax(0, 1fr);
+	gap: 64px;
 	align-items: start;
 	scroll-margin-top: calc(var(--header-h-scrolled) + 24px);
 }
 
 .drinks-menu .catalogue + .catalogue
 {
-	margin-top: 72px;
-	padding-top: 72px;
-	border-top: 1px solid rgba(35, 17, 16, 0.14);
+	margin-top: 80px;
+	padding-top: 80px;
+	border-top: 1px solid var(--beige-300);
 }
 
 .drinks-menu .catalogue-head
@@ -4017,60 +4213,47 @@ body.stripe-is-hidden #site-header
 	z-index: 1;
 }
 
-.drinks-menu .catalogue-title
-{
-	display: block;
-	margin-bottom: 12px;
-	font-family: var(--font-body-two);
-	font-size: clamp(2rem, 3.6vw, 3rem);
-	font-weight: 800;
-	line-height: 1.05;
-	text-transform: uppercase;
-	color: var(--text-dark);
-}
-
 .drinks-menu .catalogue-title::after
 {
 	display: none;
 }
 
-.drinks-menu .dish-name
+/* plain rows (no photo), like the food menu */
+.drinks-menu .dish-list--plain
 {
-	font-family: var(--font-body-two);
-	font-size: 1.15rem;
-	font-weight: 700;
-	line-height: 1.25;
-	color: var(--text-dark);
+	gap: 2px 40px;
 }
 
-.drinks-menu .dish-price
+.drinks-menu .dish-list--plain .dish-row
 {
-	flex-shrink: 0;
-	padding: 0;
-	background: none;
-	color: var(--color-primary-hover);
-	font-family: var(--font-body-two);
-	font-size: 1.15rem;
-	font-weight: 800;
-	white-space: nowrap;
+	gap: 12px;
+	min-height: 58px;
+	padding: 10px 14px;
+	border-radius: 12px;
 }
 
 .drinks-menu .dish-thumb
 {
-	background: #FFFFFF;
-	box-shadow: 0 0 0 4px #FFFFFF, 0 10px 22px rgba(35, 17, 16, 0.16);
+	background: var(--white);
+	box-shadow: 0 0 0 4px var(--white), 0 10px 22px rgba(12, 31, 22, 0.14);
 }
 
-.drinks-menu .dish-leader
+/* "Ask us" where the printed menu has no price yet */
+.dish-price--ask
 {
-	border-bottom-color: rgba(35, 17, 16, 0.22);
+	padding: 4px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--beige-300);
+	color: var(--beige-700);
+	font-size: 0.85rem;
+	font-weight: 700;
 }
 
 @media (hover: hover)
 {
 	.drinks-menu .dish-row:hover
 	{
-		background: rgba(255, 255, 255, 0.7);
+		background: var(--beige-50);
 	}
 }
 
@@ -4085,8 +4268,8 @@ body.stripe-is-hidden #site-header
 	padding: 6px 14px;
 	border-radius: 999px;
 
-	background: var(--bg-dark);
-	color: var(--color-accent);
+	background: var(--green-900);
+	color: var(--beige-200);
 	font-size: 0.88rem;
 	font-weight: 700;
 }
@@ -4110,22 +4293,24 @@ body.stripe-is-hidden #site-header
 	padding: 6px 14px;
 	border-radius: 999px;
 
-	background: rgba(255, 255, 255, 0.6);
-	color: var(--text-dark);
+	background: var(--white);
+	border: 1px solid var(--beige-300);
+	color: var(--green-900);
 	font-size: 0.88rem;
 	font-weight: 700;
 	text-decoration: none;
-	transition: background 0.25s ease, color 0.25s ease;
+	transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .catalogue-links a:hover,
 .catalogue-links a:focus-visible
 {
-	background: var(--color-primary);
-	color: #FFFFFF;
+	background: var(--green-700);
+	border-color: var(--green-700);
+	color: var(--white);
 }
 
-/* one drink type (water, sodas, wines ...): small label, then the rows */
+/* one drink type (coffee and tea, juices, wines ...): small label, then the rows */
 .drink-type
 {
 	scroll-margin-top: calc(var(--header-h-scrolled) + 24px);
@@ -4133,30 +4318,22 @@ body.stripe-is-hidden #site-header
 
 .drink-type + .drink-type
 {
-	margin-top: 40px;
+	margin-top: 44px;
 }
 
 .drink-type-title
 {
 	display: flex;
 	align-items: center;
-	gap: 14px;
-	margin-bottom: 12px;
+	gap: 16px;
+	margin-bottom: 10px;
 
 	font-family: var(--font-body-two);
-	font-size: 0.95rem;
-	font-weight: 800;
-	letter-spacing: 0.14em;
+	font-size: 0.9rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--color-primary-hover);
-}
-
-.drink-type-title::after
-{
-	content: "";
-	flex: 1;
-	height: 1px;
-	background: rgba(35, 17, 16, 0.14);
+	color: var(--green-700);
 }
 
 /* drinks menu end */
@@ -4198,13 +4375,26 @@ body.stripe-is-hidden #site-header
 
 	.drink-type + .drink-type
 	{
-		margin-top: 32px;
+		margin-top: 36px;
 	}
 
 	.drinks-menu .catalogue + .catalogue
 	{
-		margin-top: 52px;
-		padding-top: 52px;
+		margin-top: 56px;
+		padding-top: 56px;
+	}
+
+	.drinks-menu .dish-list--plain .dish-row
+	{
+		min-height: 54px;
+	}
+}
+
+@media (max-width: 640px)
+{
+	.drinks-menu .dish-list--plain
+	{
+		gap: 2px;
 	}
 }
 
@@ -4238,30 +4428,40 @@ body.stripe-is-hidden #site-header
 		font-size: 0.85rem;
 	}
 
-	.drinks-menu .dish-name,
-	.drinks-menu .dish-price
+	.drinks-menu .dish-list--plain .dish-row
 	{
-		font-size: 1.02rem;
+		min-height: 52px;
+		padding: 8px 6px;
 	}
 }
 
 /* drinks menu responsive end */
 
-/* events page intro (adds to the shared page intro; only events.html uses .page-intro--events). Reuses the menu page's .page-lede and .menu-jump styles */
+/* events page intro, new colours (dark green, beige; no gradients). Complete block: it holds the record's size, position and spin as well as its colours.
+   In style.css, replace everything from "events page intro (adds to the shared page intro" down to "events page intro responsive end",
+   and any older "events page intro, new colours" block, with this file.
+   Reuses the shared .page-intro, .breadcrumb, .page-title, .page-lede and .menu-jump styles. */
 
-.page-intro--events
+.page-intro.page-intro--events
 {
-	padding-bottom: 72px;
-	background:	var(--bg-dark);
+	padding-bottom: 80px;
+	background: var(--green-900);
 }
 
-/* no photo tint needed here: the record is the picture */
-.page-intro--events::before
+.page-intro.page-intro--events::before
 {
 	display: none;
 }
 
-/* the record: large, cut off by the right edge, turning slowly like it's on the deck */
+/* solid beige line along the bottom edge */
+.page-intro.page-intro--events::after
+{
+	height: 4px;
+	background: var(--beige-200);
+}
+
+/* the record: large, cut off by the right edge, turning slowly like it's on the deck.
+   Flat black disc with grooves drawn as rings (no gradients) */
 .page-intro-vinyl
 {
 	position: absolute;
@@ -4273,16 +4473,21 @@ body.stripe-is-hidden #site-header
 	border-radius: 50%;
 	pointer-events: none;
 
-	/* grooves, a soft shine, then the black disc */
-	background:
-		conic-gradient(from 30deg, transparent 0deg, rgba(255, 255, 255, 0.10) 30deg, transparent 70deg, transparent 180deg, rgba(255, 255, 255, 0.07) 210deg, transparent 250deg),
-		repeating-radial-gradient(circle, #141010 0 2px, #1d1716 2px 4px),
-		#141010;
-	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 10px #0d0a0a;
+	background: var(--black);
+	box-shadow:
+		0 30px 60px rgba(0, 0, 0, 0.45),
+		inset 0 0 0 10px #0A0A0A,
+		inset 0 0 0 12px #262626,
+		inset 0 0 0 34px var(--black),
+		inset 0 0 0 35px #262626,
+		inset 0 0 0 60px var(--black),
+		inset 0 0 0 61px #262626,
+		inset 0 0 0 88px var(--black),
+		inset 0 0 0 89px #262626;
 	animation: vinylSpin 12s linear infinite;
 }
 
-/* centre label in the sunset colours, with the logo */
+/* centre label in brand green, white logo */
 .vinyl-label
 {
 	position: absolute;
@@ -4290,8 +4495,8 @@ body.stripe-is-hidden #site-header
 	display: grid;
 	place-items: center;
 	border-radius: 50%;
-	background: var(--gradient-sunset);
-	box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.35);
+	background: var(--green-700);
+	box-shadow: 0 0 0 6px var(--beige-200);
 }
 
 .vinyl-label img
@@ -4308,7 +4513,7 @@ body.stripe-is-hidden #site-header
 	width: 6%;
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background: var(--bg-dark);
+	background: var(--green-900);
 }
 
 @keyframes vinylSpin
@@ -4316,10 +4521,90 @@ body.stripe-is-hidden #site-header
 	to { rotate: 360deg; }
 }
 
+/* breadcrumb, title and lede (kept clear of the record on desktop) */
 .page-intro--events .breadcrumb,
-.page-intro--events .page-title
+.page-intro--events .page-title,
+.page-intro--events .page-lede,
+.page-intro--events .menu-jump
 {
 	max-width: 640px;
+}
+
+.page-intro--events .breadcrumb li + li::before
+{
+	color: var(--beige-200);
+}
+
+.page-intro--events .breadcrumb a
+{
+	color: var(--text-muted-light);
+}
+
+.page-intro--events .breadcrumb a:hover,
+.page-intro--events .breadcrumb [aria-current]
+{
+	color: var(--beige-200);
+}
+
+.page-intro--events .page-title
+{
+	color: var(--beige-50);
+	text-shadow: none;
+}
+
+.page-intro--events .page-title::after
+{
+	background: var(--beige-200);
+}
+
+.page-intro--events .page-lede
+{
+	color: var(--text-muted-light);
+}
+
+.page-intro--events .page-lede a
+{
+	color: var(--beige-200);
+}
+
+/* jump links: green pills, beige icons, fill beige on hover */
+.page-intro--events .menu-jump-label
+{
+	color: var(--beige-200);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.page-intro--events .menu-jump-list a
+{
+	background: var(--green-800);
+	border: 1px solid var(--border-dark);
+	color: var(--beige-50);
+}
+
+.page-intro--events .menu-jump-list a i
+{
+	color: var(--beige-200);
+}
+
+.page-intro--events .menu-jump-list a:hover
+{
+	background: var(--beige-200);
+	border-color: var(--beige-200);
+	color: var(--green-900);
+}
+
+.page-intro--events .menu-jump-list a:hover i
+{
+	color: var(--green-900);
+}
+
+.page-intro--events .page-lede a:focus-visible,
+.page-intro--events .menu-jump-list a:focus-visible
+{
+	outline-color: var(--beige-200);
 }
 
 @media (prefers-reduced-motion: reduce)
@@ -4347,7 +4632,7 @@ body.stripe-is-hidden #site-header
 		opacity: 0.45;
 	}
 
-	.page-intro--events
+	.page-intro.page-intro--events
 	{
 		padding-bottom: 64px;
 	}
@@ -4366,17 +4651,17 @@ body.stripe-is-hidden #site-header
 
 /* events page intro responsive end */
 
-/* events page: events section. Upcoming events and weekly nights reuse the homepage "What's On" cards (.wo-event, .wo-empty, .wo-week);
-   this block adds the light section, the part headings, the weekly time/DJ line and the past events grid */
+/* events page: events section in the new colours (beige page, green cards and buttons; no gradients).
+   Uses the "poster coming soon" panel (.eo-poster-missing) from the homepage What's On styles */
 
-.ev-page
+.evp
 {
 	padding: 90px 0 110px;
-	background: var(--bg-light);
+	background: var(--beige-50);
 	color: var(--text-dark);
 }
 
-.ev-page .container
+.evp .container
 {
 	width: 100%;
 	max-width: 1300px;
@@ -4384,344 +4669,1001 @@ body.stripe-is-hidden #site-header
 	padding: 0 40px;
 }
 
-/* lets the jump links and ?christmas-eve (from the home page) land clear of the fixed header */
-.jump-target
+/* part headings: Special nights, Every week, Past events */
+.evp-head
 {
+	max-width: 640px;
+	margin-bottom: 32px;
 	scroll-margin-top: calc(var(--header-h-scrolled) + 24px);
 }
 
-/* part heading: title with a sunset bar, short line beside it */
-.ev-part-head
-{
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 12px 40px;
-	margin-bottom: 36px;
-	padding-bottom: 20px;
-}
-
-* + .ev-part-head
+.evp-head:not(:first-child)
 {
 	margin-top: 96px;
 }
 
-.ev-part-title
+.evp-title
 {
+	margin-bottom: 10px;
+
 	font-family: var(--font-body-two);
 	font-size: clamp(2rem, 4vw, 3rem);
 	font-weight: 800;
 	line-height: 1.05;
 	letter-spacing: 0.01em;
 	text-transform: uppercase;
-	color: var(--text-dark);
+	color: var(--black);
 }
 
-.ev-part-intro
+.evp-intro
 {
-	max-width: 460px;
+	font-size: 1.08rem;
+	line-height: 1.7;
 	color: var(--text-muted-dark);
-	font-size: 1.05rem;
-	line-height: 1.6;
 }
 
-/* upcoming: one dark card per event, stacked */
-.ev-upcoming
+/* buttons */
+.evp-btn
+{
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 50px;
+	padding: 12px 24px;
+	border-radius: 999px;
+
+	font-family: var(--font-body-two);
+	font-size: 0.98rem;
+	font-weight: 600;
+	white-space: nowrap;
+	transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.evp-btn--solid
+{
+	background: var(--green-700);
+	color: var(--white);
+}
+
+.evp-btn--solid i
+{
+	color: var(--beige-200);
+}
+
+.evp-btn--solid:hover
+{
+	background: var(--green-900);
+}
+
+.evp-btn--outline
+{
+	border: 1.5px solid var(--green-700);
+	color: var(--green-700);
+}
+
+.evp-btn--outline:hover
+{
+	background: var(--green-700);
+	color: var(--white);
+}
+
+.evp-actions
+{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* posters (special, weekly and past), with the "poster coming soon" panel underneath */
+.evp-poster
+{
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+	background: var(--green-900);
+}
+
+.evp-poster img
+{
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* special nights: dark green card, poster left, details right */
+.evp-specials
 {
 	display: grid;
-	gap: 28px;
+	gap: 24px;
 }
 
-.ev-upcoming .wo-event
+.evp-special
 {
-	box-shadow: 0 30px 60px rgba(35, 17, 16, 0.22);
+	display: grid;
+	grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+	gap: 48px;
+	align-items: center;
+	padding: 24px;
+	scroll-margin-top: calc(var(--header-h-scrolled) + 24px);
+
+	background: var(--green-900);
+	color: var(--text-light);
 }
 
-/* countdown on the event card: dark tiles, light numbers (set here too, so this page works on its own) */
-.ev-page .events-countdown
-{
-	margin-bottom: 28px;
-}
-
-.ev-page .events-countdown[hidden]
+.evp-special[hidden],
+.evp-empty[hidden]
 {
 	display: none;
 }
 
-.ev-page .countdown-grid
+.evp-details
+{
+	padding: 12px 24px 12px 0;
+}
+
+.evp-top
+{
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 26px;
+}
+
+.evp-date
+{
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 84px;
+	height: 84px;
+
+	background: var(--beige-200);
+	
+	color: var(--green-900);
+	font-family: var(--font-body-two);
+	line-height: 1;
+}
+
+.evp-date-day
+{
+	font-size: 2.1rem;
+	font-weight: 800;
+}
+
+.evp-date-month
+{
+	margin-top: 4px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.evp-tag
+{
+	display: inline-block;
+	margin-bottom: 8px;
+	padding: 5px 12px;
+	border-radius: 999px;
+
+	background: var(--beige-200);
+	color: var(--green-900);
+	font-family: var(--font-body-two);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.evp-name
+{
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4vw, 3rem);
+	font-weight: 700;
+	line-height: 1.08;
+	color: var(--white);
+}
+
+.evp-meta
+{
+	display: grid;
+	gap: 12px;
+	margin-bottom: 30px;
+	padding: 22px 0;
+	border-top: 1px solid var(--border-dark);
+	border-bottom: 1px solid var(--border-dark);
+	list-style: none;
+}
+
+.evp-meta li
+{
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-size: 1.05rem;
+	color: var(--beige-50);
+}
+
+.evp-meta i
+{
+	width: 20px;
+	text-align: center;
+	color: var(--beige-200);
+}
+
+/* countdown */
+.evp-countdown
 {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 10px;
-	max-width: 420px;
+	max-width: 440px;
+	margin-bottom: 30px;
 }
 
-.ev-page .countdown-unit
-{
-	display: grid;
-	justify-items: center;
-	gap: 4px;
-	padding: 14px 6px;
-	border-radius: 14px;
-	background: var(--bg-darker);
-	border: 1px solid var(--border-dark);
-}
-
-.ev-page .countdown-num
-{
-	font-family: var(--font-body-two);
-	font-size: clamp(1.5rem, 3vw, 2rem);
-	font-weight: 800;
-	line-height: 1;
-	color: var(--text-light);
-	font-variant-numeric: tabular-nums;
-}
-
-.ev-page .countdown-label
-{
-	color: var(--text-muted-light);
-	font-size: 0.75rem;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-
-.ev-page .countdown-note
-{
-	margin-top: 10px;
-	color: var(--text-muted-light);
-	font-size: 0.85rem;
-}
-
-.ev-page .countdown-message
-{
-	color: var(--color-accent);
-	font-family: var(--font-body-two);
-	font-size: 1.2rem;
-	font-weight: 700;
-}
-
-.ev-page .countdown-message:empty
+.evp-countdown[hidden]
 {
 	display: none;
 }
 
-/* when the event has started or ended, only the message shows */
-.ev-page .events-countdown.is-over .countdown-grid,
-.ev-page .events-countdown.is-over .countdown-note
-{
-	display: none;
-}
-
-/* weekly nights: time and DJ under the text */
-.ev-week-meta
-{
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px 18px;
-	margin-top: 4px;
-	color: var(--text-light);
-	font-family: var(--font-body);
-	font-size: 0.95rem;
-	font-weight: 700;
-}
-
-.ev-week-meta i
-{
-	margin-right: 6px;
-	color: var(--color-accent);
-}
-
-.ev-page .wo-week
-{
-	min-height: 340px;
-	transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-@media (hover: hover)
-{
-	.ev-page .wo-week:hover
-	{
-		box-shadow: 0 24px 48px rgba(35, 17, 16, 0.28);
-	}
-}
-
-/* past events: poster cards, faded until hovered */
-.ev-past
-{
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-	gap: 28px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.ev-past-card
+.evp-count
 {
 	display: flex;
 	flex-direction: column;
-	gap: 14px;
+	align-items: center;
+	padding: 14px 6px 12px;
+
+	background: var(--green-800);
+	border: 1px solid var(--border-dark);
+	
 }
 
-.ev-past-poster
+.evp-count-num
 {
-	position: relative;
+	font-family: var(--font-body-two);
+	font-size: 1.9rem;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: var(--white);
+}
+
+.evp-count-label
+{
+	margin-top: 6px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--text-muted-light);
+}
+
+/* buttons on the dark card */
+.evp-special .evp-btn--solid
+{
+	background: var(--beige-200);
+	color: var(--green-900);
+}
+
+.evp-special .evp-btn--solid i
+{
+	color: var(--green-900);
+}
+
+.evp-special .evp-btn--solid:hover
+{
+	background: var(--beige-50);
+}
+
+.evp-special .evp-btn--outline
+{
+	border-color: var(--beige-200);
+	color: var(--beige-200);
+}
+
+.evp-special .evp-btn--outline:hover
+{
+	background: var(--beige-200);
+	color: var(--green-900);
+}
+
+/* no special nights card */
+.evp-empty
+{
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 24px;
+	align-items: center;
+	padding: 30px 32px;
+
+	background: var(--white);
+	border: 1px solid var(--border-light);
+	border-radius: 24px;
+}
+
+.evp-empty-icon
+{
+	display: grid;
+	place-items: center;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+
+	background: var(--green-100);
+	color: var(--green-700);
+	font-size: 1.4rem;
+}
+
+.evp-empty-title
+{
+	margin-bottom: 6px;
+	font-family: var(--font-body-two);
+	font-size: 1.3rem;
+	font-weight: 700;
+	color: var(--black);
+}
+
+.evp-empty-text
+{
+	color: var(--text-muted-dark);
+	line-height: 1.6;
+}
+
+/* every week: four cards */
+.evp-weekly
+{
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	list-style: none;
+}
+
+.evp-week
+{
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
-	aspect-ratio: 4 / 5;
-	background: var(--bg-light-2);
-	box-shadow: 0 14px 30px rgba(35, 17, 16, 0.12);
+
+	background: var(--white);
+	border: 1px solid var(--border-light);
+	
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.ev-past-poster img
+.evp-week.reveal:nth-child(2) { transition-delay: 0.08s; }
+.evp-week.reveal:nth-child(3) { transition-delay: 0.16s; }
+.evp-week.reveal:nth-child(4) { transition-delay: 0.24s; }
+
+.evp-week-poster
 {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	filter: grayscale(0.85) brightness(0.9);
-	transition: filter 0.5s ease, transform 0.6s ease;
+	border-radius: 0;
 }
 
-.ev-past-tag
+/* "Next up" flag on the poster of the next weekly night */
+.evp-week-flag
 {
 	position: absolute;
-	top: 12px;
-	left: 12px;
-	padding: 4px 12px;
+	top: 14px;
+	left: 14px;
+	z-index: 2;
+	display: none;
+	padding: 6px 12px;
 	border-radius: 999px;
 
-	background: rgba(26, 12, 11, 0.85);
-	color: var(--text-light);
+	background: var(--beige-200);
+	color: var(--green-900);
 	font-family: var(--font-body-two);
-	font-size: 0.78rem;
+	font-size: 0.72rem;
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 }
 
-.ev-past-name
+.evp-week.is-next
+{
+	border-color: var(--green-700);
+	box-shadow: 0 0 0 2px var(--green-700);
+}
+
+.evp-week.is-next .evp-week-flag
+{
+	display: inline-block;
+}
+
+.evp-week-body
+{
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 6px;
+	padding: 18px 20px 22px;
+}
+
+.evp-week-day
 {
 	font-family: var(--font-body-two);
-	font-size: 1.15rem;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--green-700);
+}
+
+.evp-week-name
+{
+	font-family: var(--font-body-two);
+	font-size: 1.45rem;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--black);
+}
+
+.evp-week-dj
+{
+	font-family: var(--font-body-two);
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 1rem;
+	font-weight: bold;
+	line-height: 1.5;
+	color: var(--text-muted-dark);
+}
+
+.evp-week-dj i
+{
+	margin-top: 4px;
+	color: var(--green-700);
+}
+
+/* "Next: Wednesday 9 December" (or "Off this week" when a special night takes over) */
+.evp-week-next
+{
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px solid var(--border-light);
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--beige-700);
+}
+
+.evp-week-next:empty
+{
+	display: none;
+}
+
+/* book a table strip under the weekly cards */
+.evp-book
+{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 18px 32px;
+	margin-top: 28px;
+	padding: 24px 28px;
+
+	background: var(--beige-100);
+	
+}
+
+.evp-book-text
+{
+	font-family: var(--font-body-two);
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--green-900);
+}
+
+/* past events: poster grid */
+.evp-past
+{
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	list-style: none;
+}
+
+.evp-past-date
+{
+	display: block;
+	margin-top: 14px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--beige-700);
+}
+
+.evp-past-name
+{
+	margin-top: 4px;
+	font-family: var(--font-body-two);
+	font-size: 1.1rem;
 	font-weight: 700;
 	line-height: 1.3;
-	color: var(--text-dark);
+	color: var(--black);
 }
 
-@media (hover: hover)
+.evp-btn:focus-visible
 {
-	.ev-past-card:hover .ev-past-poster img
-	{
-		filter: none;
-		transform: scale(1.04);
-	}
+	outline: 3px solid var(--green-700);
+	outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce)
+.evp-special .evp-btn:focus-visible
 {
-	.ev-past-poster img,
-	.ev-page .wo-week
-	{
-		transition: none;
-	}
+	outline-color: var(--beige-200);
 }
 
 /* events page end */
 
 /* events page responsive */
 
-@media (max-width: 768px)
+@media (max-width: 1024px)
 {
-	.ev-page
+	.evp-special
 	{
-		padding: 70px 0 80px;
+		grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+		gap: 32px;
 	}
 
-	.ev-page .container
+	.evp-weekly,
+	.evp-past
+	{
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 768px)
+{
+	.evp
+	{
+		padding: 70px 0 90px;
+	}
+
+	.evp .container
 	{
 		padding: 0 24px;
 	}
 
-	* + .ev-part-head
+	.evp-head:not(:first-child)
 	{
 		margin-top: 72px;
 	}
 
-	.ev-part-head
+	/* poster on top, details underneath */
+	.evp-special
 	{
-		margin-bottom: 28px;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 26px;
+		padding: 18px;
 	}
 
-	.ev-page .wo-week
+	.evp-special .evp-poster
 	{
-		min-height: 300px;
+		max-width: 420px;
 	}
 
-	.ev-past
+	.evp-details
 	{
-		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-		gap: 22px;
+		padding: 0 6px 10px;
+	}
+
+	.evp-empty
+	{
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.evp-empty .evp-btn
+	{
+		grid-column: 1 / -1;
+		justify-self: start;
 	}
 }
 
 @media (max-width: 480px)
 {
-	.ev-page
+	.evp
 	{
-		padding: 56px 0 64px;
+		padding: 56px 0 72px;
 	}
 
-	.ev-page .container
+	.evp .container
 	{
 		padding: 0 16px;
 	}
 
-	* + .ev-part-head
+	.evp-special
 	{
-		margin-top: 60px;
+		padding: 14px;
+		border-radius: 22px;
 	}
 
-	.ev-part-intro
+	.evp-top
 	{
-		font-size: 0.98rem;
+		gap: 14px;
 	}
 
-	/* two small posters per row */
-	.ev-past
+	.evp-date
 	{
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 16px;
+		width: 68px;
+		height: 68px;
+		border-radius: 14px;
 	}
 
-	.ev-past-name
+	.evp-date-day
 	{
-		font-size: 1rem;
+		font-size: 1.7rem;
 	}
 
-	.ev-page .countdown-grid
+	.evp-countdown
 	{
 		gap: 6px;
 	}
 
-	.ev-page .countdown-unit
+	.evp-count-num
 	{
-		padding: 10px 4px;
-		border-radius: 10px;
+		font-size: 1.5rem;
 	}
 
-	.ev-page .countdown-num
+	.evp-actions,
+	.evp-actions .evp-btn,
+	.evp-empty .evp-btn
 	{
-		font-size: 1.35rem;
+		width: 100%;
 	}
 
-	.ev-page .countdown-label
+	.evp-empty
 	{
-		font-size: 0.68rem;
+		grid-template-columns: minmax(0, 1fr);
+		padding: 24px 20px;
+	}
+
+	/* weekly nights: small poster on the left, text on the right */
+	.evp-weekly
+	{
+		grid-template-columns: minmax(0, 1fr);
+		gap: 14px;
+	}
+
+	.evp-week
+	{
+		flex-direction: row;
+	}
+
+	.evp-week-poster
+	{
+		flex: none;
+		width: 112px;
+		aspect-ratio: auto;
+	}
+
+	.evp-week-poster .eo-poster-missing
+	{
+		inset: 8px;
+		padding: 8px;
+	}
+
+	.evp-week-poster .eo-poster-missing-name
+	{
+		font-size: 1rem;
+	}
+
+	.evp-week-flag
+	{
+		top: auto;
+		bottom: 8px;
+		left: 8px;
+		padding: 4px 8px;
+		font-size: 0.62rem;
+	}
+
+	.evp-week-body
+	{
+		padding: 16px;
+	}
+
+	.evp-book
+	{
+		padding: 20px;
+	}
+
+	.evp-past
+	{
+		gap: 16px;
 	}
 }
 
 /* events page responsive end */
+
+/* Island Spice: about page in the new colours (dark green, beige, black, white; no gradients).
+   Eight complete blocks, in the order they sit in style.css. Replace each old block with the new one of the same name:
+   each one runs from its first comment (e.g. "about: our story (big ...") down to its matching "... responsive end" (or "... end") comment.
+   1. about page intro          2. about: our story          3. about: our kitchen        4. about: shared centred section heading
+   5. about: the drinks         6. about: order from us      7. about: music & events     8. about: our values
+   Each block is complete on its own, so nothing depends on the old orange blocks. */
+
+/* about page intro (adds to the shared page intro; only about.html uses .page-intro--about). Reuses the menu page's .page-lede and .menu-jump styles */
+
+/* ".page-intro.page-intro--about" (two classes) so this always wins over the shared .page-intro photo background, wherever it sits in style.css */
+.page-intro.page-intro--about
+{
+	padding-bottom: 72px;
+	background: var(--green-900);
+}
+
+/* no photo tint needed here: the polaroids are the picture */
+.page-intro.page-intro--about::before
+{
+	display: none;
+}
+
+/* the sections below have their own top padding, so the jump links only need to clear the header */
+.page-intro--about ~ .jump-target
+{
+	scroll-margin-top: var(--header-h-scrolled);
+}
+
+/* three polaroids fanned out on the right */
+.about-intro-photos
+{
+	position: absolute;
+	top: calc(50% + (var(--stripe-h) + var(--header-h)) / 2);
+	right: 3%;
+	width: min(38vw, 520px);
+	height: min(30vw, 400px);
+	translate: 0 -50%;
+	pointer-events: none;
+}
+
+.aip
+{
+	position: absolute;
+	margin: 0;
+	padding: 10px 10px 0;
+	border-radius: 6px;
+
+	background: var(--beige-50);
+	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+	animation: aipFloat 7s ease-in-out infinite;
+}
+
+.aip img
+{
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 3px;
+}
+
+.aip figcaption
+{
+	padding: 8px 4px 10px;
+	color: var(--text-dark);
+	font-family: var(--font-display);
+	font-size: clamp(0.8rem, 1.1vw, 1rem);
+	font-style: italic;
+	text-align: center;
+}
+
+.aip--kitchen
+{
+	left: 0;
+	top: 0;
+	width: 50%;
+	rotate: -8deg;
+}
+
+.aip--lounge
+{
+	right: 0;
+	bottom: 0;
+	width: 50%;
+	rotate: 6deg;
+	animation-delay: -2.5s;
+}
+
+/* the front photo covers the right of the kitchen photo, so its caption sits left */
+.aip--kitchen figcaption
+{
+	padding-left: 12px;
+	text-align: left;
+}
+
+/* front photo, portrait, between the other two */
+.aip--music
+{
+	left: 33%;
+	top: 8%;
+	z-index: 1;
+	width: 34%;
+	rotate: -2deg;
+	animation-delay: -5s;
+}
+
+.aip--music img
+{
+	aspect-ratio: 3 / 4;
+	object-position: center 20%;
+}
+
+@keyframes aipFloat
+{
+	0%, 100% { translate: 0 0; }
+	50% { translate: 0 -8px; }
+}
+
+.page-intro--about .breadcrumb,
+.page-intro--about .page-title,
+.page-intro--about .page-lede,
+.page-intro--about .menu-jump
+{
+	max-width: min(560px, 50vw);
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+	.aip
+	{
+		animation: none;
+	}
+}
+
+/* solid beige line along the bottom edge */
+.page-intro.page-intro--about::after
+{
+	height: 4px;
+	background: var(--beige-200);
+}
+
+/* breadcrumb, title, lede and jump links in the new colours */
+.page-intro--about .breadcrumb li + li::before
+{
+	color: var(--beige-200);
+}
+
+.page-intro--about .breadcrumb a
+{
+	color: var(--text-muted-light);
+}
+
+.page-intro--about .breadcrumb a:hover,
+.page-intro--about .breadcrumb [aria-current]
+{
+	color: var(--beige-200);
+}
+
+.page-intro--about .page-title
+{
+	color: var(--beige-50);
+	text-shadow: none;
+}
+
+.page-intro--about .page-title::after
+{
+	background: var(--beige-200);
+}
+
+.page-intro--about .page-lede
+{
+	color: var(--text-muted-light);
+}
+
+.page-intro--about .page-lede a
+{
+	color: var(--beige-200);
+}
+
+.page-intro--about .menu-jump-label
+{
+	color: var(--beige-200);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.page-intro--about .menu-jump-list a
+{
+	background: var(--green-800);
+	border: 1px solid var(--border-dark);
+	color: var(--beige-50);
+}
+
+.page-intro--about .menu-jump-list a i
+{
+	color: var(--beige-200);
+}
+
+.page-intro--about .menu-jump-list a:hover
+{
+	background: var(--beige-200);
+	border-color: var(--beige-200);
+	color: var(--green-900);
+}
+
+.page-intro--about .menu-jump-list a:hover i
+{
+	color: var(--green-900);
+}
+
+.page-intro--about .menu-jump-list a:focus-visible
+{
+	outline-color: var(--beige-200);
+}
+
+/* about page intro end */
+
+/* about page intro responsive */
+
+/* tablet and phones: the polaroids sit under the text, smaller */
+@media (max-width: 900px)
+{
+	.about-intro-photos
+	{
+		position: relative;
+		top: auto;
+		right: auto;
+		z-index: 1;
+		width: min(100% - 48px, 460px);
+		height: 300px;
+		margin: 40px auto 0;
+		translate: none;
+	}
+
+	.aip figcaption
+	{
+		font-size: 0.9rem;
+	}
+
+	.page-intro--about .breadcrumb,
+	.page-intro--about .page-title,
+	.page-intro--about .page-lede,
+	.page-intro--about .menu-jump
+	{
+		max-width: 640px;
+	}
+
+	/* the photos come after the text on small screens */
+	.page-intro.page-intro--about
+	{
+		display: flex;
+		flex-direction: column-reverse;
+		padding-bottom: 56px;
+	}
+}
+
+@media (max-width: 480px)
+{
+	.about-intro-photos
+	{
+		width: calc(100% - 40px);
+		height: 230px;
+		margin-top: 32px;
+	}
+
+	.aip
+	{
+		padding: 6px 6px 0;
+	}
+
+	.aip figcaption
+	{
+		padding: 6px 2px 7px;
+		font-size: 0.78rem;
+	}
+}
+
+/* about page intro responsive end */
 
 /* about: our story (big black logo on a white circle left; text right with the four promises) */
 
@@ -4764,10 +5706,21 @@ body.stripe-is-hidden #site-header
 	place-items: center;
 	width: min(100%, 500px);
 	aspect-ratio: 1;
-	/* border-radius: 50%; */
+	border-radius: 50%;
 
 	background: #FFFFFF;
-	box-shadow: 0 30px 60px rgba(35, 17, 16, 0.12);
+	box-shadow: 0 30px 60px rgba(12, 31, 22, 0.12);
+}
+
+.story-logo::before
+{
+	content: "";
+	position: absolute;
+	inset: -18px;
+	border: 2px solid var(--color-primary);
+	border-radius: 50%;
+	translate: 14px 14px;
+	z-index: -1;
 }
 
 .story-logo img
@@ -4820,9 +5773,10 @@ body.stripe-is-hidden #site-header
 .story-promises li
 {
 	padding: 18px 20px;
+	border-radius: 18px;
 
 	background: #FFFFFF;
-	box-shadow: 0 1px 2px rgba(35, 17, 16, 0.05), 0 10px 24px rgba(35, 17, 16, 0.06);
+	box-shadow: 0 1px 2px rgba(12, 31, 22, 0.05), 0 10px 24px rgba(12, 31, 22, 0.06);
 	color: var(--text-muted-dark);
 	font-size: 0.95rem;
 	line-height: 1.5;
@@ -4844,7 +5798,7 @@ body.stripe-is-hidden #site-header
 	.story-promises li:hover
 	{
 		transform: translateY(-4px);
-		box-shadow: 0 2px 4px rgba(35, 17, 16, 0.06), 0 18px 34px rgba(35, 17, 16, 0.1);
+		box-shadow: 0 2px 4px rgba(12, 31, 22, 0.06), 0 18px 34px rgba(12, 31, 22, 0.1);
 	}
 }
 
@@ -4957,7 +5911,7 @@ body.stripe-is-hidden #site-header
 {
 	padding: 110px 0 120px;
 	overflow: hidden;
-	background:	var(--bg-dark);
+	background: var(--green-900);
 	color: var(--text-light);
 }
 
@@ -4994,6 +5948,7 @@ body.stripe-is-hidden #site-header
 	height: 100%;
 	min-height: 0;
 	object-fit: cover;
+	border-radius: 20px;
 	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
 }
 
@@ -5001,6 +5956,23 @@ body.stripe-is-hidden #site-header
 {
 	grid-row: 1 / -1;
 	object-position: center 30%;
+}
+
+/* small sunset label on the corner of the tall photo */
+.kitchen-tag
+{
+	position: absolute;
+	left: 18px;
+	bottom: 18px;
+	padding: 8px 16px;
+	border-radius: 999px;
+
+	background: var(--beige-200);
+	color: var(--green-900);
+	font-family: var(--font-body-two);
+	font-size: 0.9rem;
+	font-weight: 700;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* text */
@@ -5078,8 +6050,8 @@ body.stripe-is-hidden #site-header
 	padding: 15px 30px;
 	border-radius: 999px;
 
-	background: var(--gradient-sunset);
-	color: var(--bg-dark);
+	background: var(--beige-200);
+	color: var(--green-900);
 	font-size: 1rem;
 	font-weight: 800;
 	letter-spacing: 0.05em;
@@ -5096,7 +6068,7 @@ body.stripe-is-hidden #site-header
 .btn-sunset:focus-visible
 {
 	transform: translateY(-3px);
-	box-shadow: 0 14px 28px rgba(229, 80, 51, 0.35);
+	box-shadow: 0 14px 28px rgba(36, 80, 58, 0.35);
 }
 
 .btn-sunset:hover i,
@@ -5205,6 +6177,11 @@ body.stripe-is-hidden #site-header
 		aspect-ratio: 1;
 	}
 
+	.kitchen-photo
+	{
+		border-radius: 14px;
+	}
+
 	.kitchen-tag
 	{
 		left: 10px;
@@ -5248,6 +6225,7 @@ body.stripe-is-hidden #site-header
 	color: var(--text-dark);
 }
 
+
 .about-intro
 {
 	font-size: 1.2rem;
@@ -5290,11 +6268,12 @@ body.stripe-is-hidden #site-header
 	align-items: flex-end;
 	min-height: 520px;
 	overflow: hidden;
+	border-radius: 24px;
 
 	background: var(--bg-dark);
 	color: var(--text-light);
 	text-decoration: none;
-	box-shadow: 0 24px 50px rgba(35, 17, 16, 0.22);
+	box-shadow: 0 24px 50px rgba(12, 31, 22, 0.22);
 }
 
 .dp-card img
@@ -5314,12 +6293,26 @@ body.stripe-is-hidden #site-header
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: linear-gradient(180deg, rgba(26, 12, 11, 0) 30%, rgba(26, 12, 11, 0.55) 55%, rgba(26, 12, 11, 0.95) 100%);
+	background: rgba(12, 31, 22, 0.55); /* flat green tint so the white text reads on any photo */
 }
 
 .dp-body
 {
 	padding: 36px;
+}
+
+.dp-tag
+{
+	display: inline-block;
+	margin-bottom: 14px;
+	padding: 5px 14px;
+	border-radius: 999px;
+
+	background: var(--beige-200);
+	color: var(--green-900);
+	font-family: var(--font-body-two);
+	font-size: 0.85rem;
+	font-weight: 700;
 }
 
 .dp-title
@@ -5429,6 +6422,7 @@ body.stripe-is-hidden #site-header
 	.dp-card
 	{
 		min-height: 380px;
+		border-radius: 18px;
 	}
 
 	.dp-body
@@ -5444,13 +6438,13 @@ body.stripe-is-hidden #site-header
 
 /* about: the drinks responsive end */
 
-/* about: order from us (sunset band) */
+/* about: order from us (solid beige band) */
 
 .about-order
 {
 	padding: 100px 0 110px;
 	overflow: hidden;
-	background: darkorange;
+	background: var(--beige-200);
 	color: var(--bg-dark);
 }
 
@@ -5604,13 +6598,13 @@ body.stripe-is-hidden #site-header
 	margin-left: auto;
 }
 
-/* food.png is a cut-out plate: shown whole, with a soft shadow on the orange */
+/* food.png is a cut-out plate: shown whole, with a soft shadow on the beige */
 .order-photo
 {
 	display: block;
 	width: 100%;
 	height: auto;
-	filter: drop-shadow(0 30px 40px rgba(35, 17, 16, 0.4));
+	filter: drop-shadow(0 30px 40px rgba(12, 31, 22, 0.4));
 	transform: rotate(-6deg);
 	transition: transform 0.6s ease;
 }
@@ -5778,7 +6772,7 @@ body.stripe-is-hidden #site-header
 {
 	padding: 110px 0 120px;
 	overflow: hidden;
-	background:	var(--bg-dark);
+	background: var(--green-900);
 	color: var(--text-light);
 }
 
@@ -5818,7 +6812,7 @@ body.stripe-is-hidden #site-header
 	width: 6px;
 	height: 100%;
 	border-radius: 3px;
-	background: var(--gradient-sunset);
+	background: var(--beige-200);
 	transform-origin: bottom;
 	animation: eqBounce 1.1s ease-in-out infinite;
 }
@@ -5846,6 +6840,7 @@ body.stripe-is-hidden #site-header
 .music-col
 {
 	padding: clamp(26px, 3vw, 40px);
+	border-radius: 24px;
 	background: var(--bg-card-dark);
 	border: 1px solid var(--border-dark);
 }
@@ -5877,6 +6872,7 @@ body.stripe-is-hidden #site-header
 	align-items: center;
 	gap: 22px;
 	padding: 18px;
+	border-radius: 18px;
 	background: var(--bg-darker);
 }
 
@@ -5884,12 +6880,12 @@ body.stripe-is-hidden #site-header
 .dj-photo
 {
 	flex-shrink: 0;
-	width: 200px;
-	height: 200px;
+	width: 96px;
+	height: 96px;
 	border-radius: 50%;
-	
 	object-fit: cover;
 	object-position: center 20%;
+	box-shadow: 0 0 0 3px var(--bg-darker), 0 0 0 6px var(--beige-200), 0 12px 24px rgba(0, 0, 0, 0.45);
 }
 
 .dj-name
@@ -5939,7 +6935,7 @@ body.stripe-is-hidden #site-header
 	align-items: center;
 	gap: 18px;
 	padding: 14px;
-	
+	border-radius: 18px;
 	background: var(--bg-darker);
 }
 
@@ -5979,8 +6975,8 @@ body.stripe-is-hidden #site-header
 .md-status.is-upcoming
 {
 	border-color: transparent;
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
+	background: var(--beige-200);
+	color: var(--green-900);
 }
 
 .md-status.is-today
@@ -6005,10 +7001,10 @@ body.stripe-is-hidden #site-header
 	align-content: center;
 	width: 64px;
 	height: 64px;
-	
+	border-radius: 16px;
 
-	background: var(--gradient-sunset);
-	color: var(--bg-darker);
+	background: var(--beige-200);
+	color: var(--green-900);
 	font-family: var(--font-body-two);
 	font-size: 0.78rem;
 	font-weight: 700;
@@ -6045,6 +7041,12 @@ body.stripe-is-hidden #site-header
 	.eq span:nth-child(3) { transform: scaleY(0.65); }
 	.eq span:nth-child(4) { transform: scaleY(1); }
 	.eq span:nth-child(5) { transform: scaleY(0.4); }
+}
+
+/* on the dark music section the short underline is beige */
+.about-music .about-head .about-title::after
+{
+	background: var(--beige-200);
 }
 
 /* about: music & events end */
@@ -6089,6 +7091,7 @@ body.stripe-is-hidden #site-header
 	.music-col
 	{
 		padding: 22px 18px;
+		border-radius: 18px;
 	}
 
 	.dj-row
@@ -6153,7 +7156,7 @@ body.stripe-is-hidden #site-header
 
 /* about: music & events responsive end */
 
-/* about: our values (four numbered cards, big sunset numbers instead of icons) */
+/* about: our values (four numbered cards, big green numbers instead of icons) */
 
 .about-values
 {
@@ -6171,6 +7174,11 @@ body.stripe-is-hidden #site-header
 }
 
 /* no underline under this title (Rebecca prefers no decorative bars) */
+.about-values .about-head .about-title
+{
+	padding-bottom: 0;
+}
+
 .about-values .about-head .about-title::after
 {
 	display: none;
@@ -6190,20 +7198,18 @@ body.stripe-is-hidden #site-header
 	padding: 34px 28px 32px;
 
 	background: #FFFFFF;
-	box-shadow: 0 1px 2px rgba(35, 17, 16, 0.05), 0 14px 34px rgba(35, 17, 16, 0.07);
+	border-radius: 22px;
+	box-shadow: 0 1px 2px rgba(12, 31, 22, 0.05), 0 14px 34px rgba(12, 31, 22, 0.07);
 	transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* big number in sunset colours */
+/* big number in brand green */
 .value-num
 {
 	display: block;
 	margin-bottom: 18px;
 
-	background: var(--gradient-sunset);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	color: var(--green-700);
 	font-family: var(--font-body-two);
 	font-size: 3.4rem;
 	font-weight: 900;
@@ -6233,7 +7239,7 @@ body.stripe-is-hidden #site-header
 	.value-card:hover
 	{
 		transform: translateY(-6px);
-		box-shadow: 0 2px 4px rgba(35, 17, 16, 0.06), 0 24px 46px rgba(35, 17, 16, 0.13);
+		box-shadow: 0 2px 4px rgba(12, 31, 22, 0.06), 0 24px 46px rgba(12, 31, 22, 0.13);
 	}
 }
 
@@ -6303,6 +7309,7 @@ body.stripe-is-hidden #site-header
 		column-gap: 18px;
 		align-items: start;
 		padding: 22px 20px;
+		border-radius: 18px;
 	}
 
 	.value-num
@@ -6326,6 +7333,7 @@ body.stripe-is-hidden #site-header
 }
 
 /* about: our values responsive end */
+
 
 /* ".page-intro.page-intro--contact" (two classes) so this always wins over the shared .page-intro photo background, wherever it sits in style.css */
 .page-intro.page-intro--contact
