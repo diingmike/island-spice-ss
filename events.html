@@ -100,6 +100,7 @@
 					<a href = "menu.html"> Menu </a>
 					<a href = "events.html" class = "active"> Events </a>
 					<a href = "about.html"> About Us </a>
+					<a href = "our-space.html"> Our Space </a>
 					<a href = "contact.html" class = "nav-cta"> Talk to Us </a>
 				</nav>
 				<!--nav end-->
@@ -127,13 +128,13 @@
 
 				<h1 class = "page-title"> Our Events </h1>
 
-				<p class = "page-lede"> Live DJs, R&amp;B brunches, holiday parties and more at our lounge on Pope Francis Road. <br/> Book a table on <a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener"> WhatsApp </a> or call <a href = "tel:+211927053537"> +211 927 053 537</a>. </p>
+				<p class = "page-lede"> Live DJs four nights a week from 4 pm, plus special nights through the year, at our lounge in Kololo, next to Sector 4. Book a table on <a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer"> WhatsApp </a> or call <a href = "tel:+211927053537"> +211 927 053 537</a>. </p>
 
 				<!--jump links to each part of this page (same style as the menu page)-->
 				<nav class = "menu-jump" aria-label = "Events sections">
 					<span class = "menu-jump-label"> Jump to </span>
 					<ul class = "menu-jump-list">
-						<li> <a href = "#upcoming"> <i class = "fas fa-calendar-days" aria-hidden = "true"></i> Upcoming </a> </li>
+						<li> <a href = "#upcoming"> <i class = "fas fa-calendar-days" aria-hidden = "true"></i> Special nights </a> </li>
 						<li> <a href = "#recurring"> <i class = "fas fa-rotate" aria-hidden = "true"></i> Every week </a> </li>
 						<li> <a href = "#past"> <i class = "fas fa-clock-rotate-left" aria-hidden = "true"></i> Past events </a> </li>
 					</ul>
@@ -143,134 +144,174 @@
 		<!--page intro end-->
 
 		<!--events-->
-		<!--to add an upcoming event: copy a .wo-event block inside "upcoming", change the poster, text, id, data-countdown (start time) and data-until (when it stops showing).
-		    keep +02:00 for Juba. every upcoming event that hasn't ended shows; when none are left, the "no events" card shows instead.
-		    when an event is over, add a card for it under "past events"-->
-		<section class = "ev-page" id = "events">
+		<!--how it works (Juba time, +02:00):
+		    - special nights: one card each inside "special nights", with data-start (date and time). Each shows a countdown and disappears once it starts.
+		      A special night takes over its date, so the weekly night on that date is skipped. When none are left, the "no special nights" card shows.
+		    - every week: data-day = sun, mon, tue, wed, thu, fri or sat; data-time = start time (24 hour, so 16:00 is 4 pm). The script writes the next date on each card and marks the next one.
+		    - posters go in images/events/ with the file names below. Until a poster is there, a "poster coming soon" panel shows instead.
+		    - when a special night is over, add a card for it under "past events" (newest first)-->
+		<section class = "evp" id = "events">
 			<div class = "container">
 
-				<!--upcoming-->
-				<div class = "ev-part-head jump-target reveal" id = "upcoming">
-					<h2 class = "ev-part-title"> Upcoming </h2>
-					<p class = "ev-part-intro"> Special nights coming up. Book early, tables go fast. </p>
+				<!--special nights-->
+				<div class = "evp-head jump-target reveal" id = "upcoming">
+					<h2 class = "evp-title"> Special nights </h2>
+					<p class = "evp-intro"> Parties and holidays coming up. Book early, tables go fast. </p>
 				</div>
 
-				<div class = "wo-featured ev-upcoming" data-show = "all">
+				<div class = "evp-specials" data-evp-specials>
 
-					<!--event: christmas eve party-->
-					<article class = "wo-event jump-target reveal" id = "christmas-eve" data-until = "2026-12-25T00:00:00+02:00">
-						<div class = "wo-poster">
-							<img src = "images/party.jpg" alt = "Poster for the Christmas Eve Party at Island Spice" width = "800" height = "919" loading = "lazy" />
+					<!--christmas eve party-->
+					<article class = "evp-special jump-target reveal" id = "christmas-eve" data-start = "2026-12-24T18:00:00+02:00">
+						<div class = "evp-poster">
+							<img src = "images/events/christmas-eve.jpg" alt = "Poster for the Christmas Eve Party" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true">
+								<span class = "eo-poster-missing-name"> Christmas Eve Party </span>
+								<span class = "eo-poster-missing-note"> Poster coming soon </span>
+							</span>
 						</div>
 
-						<div class = "wo-details">
-							<div class = "wo-top">
-								<span class = "wo-date"> <span class = "wo-date-day"> 24 </span> <span class = "wo-date-month"> Dec </span> </span>
+						<div class = "evp-details">
+							<div class = "evp-top">
+								<span class = "evp-date" aria-hidden = "true"> <span class = "evp-date-day"> 24 </span> <span class = "evp-date-month"> Dec </span> </span>
 								<div>
-									<span class = "wo-tag"> Next up </span>
-									<h3 class = "wo-name"> Christmas Eve Party </h3>
+									<span class = "evp-tag"> Special night </span>
+									<h3 class = "evp-name"> Christmas Eve Party </h3>
 								</div>
 							</div>
 
-							<ul class = "wo-meta">
+							<ul class = "evp-meta">
 								<li> <i class = "fas fa-calendar-day" aria-hidden = "true"></i> Thursday, 24 December </li>
-								<li> <i class = "fas fa-clock" aria-hidden = "true"></i> Starts at 6 pm </li>
-								<li> <i class = "fas fa-music" aria-hidden = "true"></i> Music by DJ Wes </li>
+								<li> <i class = "fas fa-clock" aria-hidden = "true"></i> From 6 pm, Juba time </li>
+								<li> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Wes </li>
 							</ul>
 
-							<!--countdown (data-countdown = start time)-->
-							<div class = "events-countdown" data-countdown = "2026-12-24T18:00:00+02:00" role = "timer" aria-label = "Time until the Christmas Eve Party starts" hidden>
-								<div class = "countdown-grid">
-									<div class = "countdown-unit"> <span class = "countdown-num" data-unit = "days"> 00 </span> <span class = "countdown-label"> Days </span> </div>
-									<div class = "countdown-unit"> <span class = "countdown-num" data-unit = "hours"> 00 </span> <span class = "countdown-label"> Hours </span> </div>
-									<div class = "countdown-unit"> <span class = "countdown-num" data-unit = "minutes"> 00 </span> <span class = "countdown-label"> Mins </span> </div>
-									<div class = "countdown-unit"> <span class = "countdown-num" data-unit = "seconds"> 00 </span> <span class = "countdown-label"> Secs </span> </div>
-								</div>
-								<p class = "countdown-note"> Countdown to 6 pm, Juba time (UTC+2) </p>
-								<p class = "countdown-message" data-countdown-message></p>
+							<!--countdown (filled in by the script)-->
+							<div class = "evp-countdown" role = "timer" aria-label = "Time until the Christmas Eve Party starts" data-evp-countdown hidden>
+								<div class = "evp-count"> <span class = "evp-count-num" data-evp-unit = "days"> 00 </span> <span class = "evp-count-label"> Days </span> </div>
+								<div class = "evp-count"> <span class = "evp-count-num" data-evp-unit = "hours"> 00 </span> <span class = "evp-count-label"> Hours </span> </div>
+								<div class = "evp-count"> <span class = "evp-count-num" data-evp-unit = "minutes"> 00 </span> <span class = "evp-count-label"> Mins </span> </div>
+								<div class = "evp-count"> <span class = "evp-count-num" data-evp-unit = "seconds"> 00 </span> <span class = "evp-count-label"> Secs </span> </div>
 							</div>
-							<!--countdown end-->
 
-							<div class = "wo-actions">
-								<a href = "https://wa.me/211927053537" class = "wo-btn wo-btn--solid" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> Book on WhatsApp </a>
-								<a href = "tel:+211927053537" class = "wo-btn wo-btn--outline"> <i class = "fas fa-phone" aria-hidden = "true"></i> Call to book </a>
+							<div class = "evp-actions">
+								<a href = "https://wa.me/211927053537" class = "evp-btn evp-btn--solid" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> Book on WhatsApp </a>
+								<a href = "tel:+211927053537" class = "evp-btn evp-btn--outline"> <i class = "fas fa-phone" aria-hidden = "true"></i> Call to book </a>
 							</div>
 						</div>
 					</article>
-					<!--event end-->
+					<!--christmas eve party end-->
 
-					<!--no events: shown when every event above has ended-->
-					<article class = "wo-empty" data-fallback hidden>
-						<span class = "wo-empty-icon" aria-hidden = "true"> <i class = "fas fa-calendar-plus"></i> </span>
+					<!--no special nights: shown when every card above has started-->
+					<article class = "evp-empty" data-evp-empty hidden>
+						<span class = "evp-empty-icon" aria-hidden = "true"> <i class = "fas fa-calendar-plus"></i> </span>
 						<div>
-							<h3 class = "wo-name"> No special events right now </h3>
-							<p class = "wo-empty-text"> New parties are announced here and on Instagram first. Until then, our weekly nights are on as usual. </p>
+							<h3 class = "evp-empty-title"> No special nights right now </h3>
+							<p class = "evp-empty-text"> New parties are announced here and on Instagram first. Our weekly nights are on as usual. </p>
 						</div>
-						<a href = "https://www.instagram.com/islandspicess/" class = "wo-btn wo-btn--outline" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-instagram" aria-hidden = "true"></i> Follow for news </a>
+						<a href = "https://www.instagram.com/islandspicess/" class = "evp-btn evp-btn--outline" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-instagram" aria-hidden = "true"></i> Follow for news </a>
 					</article>
-					<!--no events end-->
 
 				</div>
-				<!--upcoming end-->
+				<!--special nights end-->
 
 				<!--every week-->
-				<div class = "ev-part-head jump-target reveal" id = "recurring">
-					<h2 class = "ev-part-title"> Every week </h2>
-					<p class = "ev-part-intro"> Our regular nights. No tickets needed, just come through. </p>
+				<div class = "evp-head jump-target reveal" id = "recurring">
+					<h2 class = "evp-title"> Every week </h2>
+					<p class = "evp-intro"> Live DJs four nights a week, all from 4 pm. No tickets needed, just come through. </p>
 				</div>
 
-				<div class = "wo-weekly">
-					<a href = "https://wa.me/211927053537" class = "wo-week reveal" style = "background-image: url('images/dj.jpg');" target = "_blank" rel = "noopener noreferrer">
-						<span class = "wo-week-day"> Every Friday </span>
-						<span class = "wo-week-name"> Social Fridays </span>
-						<span class = "wo-week-text"> Good food, great drinks and music into the night. </span>
-						<span class = "ev-week-meta">
-							<span> <i class = "fas fa-clock" aria-hidden = "true"></i> From 5 pm </span>
-							<span> <i class = "fas fa-music" aria-hidden = "true"></i> DJ Kym </span>
-						</span>
-						<span class = "wo-week-link"> Book a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </span>
-					</a>
+				<ul class = "evp-weekly">
 
-					<a href = "https://wa.me/211927053537" class = "wo-week reveal" style = "background-image: url('images/entrance.jpg');" target = "_blank" rel = "noopener noreferrer">
-						<span class = "wo-week-day"> Every Sunday </span>
-						<span class = "wo-week-name"> R&amp;B Sundays </span>
-						<span class = "wo-week-text"> Brunch plates and R&amp;B to start your Sunday. </span>
-						<span class = "ev-week-meta">
-							<span> <i class = "fas fa-clock" aria-hidden = "true"></i> From 11 am </span>
-							<span> <i class = "fas fa-music" aria-hidden = "true"></i> DJ Wes </span>
-						</span>
-						<span class = "wo-week-link"> Book a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </span>
-					</a>
+					<li class = "evp-week reveal" data-day = "wed" data-time = "16:00">
+						<div class = "evp-week-poster evp-poster">
+							<img src = "images/events/rnb-spice.jpg" alt = "Poster for R&amp;B Spice" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> R&amp;B Spice </span> </span>
+							<span class = "evp-week-flag"> Next up </span>
+						</div>
+						<div class = "evp-week-body">
+							<span class = "evp-week-day"> Wednesdays </span>
+							<h3 class = "evp-week-name"> R&amp;B Spice </h3>
+							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Genius </p>
+							<p class = "evp-week-next" data-evp-next></p>
+						</div>
+					</li>
+
+					<li class = "evp-week reveal" data-day = "thu" data-time = "16:00">
+						<div class = "evp-week-poster evp-poster">
+							<img src = "images/events/chill-and-vibe.jpg" alt = "Poster for Chill &amp; Vibe" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Chill &amp; Vibe </span> </span>
+							<span class = "evp-week-flag"> Next up </span>
+						</div>
+						<div class = "evp-week-body">
+							<span class = "evp-week-day"> Thursdays </span>
+							<h3 class = "evp-week-name"> Chill &amp; Vibe </h3>
+							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> Selekta T Mega <br/> Hosted by Mega Entertainment </p>
+							<p class = "evp-week-next" data-evp-next></p>
+						</div>
+					</li>
+
+					<li class = "evp-week reveal" data-day = "fri" data-time = "16:00">
+						<div class = "evp-week-poster evp-poster">
+							<img src = "images/events/social-fridays.jpg" alt = "Poster for Social Fridays" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Social Fridays </span> </span>
+							<span class = "evp-week-flag"> Next up </span>
+						</div>
+						<div class = "evp-week-body">
+							<span class = "evp-week-day"> Fridays </span>
+							<h3 class = "evp-week-name"> Social Fridays </h3>
+							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Kym Styles </p>
+							<p class = "evp-week-next" data-evp-next></p>
+						</div>
+					</li>
+
+					<li class = "evp-week reveal" data-day = "sun" data-time = "16:00">
+						<div class = "evp-week-poster evp-poster">
+							<img src = "images/events/the-sunday-fix.jpg" alt = "Poster for The Sunday Fix" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> The Sunday Fix </span> </span>
+							<span class = "evp-week-flag"> Next up </span>
+						</div>
+						<div class = "evp-week-body">
+							<span class = "evp-week-day"> Sundays </span>
+							<h3 class = "evp-week-name"> The Sunday Fix </h3>
+							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Elly & DJ Dante </p>
+							<p class = "evp-week-next" data-evp-next></p>
+						</div>
+					</li>
+
+				</ul>
+
+				<div class = "evp-book reveal">
+					<p class = "evp-book-text"> Want a table for one of our nights? </p>
+					<div class = "evp-actions">
+						<a href = "https://wa.me/211927053537" class = "evp-btn evp-btn--solid" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> Book on WhatsApp </a>
+						<a href = "tel:+211927053537" class = "evp-btn evp-btn--outline"> <i class = "fas fa-phone" aria-hidden = "true"></i> Call to book </a>
+					</div>
 				</div>
 				<!--every week end-->
 
 				<!--past events (newest first)-->
-				<div class = "ev-part-head jump-target reveal" id = "past">
-					<h2 class = "ev-part-title"> Past events </h2>
-					<p class = "ev-part-intro"> A look back at nights we've hosted. Follow us on Instagram for the photos. </p>
+				<div class = "evp-head jump-target reveal" id = "past">
+					<h2 class = "evp-title"> Past events </h2>
+					<p class = "evp-intro"> A look back at nights we've hosted. Follow us on Instagram for the photos. </p>
 				</div>
 
-				<ul class = "ev-past">
-					<li class = "ev-past-card reveal">
-						<div class = "ev-past-poster">
-							<img src = "images/party.jpg" alt = "Poster for Halloween at Island Spice" width = "800" height = "919" loading = "lazy" />
-							<span class = "ev-past-tag"> Past </span>
+				<ul class = "evp-past">
+					<li class = "evp-past-card reveal">
+						<div class = "evp-poster">
+							<img src = "images/events/party.jpg" alt = "Poster for Halloween at Island Spice" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Halloween </span> </span>
 						</div>
-						<h3 class = "ev-past-name"> Halloween at Island Spice </h3>
+						<span class = "evp-past-date"> 31 October 2026 </span>
+						<h3 class = "evp-past-name"> Halloween at Island Spice </h3>
 					</li>
-					<li class = "ev-past-card reveal">
-						<div class = "ev-past-poster">
-							<img src = "images/party.jpg" alt = "Poster for R&amp;B Sundays at Island Spice" width = "800" height = "919" loading = "lazy" />
-							<span class = "ev-past-tag"> Past </span>
+					<li class = "evp-past-card reveal">
+						<div class = "evp-poster">
+							<img src = "images/events/party.jpg" alt = "Poster for South Sudan Independence Day at Island Spice" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Independence Day </span> </span>
 						</div>
-						<h3 class = "ev-past-name"> DJ Wes Album Launch </h3>
-					</li>
-					<li class = "ev-past-card reveal">
-						<div class = "ev-past-poster">
-							<img src = "images/party.jpg" alt = "Poster for SSD Independence at Island Spice" width = "800" height = "919" loading = "lazy" />
-							<span class = "ev-past-tag"> Past </span>
-						</div>
-						<h3 class = "ev-past-name"> SSD Independence at Island Spice </h3>
+						<span class = "evp-past-date"> 9 July 2026 </span>
+						<h3 class = "evp-past-name"> South Sudan Independence Day </h3>
 					</li>
 				</ul>
 				<!--past events end-->
@@ -282,12 +323,12 @@
 		<!--footer-->
 		<footer class = "ft" id = "site-footer">
 
-			<!--call to action band-->
+			<!--call to action band (beige)-->
 			<div class = "ft-cta">
 				<div class = "container">
 					<h2 class = "ft-cta-title"> Good food, great drinks and amazing music in Juba. </h2>
 					<div class = "ft-cta-actions">
-						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table </a>
 						<a href = "https://wa.me/211927053537" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
 					</div>
 				</div>
@@ -330,9 +371,12 @@
 					<!--visit-->
 					<div class = "ft-col">
 						<h3 class = "ft-title"> Visit </h3>
-						<a href = "https://www.google.com/maps/search/?api=1&amp;query=Pope+Francis+Road+Juba+South+Sudan" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+						<p class = "ft-item ft-address">
 							<i class = "fas fa-location-dot" aria-hidden = "true"></i>
-							<span> Pope Francis Road, next to Sector 4, Juba, South Sudan <span class = "ft-item-link"> Get directions </span> </span>
+							<span> Kololo, next to Sector 4, Juba, South Sudan </span>
+						</p>
+						<a href = "https://www.google.com/maps/search/?api=1&amp;query=Kololo+Sector+4+Juba+South+Sudan" class = "ft-directions" target = "_blank" rel = "noopener noreferrer">
+							<i class = "fas fa-diamond-turn-right" aria-hidden = "true"></i> Get directions
 						</a>
 					</div>
 					<!--visit end-->
@@ -379,9 +423,13 @@
 		</footer>
 		<!--footer end-->
 
-		<!--floating buttons: go up (appears after scrolling) and whatsapp-->
+		<!--floating buttons: go up (appears after scrolling) and whatsapp. paste it right after the footer end comment, before the script tag-->
 		<div class = "float-actions">
 			<button type = "button" class = "to-top" aria-label = "Back to top" hidden>
+				<svg class = "to-top-ring" viewBox = "0 0 48 48" aria-hidden = "true">
+					<circle class = "to-top-track" cx = "24" cy = "24" r = "22" />
+					<circle class = "to-top-bar" cx = "24" cy = "24" r = "22" pathLength = "100" />
+				</svg>
 				<i class = "fas fa-arrow-up" aria-hidden = "true"></i>
 			</button>
 			<a href = "https://wa.me/211927053537" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
