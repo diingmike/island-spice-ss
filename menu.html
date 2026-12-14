@@ -17,21 +17,10 @@
 		<!--font awesome link-->
         <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
-        <!--google fonts: Lato for body and Playfair display for titles-->
+        <!--google fonts: Outfit for body and Lora for titles-->
         <link rel = "preconnect" href = "https://fonts.googleapis.com" />
-		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin />
-		<link href = "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel = "stylesheet" />
-		<link href = "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel = "stylesheet" />
-
-		<noscript>
-			<style>
-				.reveal 
-				{ 
-					opacity: 1; 
-					translate: none; 
-				}
-			</style>
-		</noscript>
+		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
+		<link href = "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@100..900&display=swap" rel = "stylesheet" />
 	</head>
 
 	<body>
@@ -40,39 +29,62 @@
 		<div class = "header-stripe" id = "header-stripe" role = "region" aria-label = "Announcements">
 			<div class = "container">
 
-				<!--rotating announcements (add data-until to hide a message after a date; keep +02:00 for Juba)-->
+				<!--rotating announcements-->
 				<div class = "stripe-rotator" aria-live = "polite">
+
 					<p class = "stripe-msg is-active">
 						<i class = "fas fa-music stripe-msg-icon" aria-hidden = "true"></i>
-						<span class = "stripe-msg-text"> R&amp;B Brunch every Sunday </span>
+						<span class = "stripe-msg-text"> The Sunday Fix </span>
 						<a href = "contact.html" class = "stripe-cta"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
 					</p>
+
 					<p class = "stripe-msg" data-until = "2026-12-25T00:00:00+02:00">
 						<i class = "fas fa-champagne-glasses stripe-msg-icon" aria-hidden = "true"></i>
-						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec, 6 pm </span>
+						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec | 6 pm </span>
 						<a href = "events.html?christmas-eve" class = "stripe-cta"> Get tickets <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
 					</p>
+
 					<p class = "stripe-msg">
 						<i class = "fas fa-bag-shopping stripe-msg-icon" aria-hidden = "true"></i>
 						<span class = "stripe-msg-text"> Order in </span>
-						<a href = "tel:+211922177153" class = "stripe-cta"> +211 922 177 153 </a>
+						<a href = "tel:+211922177153" class = "stripe-cta"> <i class = "fas fa-phone" aria-hidden = "true"></i> +211 922 177 153 </a>
 					</p>
+
 				</div>
 				<!--rotating announcements end-->
 
-				<!--controls & socials-->
+				<!--controls and socials-->
 				<div class = "stripe-end">
+
 					<button type = "button" class = "stripe-pause" aria-pressed = "false" aria-label = "Pause announcements" hidden>
 						<i class = "fas fa-pause" aria-hidden = "true"></i>
 					</button>
 
 					<div class = "stripe-social">
-						<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
-						<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
-						<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+						<a 	href = "https://wa.me/211922177153" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "WhatsApp"> 
+							<i class = "fab fa-whatsapp" aria-hidden = "true"></i> 
+						</a>
+
+						<a 	href = "https://www.instagram.com/islandspicess/" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "Instagram"> 
+							<i class = "fab fa-instagram" aria-hidden = "true"></i> 
+						</a>
+
+						<a 	href = "https://www.tiktok.com/@islandspicess" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "TikTok"> 
+							<i class = "fab fa-tiktok" aria-hidden = "true"></i> 
+						</a>
 					</div>
+
 				</div>
-				<!--controls & socials end-->
+				<!--controls and socials end-->
 
 			</div>
 		</div>
@@ -91,6 +103,8 @@
 				<!--logo-->
 				<a href = "index.html" class = "logo">
 					<img src = "images/logo-white.png" alt = "Island Spice SS" />
+					<!--text logo: shows instead of the image once the page is scrolled-->
+					<span class = "logo-text"> Island Spice SS </span>
 				</a>
 				<!--logo end-->
 
@@ -105,7 +119,7 @@
 				</nav>
 				<!--nav end-->
 
-				<!--overlay (closes the mobile menu when tapped)-->
+				<!--overlay-->
 				<label for = "check" class = "nav-overlay"></label>
 			</div>
 		</header>
@@ -126,7 +140,7 @@
 
 				<h1 class = "page-title"> Our Menu </h1>
 
-				<p class = "page-lede"> Caribbean and international dishes, coffee, cocktails and more. Dine in with us, or call <a href = "tel:+211922177153"> +211 922 177 153 </a> to order. </p>
+				<p class = "page-lede"> Caribbean and international dishes, coffee, cocktails and more. <br/> Dine in with us, or call <a href = "tel:+211922177153"> +211 922 177 153 </a> to order. </p>
 
 				<!--jump links to each catalogue on this page-->
 				<nav class = "menu-jump" aria-label = "Menu sections">
@@ -144,7 +158,7 @@
 		<!--page intro end-->
 
 		<!--food menu (dishes and prices from the printed menu, August 2026)-->
-		<!--to change a price: edit the dish-price. to add a dish: copy a dish-row line. a note under a dish goes in dish-note-->
+		<!--to add a dish: copy a dish-row. each dish photo is a square jpg (about 300 x 300) at the path in its img; until the photo exists, a cream circle with the logo shows instead-->
 		<section class = "food-menu" id = "food-menu">
 			<div class = "container">
 
@@ -152,43 +166,42 @@
 
 				<!--caribbean kitchen-->
 				<div class = "catalogue" id = "caribbean-kitchen">
+					<!--title column: stays in view on desktop until the last dish of this category scrolls past-->
 					<header class = "catalogue-head reveal">
-						
+						<span class = "dish-photo catalogue-photo"> <img src = "images/menu-overview/caribbean-kitchen.jpg" alt = "" loading = "lazy" width = "400" height = "400" /> </span>
 						<h2 class = "catalogue-title"> Caribbean Kitchen </h2>
 						<p class = "catalogue-blurb"> Jamaican classics: patties, wings, oxtail, curries, jerk and fish from the grill. </p>
-						
-						<img class = "catalogue-photo" src = "images/lunch-and-dinner/chicken-curry.jpg" alt = "" loading = "lazy" width = "600" height = "450" />
 					</header>
 
 					<div class = "food-groups">
 						<div class = "food-group" id = "starters">
 							<h3 class = "food-group-title reveal"> Starters </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jamaican beef patties </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Spicy honey garlic wings </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Caribbean BBQ wings </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Chicken nuggets </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/jamaican-beef-patties.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jamaican beef patties </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/spicy-honey-garlic-wings.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Spicy honey garlic wings </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/caribbean-bbq-wings.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Caribbean BBQ wings </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/chicken-nuggets.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Chicken nuggets </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
 							</ul>
 						</div>
 						<div class = "food-group" id = "mains">
 							<h3 class = "food-group-title reveal"> Mains </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jamaican oxtail </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $14 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Chicken curry </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Goat curry </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jerk chicken </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> B.L.T sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Fisherman's fav sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Chicken mushroom burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/jamaican-oxtail.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jamaican oxtail </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $14 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/chicken-curry.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Chicken curry </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/goat-curry.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Goat curry </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/jerk-chicken.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jerk chicken </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/blt-sandwich.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> B.L.T sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/fishermans-fav-sandwich.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Fisherman's fav sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/chicken-mushroom-burger.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Chicken mushroom burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
 							</ul>
 						</div>
 						<div class = "food-group" id = "grilled-fish">
 							<h3 class = "food-group-title reveal"> Grilled fish </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Grilled fish fillet </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Grilled jerk tilapia </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Fish fingers </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Fish cutlets </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/grilled-fish-fillet.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Grilled fish fillet </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/grilled-jerk-tilapia.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Grilled jerk tilapia </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/fish-fingers.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Fish fingers </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/caribbean-kitchen/fish-cutlets.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Fish cutlets </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
 							</ul>
 						</div>
 					</div>
@@ -197,48 +210,47 @@
 
 				<!--burgers & pizza-->
 				<div class = "catalogue" id = "burgers-and-pizza">
+					<!--title column: stays in view on desktop until the last dish of this category scrolls past-->
 					<header class = "catalogue-head reveal">
-						
-						<h2 class = "catalogue-title"> Burgers &amp; Pizza </h2>
-						<p class = "catalogue-blurb"> Burgers, pizza, sandwiches and tacos, with a jerk twist on the favourites. </p>
-						
-						<img class = "catalogue-photo" src = "images/lunch-and-dinner/burger.jpg" alt = "" loading = "lazy" width = "600" height = "450" />
+						<span class = "dish-photo catalogue-photo"> <img src = "images/menu-overview/burgers-and-pizzas.jpg" alt = "" loading = "lazy" width = "400" height = "400" /> </span>
+						<h2 class = "catalogue-title"> Burgers &amp; Pizzas </h2>
+						<p class = "catalogue-blurb"> Burgers, pizzas, sandwiches and tacos, with a jerk twist on the favourites. </p>
 					</header>
 
 					<div class = "food-groups">
 						<div class = "food-group" id = "burgers">
 							<h3 class = "food-group-title reveal"> Burger corner </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Beef burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Vegetable burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Chicken burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Cheese burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Double cheese burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $15 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jerk beef burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/beef-burger.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Beef burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/vegetable-burger.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Vegetable burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/chicken-burger.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Chicken burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/cheese-burger.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Cheese burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/double-cheese-burger.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Double cheese burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $15 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/jerk-beef-burger.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jerk beef burger </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
 							</ul>
 						</div>
 						<div class = "food-group" id = "pizza">
 							<h3 class = "food-group-title reveal"> Pizza corner </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jerk beef pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $11 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jerk chicken pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $11 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Vegetable pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6.50 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Americano pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $11 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Island Spice special pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $15 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/jerk-beef-pizza.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jerk beef pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $11 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/jerk-chicken-pizza.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jerk chicken pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $11 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/vegetable-pizza.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Vegetable pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6.50 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/americano-pizza.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Americano pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $11 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/island-spice-special-pizza.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Island Spice special pizza </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $15 </span> </li>
 							</ul>
 						</div>
 						<div class = "food-group" id = "sandwiches">
 							<h3 class = "food-group-title reveal"> Sandwiches </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Tuna sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jerk chicken sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/tuna-sandwich.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Tuna sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/jerk-chicken-sandwich.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jerk chicken sandwich </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
 							</ul>
 						</div>
 						<div class = "food-group" id = "tacos">
 							<h3 class = "food-group-title reveal"> Tacos </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Beef tacos </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Chicken tacos </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/beef-tacos.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Beef tacos </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/burgers-pizzas-and-tacos/chicken-tacos.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Chicken tacos </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
 							</ul>
 						</div>
 					</div>
@@ -247,33 +259,32 @@
 
 				<!--local food-->
 				<div class = "catalogue" id = "local-food">
+					<!--title column: stays in view on desktop until the last dish of this category scrolls past-->
 					<header class = "catalogue-head reveal">
-						
+						<span class = "dish-photo catalogue-photo"> <img src = "images/menu-overview/local-food.jpg" alt = "" loading = "lazy" width = "400" height = "400" /> </span>
 						<h2 class = "catalogue-title"> Local Food </h2>
 						<p class = "catalogue-blurb"> South Sudanese home cooking: stews, beans, greens and more. </p>
-						
-						<img class = "catalogue-photo" src = "images/lunch-and-dinner/soup.jpg" alt = "" loading = "lazy" width = "600" height = "450" />
 					</header>
 
 					<div class = "food-groups">
 						<div class = "food-group">
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Kombo Laham </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Shreya Laham </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Shorba Laham (Daan) </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $7 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Shorba Samak </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Shorba Kawore <span class = "dish-note"> Cow legs </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Kudura Tabik </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Kudura Mofuruk </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Bamia Tabik </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4.50 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Bamia Mofuruk </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Geema </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4.50 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Dama Batatis </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Salata Aswet </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Fasolia </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Wal Wal <span class = "dish-note"> With yoghurt and/or milk </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Foul Masri </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Guede Guede with meat </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/kombo-laham.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Kombo Laham </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/sheya-laham.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Sheya Laham </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/shorba-laham.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Shorba Laham (Daan) </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $7 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/shorba-samak.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Shorba Samak </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/shorba-kawore.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Shorba Kawore <span class = "dish-note"> Cow legs </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/kudura-tabik.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Kudura Tabik </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/kudura-mofuruk.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Kudura Mofuruk </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/bamia-tabik.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Bamia Tabik </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4.50 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/bamia-mofuruk.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Bamia Mofuruk </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/geema.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Geema </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4.50 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/dama-batatis.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Dama Batatis </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/salata-aswet.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Salata Aswet </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/fasolia.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Fasolia </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/wal-wal.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Wal Wal <span class = "dish-note"> With yoghurt and/or milk </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/foul-masri.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Foul Masri </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/food-categories/local-food/guede-guede-with-meat.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Guede Guede with meat </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
 							</ul>
 						</div>
 					</div>
@@ -284,15 +295,15 @@
 		</section>
 		<!--food menu end-->
 
-		<!--drinks menu (prices from the printed menu, August 2026)-->
-		<!--drinks with "Ask us" have no price on the printed menu yet: swap in the price, e.g. <span class = "dish-price"> $2 </span>-->
+		<!--drinks menu (same layout as the food menu: round photo per drink, sticky title column on desktop)-->
+		<!--each drink photo is a square jpg (about 300 x 300) at the path in its img; until it exists, a logo circle shows. "Ask us" marks drinks still waiting for a price-->
 		<section class = "drinks-menu" id = "drinks-menu">
 			<div class = "container">
 
 				<!--drinks-->
 				<div class = "catalogue" id = "drinks">
 					<header class = "catalogue-head reveal">
-						
+						<span class = "dish-photo catalogue-photo"> <img src = "images/drinks-category/non-alcoholic/juices/orange.jpg" alt = "" loading = "lazy" width = "400" height = "400" /> </span>
 						<h2 class = "catalogue-title"> Drinks </h2>
 						<p class = "catalogue-blurb"> Coffee and tea, fresh juices, shakes and cold drinks. </p>
 						<ul class = "catalogue-links" aria-label = "Drinks types">
@@ -303,81 +314,80 @@
 							<li> <a href = "#sodas"> Sodas </a> </li>
 							<li> <a href = "#energy-drinks"> Energy drinks </a> </li>
 						</ul>
-						<img class = "catalogue-photo" src = "images/drinks/non-alcoholic/juices/mango.jpg" alt = "" loading = "lazy" width = "600" height = "450" />
 					</header>
 
 					<div class = "drink-types">
 						<div class = "drink-type" id = "coffee-and-tea">
 							<h3 class = "drink-type-title reveal"> Coffee &amp; tea </h3>
-							<ul class = "dish-list dish-list--plain">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Green or herbal tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Masala tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> African tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Dawa tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jamaican special tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Americano </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Caffe latte </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Cappuccino </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Macchiato </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Espresso, single </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Espresso, double </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2.50 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Lemon iced tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Iced caffe latte </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Iced Americano </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/green-herbal-tea.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Green or herbal tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/masala-tea.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Masala tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/african-tea.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> African tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/dawa-tea.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Dawa tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/jamaican-special-tea.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jamaican special tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/americano.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Americano </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/caffe-latte.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Caffe latte </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/cappuccino.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Cappuccino </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/macchiato.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Macchiato </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/espresso-single.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Espresso, single </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/espresso-double.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Espresso, double </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $2.50 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/lemon-iced-tea.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Lemon iced tea </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/iced-caffe-latte.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Iced caffe latte </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/coffee-and-tea/iced-americano.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Iced Americano </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "juices">
 							<h3 class = "drink-type-title reveal"> Juices </h3>
-							<ul class = "dish-list dish-list--plain">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Mango </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Avocado </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Watermelon </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Passion </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Pineapple </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Orange </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jamaican lemonade </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Mint lemonade </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Virgin colada </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Virgin mojito </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Cinderella </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/mango.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Mango </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/avacado.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Avocado </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/watermelon.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Watermelon </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/passion.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Passion </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/pineapple.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Pineapple </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/orange.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Orange </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/jamaican-lemonade.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jamaican lemonade </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/mint-lemonade.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Mint lemonade </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/virgin-colada.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Virgin colada </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/virgin-mojito.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Virgin mojito </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/juices/cinderella.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Cinderella </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5 </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "shakes">
 							<h3 class = "drink-type-title reveal"> Shakes </h3>
-							<ul class = "dish-list dish-list--plain">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Avocado shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5.50 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Vanilla shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5.50 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Strawberry shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5.50 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Chocolate vanilla shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Vanilla strawberry shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Banana shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Mango shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/shakes/avocado-shake.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Avocado shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5.50 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/shakes/vanilla-shake.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Vanilla shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5.50 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/shakes/strawberry-shake.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Strawberry shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $5.50 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/shakes/chocolate-vanilla-shake.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Chocolate vanilla shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/shakes/vanilla-strawberry-shake.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Vanilla strawberry shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/shakes/banana-shake.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Banana shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/shakes/mango-shake.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Mango shake </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $6 </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "water">
 							<h3 class = "drink-type-title reveal"> Water </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/water/still-water.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Still Water </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/water/sparkling-water.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Sparkling Water </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/water/still-water.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Still Water </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/water/sparkling-water.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Sparkling Water </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "sodas">
 							<h3 class = "drink-type-title reveal"> Sodas </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/coca-cola.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Coca-Cola </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/fanta-orange.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Fanta Orange </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/sprite.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Sprite </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/krest.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Krest </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/stoney.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Stoney </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/sodas/tonic-water.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Tonic Water </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/sodas/coca-cola.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Coca-Cola </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/sodas/fanta-orange.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Fanta Orange </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/sodas/sprite.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Sprite </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/sodas/krest.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Krest </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/sodas/stoney.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Stoney </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/sodas/tonic-water.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Tonic Water </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "energy-drinks">
 							<h3 class = "drink-type-title reveal"> Energy drinks </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/energy-drinks/red-bull.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Red Bull </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/energy-drinks/monster.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Monster </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/non-alcoholic/energy-drinks/shark.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Shark </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/energy-drinks/red-bull.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Red Bull </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/energy-drinks/monster.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Monster </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/non-alcoholic/energy-drinks/shark.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Shark </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
 							</ul>
 						</div>
 					</div>
@@ -387,8 +397,8 @@
 				<!--alcoholic drinks-->
 				<div class = "catalogue" id = "alcoholic">
 					<header class = "catalogue-head reveal">
-						
-						<h2 class = "catalogue-title"> Alcoholic Drinks </h2> 
+						<span class = "dish-photo catalogue-photo"> <img src = "images/drinks-category/alcoholic/cocktails/tequila-sunrise.jpg" alt = "" loading = "lazy" width = "400" height = "400" /> </span>
+						<h2 class = "catalogue-title"> Alcoholic Drinks </h2>
 						<p class = "catalogue-blurb"> Cocktails, sharing jars, shooters, beers, wines and spirits from the bar. </p>
 						<p class = "catalogue-warning"> <i class = "fas fa-circle-exclamation" aria-hidden = "true"></i> Please drink responsibly </p>
 						<ul class = "catalogue-links" aria-label = "Alcoholic Drinks types">
@@ -399,92 +409,99 @@
 							<li> <a href = "#wines"> Wines </a> </li>
 							<li> <a href = "#spirits-and-liquor"> Spirits &amp; liquor </a> </li>
 						</ul>
-						<img class = "catalogue-photo" src = "images/drinks/alcoholic/cocktails/negroni.jpg" alt = "" loading = "lazy" width = "600" height = "450" />
 					</header>
 
 					<div class = "drink-types">
 						<div class = "drink-type" id = "cocktails">
 							<h3 class = "drink-type-title reveal"> Cocktails </h3>
-							<ul class = "dish-list dish-list--plain">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Island breeze </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jamaican rum punch </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Liquid marijuana </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Long Island </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Blue frog </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Old fashioned </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Gin fizz </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Sex on the beach </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Blue Hawaiian </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Blue margarita </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Tequila sunrise </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Pi&ntilde;a colada </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Screwdriver </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Frozen strawberry daiquiri </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Mojito <span class = "dish-note"> Ask for the flavours </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Cosmopolitan </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Blue lagoon </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Classic margarita </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Moscow mule </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> London mule </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Sidecar </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Lemon drop martini </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Espresso martini </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Hot toddy </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/island-breeze.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Island breeze </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/jamaican-rum-punch.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jamaican rum punch </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/liquid-marijuana.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Liquid marijuana </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/long-island.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Long Island </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/blue-frog.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Blue frog </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $12 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/old-fashioned.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Old fashioned </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/gin-fizz.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Gin fizz </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/sex-on-the-beach.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Sex on the beach </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/blue-hawaiian.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Blue Hawaiian </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/blue-margarita.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Blue margarita </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/tequila-sunrise.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Tequila sunrise </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/pina-colada.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Pi&ntilde;a colada </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/screwdriver.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Screwdriver </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $10 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/frozen-strawberry-daiquiri.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Frozen strawberry daiquiri </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/mojito.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Mojito <span class = "dish-note"> Ask for the flavours </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/cosmopolitan.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Cosmopolitan </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/blue-lagoon.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Blue lagoon </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/classic-margarita.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Classic margarita </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/moscow-mule.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Moscow mule </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/london-mule.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> London mule </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/sidecar.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Sidecar </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/lemon-drop-martini.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Lemon drop martini </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/espresso-martini.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Espresso martini </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/cocktails/hot-toddy.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Hot toddy </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $8 </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "sharing-jars">
 							<h3 class = "drink-type-title reveal"> Sharing jars </h3>
-							<ul class = "dish-list dish-list--plain">
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jamaican rum punch jar <span class = "dish-note"> Medium </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $80 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Jamaican rum punch jar <span class = "dish-note"> Large </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $180 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Liquid marijuana jar <span class = "dish-note"> Medium </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $80 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Liquid marijuana jar <span class = "dish-note"> Large </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $180 </span> </li>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/sharing-jars/jamaican-rum-punch-jar-medium.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jamaican rum punch jar <span class = "dish-note"> Medium </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $80 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/sharing-jars/jamaican-rum-punch-jar-large.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jamaican rum punch jar <span class = "dish-note"> Large </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $180 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/sharing-jars/liquid-marijuana-jar-medium.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Liquid marijuana jar <span class = "dish-note"> Medium </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $80 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/sharing-jars/liquid-marijuana-jar-large.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Liquid marijuana jar <span class = "dish-note"> Large </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $180 </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "shooters">
 							<h3 class = "drink-type-title reveal"> Shooters </h3>
-							<ul class = "dish-list dish-list--plain">
-								<li class = "dish-row reveal"> <span class = "dish-name"> B-52 </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Blow job </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Brain tumor </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Baby Guinness </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Blue kamikaze </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Watermelon margarita </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
-								<li class = "dish-row reveal"> <span class = "dish-name"> Hand grenade </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
+							<ul class = "dish-list">
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/shooters/b-52.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> B-52 </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/shooters/blow-job.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Blow job </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/shooters/brain-tumor.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Brain tumor </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/shooters/baby-guinness.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Baby Guinness </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/shooters/blue-kamikaze.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Blue kamikaze </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/shooters/watermelon-margarita.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Watermelon margarita </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $3 </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/shooters/hand-grenade.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Hand grenade </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price"> $4 </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "beers-and-ciders">
 							<h3 class = "drink-type-title reveal"> Beers &amp; ciders </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/tusker-lager.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Tusker Lager </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/tusker-lite.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Tusker Lite </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/tusker-cider.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Tusker Cider </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/white-cap.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> White Cap </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/guinness.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Guinness </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/heineken.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Heineken </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/hunters-gold.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Hunter's Gold </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/beers-and-ciders/savanna-dry.jpeg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Savanna Dry </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/tusker-lager.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Tusker Lager </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/tusker-lite.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Tusker Lite </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/tusker-cider.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Tusker Cider </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/white-cap.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> White Cap </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/guinness.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Guinness </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/heineken.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Heineken </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/hunters-gold.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Hunter's Gold </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/beers-and-ciders/savanna-dry.jpeg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Savanna Dry </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "wines">
 							<h3 class = "drink-type-title reveal"> Wines </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/wines/cabernet-sauvignon.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Cabernet Sauvignon </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/wines/merlot-red.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Merlot </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/wines/four-cousins-red.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Four Cousins Sweet Red </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/wines/nederburg.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Nederburg </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/wines/uneori-moscato-rose.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Uneori Moscato Ros&eacute; </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/wines/cabernet-sauvignon.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Cabernet Sauvignon </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/wines/merlot-red.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Merlot </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/wines/four-cousins-red.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Four Cousins Sweet Red </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/wines/nederburg.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Nederburg </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/wines/uneori-moscato-rose.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Uneori Moscato Ros&eacute; </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
 							</ul>
 						</div>
 						<div class = "drink-type" id = "spirits-and-liquor">
 							<h3 class = "drink-type-title reveal"> Spirits &amp; liquor </h3>
 							<ul class = "dish-list">
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/jack-daniels.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Jack Daniel's </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/hennessy.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Hennessy </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/bacardi.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Bacardi </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/gordons.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Gordon's Gin </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/grey-goose.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Grey Goose </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
-								<li class = "dish-row reveal"> <img class = "dish-thumb" src = "images/drinks/alcoholic/spirits-and-liquor/don-julio.jpg" alt = "" loading = "lazy" width = "88" height = "88" /> <span class = "dish-name"> Don Julio </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/jack-daniels.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Jack Daniel's </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/hennessy.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Hennessy </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/bacardi.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Bacardi </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/gordons.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Gordon's Gin </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/grey-goose.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Grey Goose </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/don-julio.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Don Julio </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/1800-reposado.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> 1800 Reposado </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/1800-blanco.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> 1800 Blanco </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/remy-martin-vsop.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> R&eacute;my Martin VSOP <span class = "dish-note"> Fine Champagne cognac </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/hennessy-vsop-privilege.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Hennessy VSOP Privil&egrave;ge <span class = "dish-note"> Cognac </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/hennessy-vs.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Hennessy VS <span class = "dish-note"> Cognac </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/martell-vsop.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Martell VSOP <span class = "dish-note"> Cognac </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/martell-vs.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Martell VS <span class = "dish-note"> Cognac </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
+								<li class = "dish-row reveal"> <span class = "dish-photo"> <img src = "images/drinks-category/alcoholic/spirits-and-liquor/glenfiddich.jpg" alt = "" loading = "lazy" width = "300" height = "300" /> </span> <span class = "dish-name"> Glenfiddich <span class = "dish-note"> Single malt Scotch whisky </span> </span> <span class = "dish-leader" aria-hidden = "true"></span> <span class = "dish-price dish-price--ask"> Ask us </span> </li>
 							</ul>
 						</div>
 					</div>
@@ -494,17 +511,18 @@
 			</div>
 		</section>
 		<!--drinks menu end-->
-		
+
 		<!--footer-->
 		<footer class = "ft" id = "site-footer">
 
-			<!--call to action band (beige)-->
+			<!--call to action band-->
 			<div class = "ft-cta">
 				<div class = "container">
 					<h2 class = "ft-cta-title"> Good food, great drinks and amazing music in Juba. </h2>
 					<div class = "ft-cta-actions">
-						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table </a>
-						<a href = "https://wa.me/211927053537" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+						<a href = "https://wa.me/211922177153" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+
+						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
 					</div>
 				</div>
 			</div>
@@ -525,7 +543,7 @@
 							<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
 							<a href = "https://www.facebook.com/Islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "Facebook"> <i class = "fab fa-facebook-f" aria-hidden = "true"></i> </a>
 							<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
-							<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+							<a href = "https://wa.me/211922177153" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
 						</div>
 					</div>
 					<!--brand end-->
@@ -538,6 +556,7 @@
 							<li> <a href = "menu.html"> Menu </a> </li>
 							<li> <a href = "events.html"> Events </a> </li>
 							<li> <a href = "about.html"> About Us </a> </li>
+							<li> <a href = "our-space.html"> Our Space </a> </li>
 							<li> <a href = "contact.html"> Talk to Us </a> </li>
 						</ul>
 					</nav>
@@ -567,9 +586,9 @@
 								</a>
 							</li>
 							<li>
-								<a href = "https://wa.me/211927053537" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+								<a href = "https://wa.me/211922177153" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
 									<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
-									<span> <span class = "ft-label"> WhatsApp </span> +211 927 053 537 </span>
+									<span> <span class = "ft-label"> WhatsApp </span> +211 922 177 153 </span>
 								</a>
 							</li>
 							<li>
@@ -589,8 +608,13 @@
 			<!--footer bottom-->
 			<div class = "ft-bottom">
 				<div class = "container">
-					<p> &copy; 2026 Island Spice SS </p>
-					<p> Designed by <a href = "#"> R.Chan </a> </p>
+					<p> &copy; <span data-year></span> Island Spice SS </p>
+					
+					<nav class = "ft-legal" aria-label = "Legal">
+						<a href = "terms.html"> Terms &amp; Conditions </a>
+						<a href = "privacy.html"> Privacy Policy </a>
+						<span> Designed by <a href = "#"> R.Chan </a> </span>
+					</nav>
 				</div>
 			</div>
 			<!--footer bottom end-->
@@ -607,7 +631,7 @@
 				</svg>
 				<i class = "fas fa-arrow-up" aria-hidden = "true"></i>
 			</button>
-			<a href = "https://wa.me/211927053537" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
+			<a href = "https://wa.me/211922177153" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
 				<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
 				<span class = "wa-float-label" aria-hidden = "true"> Chat with us </span>
 			</a>
@@ -615,7 +639,8 @@
 		<!--floating buttons end-->
 
 		<!--js link-->
-		<script src = "js/script.js"></script>
+		<script src = "js/home.js"></script>
+		<script src = "js/menu.js"></script>
 		<!--js link end-->
 
 	</body>

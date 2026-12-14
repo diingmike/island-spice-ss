@@ -17,21 +17,10 @@
 		<!--font awesome link-->
         <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
-        <!--google fonts: Lato for body and Playfair display for titles-->
+        <!--google fonts: Outfit for body and Lora for titles-->
         <link rel = "preconnect" href = "https://fonts.googleapis.com" />
-		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin />
-		<link href = "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel = "stylesheet" />
-		<link href = "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel = "stylesheet" />
-
-		<noscript>
-			<style>
-				.reveal 
-				{ 
-					opacity: 1; 
-					translate: none; 
-				}
-			</style>
-		</noscript>
+		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
+		<link href = "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@100..900&display=swap" rel = "stylesheet" />
 	</head>
 
 	<body>
@@ -40,39 +29,62 @@
 		<div class = "header-stripe" id = "header-stripe" role = "region" aria-label = "Announcements">
 			<div class = "container">
 
-				<!--rotating announcements (add data-until to hide a message after a date; keep +02:00 for Juba)-->
+				<!--rotating announcements-->
 				<div class = "stripe-rotator" aria-live = "polite">
+
 					<p class = "stripe-msg is-active">
 						<i class = "fas fa-music stripe-msg-icon" aria-hidden = "true"></i>
-						<span class = "stripe-msg-text"> R&amp;B Brunch every Sunday </span>
+						<span class = "stripe-msg-text"> The Sunday Fix </span>
 						<a href = "contact.html" class = "stripe-cta"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
 					</p>
+
 					<p class = "stripe-msg" data-until = "2026-12-25T00:00:00+02:00">
 						<i class = "fas fa-champagne-glasses stripe-msg-icon" aria-hidden = "true"></i>
-						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec, 6 pm </span>
+						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec | 6 pm </span>
 						<a href = "events.html?christmas-eve" class = "stripe-cta"> Get tickets <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
 					</p>
+
 					<p class = "stripe-msg">
 						<i class = "fas fa-bag-shopping stripe-msg-icon" aria-hidden = "true"></i>
 						<span class = "stripe-msg-text"> Order in </span>
-						<a href = "tel:+211922177153" class = "stripe-cta"> +211 922 177 153 </a>
+						<a href = "tel:+211922177153" class = "stripe-cta"> <i class = "fas fa-phone" aria-hidden = "true"></i> +211 922 177 153 </a>
 					</p>
+
 				</div>
 				<!--rotating announcements end-->
 
-				<!--controls & socials-->
+				<!--controls and socials-->
 				<div class = "stripe-end">
+
 					<button type = "button" class = "stripe-pause" aria-pressed = "false" aria-label = "Pause announcements" hidden>
 						<i class = "fas fa-pause" aria-hidden = "true"></i>
 					</button>
 
 					<div class = "stripe-social">
-						<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
-						<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
-						<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+						<a 	href = "https://wa.me/211922177153" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "WhatsApp"> 
+							<i class = "fab fa-whatsapp" aria-hidden = "true"></i> 
+						</a>
+
+						<a 	href = "https://www.instagram.com/islandspicess/" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "Instagram"> 
+							<i class = "fab fa-instagram" aria-hidden = "true"></i> 
+						</a>
+
+						<a 	href = "https://www.tiktok.com/@islandspicess" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "TikTok"> 
+							<i class = "fab fa-tiktok" aria-hidden = "true"></i> 
+						</a>
 					</div>
+
 				</div>
-				<!--controls & socials end-->
+				<!--controls and socials end-->
 
 			</div>
 		</div>
@@ -91,6 +103,8 @@
 				<!--logo-->
 				<a href = "index.html" class = "logo">
 					<img src = "images/logo-white.png" alt = "Island Spice SS" />
+					<!--text logo: shows instead of the image once the page is scrolled-->
+					<span class = "logo-text"> Island Spice SS </span>
 				</a>
 				<!--logo end-->
 
@@ -105,7 +119,7 @@
 				</nav>
 				<!--nav end-->
 
-				<!--overlay (closes the mobile menu when tapped)-->
+				<!--overlay-->
 				<label for = "check" class = "nav-overlay"></label>
 			</div>
 		</header>
@@ -128,7 +142,7 @@
 
 				<h1 class = "page-title"> Our Events </h1>
 
-				<p class = "page-lede"> Live DJs four nights a week from 4 pm, plus special nights through the year, at our lounge in Kololo, next to Sector 4. Book a table on <a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer"> WhatsApp </a> or call <a href = "tel:+211927053537"> +211 927 053 537</a>. </p>
+				<p class = "page-lede"> Live DJs four nights a week from 4 pm, plus special nights through the year, at our lounge in Kololo, next to Sector 4. <br/> Book a table on <a href = "https://wa.me/211922177153" target = "_blank" rel = "noopener noreferrer"> WhatsApp </a> or call <a href = "tel:+211927053537"> +211 927 053 537</a>. </p>
 
 				<!--jump links to each part of this page (same style as the menu page)-->
 				<nav class = "menu-jump" aria-label = "Events sections">
@@ -144,12 +158,6 @@
 		<!--page intro end-->
 
 		<!--events-->
-		<!--how it works (Juba time, +02:00):
-		    - special nights: one card each inside "special nights", with data-start (date and time). Each shows a countdown and disappears once it starts.
-		      A special night takes over its date, so the weekly night on that date is skipped. When none are left, the "no special nights" card shows.
-		    - every week: data-day = sun, mon, tue, wed, thu, fri or sat; data-time = start time (24 hour, so 16:00 is 4 pm). The script writes the next date on each card and marks the next one.
-		    - posters go in images/events/ with the file names below. Until a poster is there, a "poster coming soon" panel shows instead.
-		    - when a special night is over, add a card for it under "past events" (newest first)-->
 		<section class = "evp" id = "events">
 			<div class = "container">
 
@@ -175,7 +183,7 @@
 							<div class = "evp-top">
 								<span class = "evp-date" aria-hidden = "true"> <span class = "evp-date-day"> 24 </span> <span class = "evp-date-month"> Dec </span> </span>
 								<div>
-									<span class = "evp-tag"> Special night </span>
+									
 									<h3 class = "evp-name"> Christmas Eve Party </h3>
 								</div>
 							</div>
@@ -195,8 +203,9 @@
 							</div>
 
 							<div class = "evp-actions">
-								<a href = "https://wa.me/211927053537" class = "evp-btn evp-btn--solid" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> Book on WhatsApp </a>
 								<a href = "tel:+211927053537" class = "evp-btn evp-btn--outline"> <i class = "fas fa-phone" aria-hidden = "true"></i> Call to book </a>
+
+								<a href = "https://wa.me/211922177153" class = "evp-link" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> Book on WhatsApp <i class = "fas fa-arrow-right evp-link-arrow" aria-hidden = "true"></i> </a>
 							</div>
 						</div>
 					</article>
@@ -227,7 +236,7 @@
 						<div class = "evp-week-poster evp-poster">
 							<img src = "images/events/rnb-spice.jpg" alt = "Poster for R&amp;B Spice" width = "800" height = "1000" loading = "lazy" />
 							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> R&amp;B Spice </span> </span>
-							<span class = "evp-week-flag"> Next up </span>
+							
 						</div>
 						<div class = "evp-week-body">
 							<span class = "evp-week-day"> Wednesdays </span>
@@ -241,12 +250,12 @@
 						<div class = "evp-week-poster evp-poster">
 							<img src = "images/events/chill-and-vibe.jpg" alt = "Poster for Chill &amp; Vibe" width = "800" height = "1000" loading = "lazy" />
 							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Chill &amp; Vibe </span> </span>
-							<span class = "evp-week-flag"> Next up </span>
+							
 						</div>
 						<div class = "evp-week-body">
 							<span class = "evp-week-day"> Thursdays </span>
-							<h3 class = "evp-week-name"> Chill &amp; Vibe </h3>
-							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> Selekta T Mega <br/> Hosted by Mega Entertainment </p>
+							<h3 class = "evp-week-name"> Chill &amp; Vibe Thursdays </h3>
+							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> <span> Selekta T Mega <br/> Hosted by Mega Entertainment </span> </p>
 							<p class = "evp-week-next" data-evp-next></p>
 						</div>
 					</li>
@@ -255,12 +264,12 @@
 						<div class = "evp-week-poster evp-poster">
 							<img src = "images/events/social-fridays.jpg" alt = "Poster for Social Fridays" width = "800" height = "1000" loading = "lazy" />
 							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Social Fridays </span> </span>
-							<span class = "evp-week-flag"> Next up </span>
+							
 						</div>
 						<div class = "evp-week-body">
 							<span class = "evp-week-day"> Fridays </span>
 							<h3 class = "evp-week-name"> Social Fridays </h3>
-							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Kym Styles </p>
+							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Kimstyles </p>
 							<p class = "evp-week-next" data-evp-next></p>
 						</div>
 					</li>
@@ -269,12 +278,12 @@
 						<div class = "evp-week-poster evp-poster">
 							<img src = "images/events/the-sunday-fix.jpg" alt = "Poster for The Sunday Fix" width = "800" height = "1000" loading = "lazy" />
 							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> The Sunday Fix </span> </span>
-							<span class = "evp-week-flag"> Next up </span>
+							
 						</div>
 						<div class = "evp-week-body">
 							<span class = "evp-week-day"> Sundays </span>
 							<h3 class = "evp-week-name"> The Sunday Fix </h3>
-							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Elly & DJ Dante </p>
+							<p class = "evp-week-dj"> <i class = "fas fa-headphones" aria-hidden = "true"></i> DJ Eli &amp; DJ Dante </p>
 							<p class = "evp-week-next" data-evp-next></p>
 						</div>
 					</li>
@@ -284,8 +293,9 @@
 				<div class = "evp-book reveal">
 					<p class = "evp-book-text"> Want a table for one of our nights? </p>
 					<div class = "evp-actions">
-						<a href = "https://wa.me/211927053537" class = "evp-btn evp-btn--solid" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> Book on WhatsApp </a>
 						<a href = "tel:+211927053537" class = "evp-btn evp-btn--outline"> <i class = "fas fa-phone" aria-hidden = "true"></i> Call to book </a>
+
+						<a href = "https://wa.me/211922177153" class = "evp-link" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> Book on WhatsApp <i class = "fas fa-arrow-right evp-link-arrow" aria-hidden = "true"></i> </a>
 					</div>
 				</div>
 				<!--every week end-->
@@ -297,22 +307,61 @@
 				</div>
 
 				<ul class = "evp-past">
+
 					<li class = "evp-past-card reveal">
 						<div class = "evp-poster">
-							<img src = "images/events/party.jpg" alt = "Poster for Halloween at Island Spice" width = "800" height = "1000" loading = "lazy" />
+							<img src = "images/events/past-events/the-90s-party.jpg" alt = "Poster for The 90's Party" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> The 90's Party </span> </span>
+						</div>
+						<span class = "evp-past-date"> 14 November 2026 </span>
+						<h3 class = "evp-past-name"> The 90's Party </h3>
+					</li>
+
+					<li class = "evp-past-card reveal">
+						<div class = "evp-poster">
+							<img src = "images/events/past-events/halloween.jpg" alt = "Poster for Halloween at Island Spice" width = "800" height = "1000" loading = "lazy" />
 							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Halloween </span> </span>
 						</div>
 						<span class = "evp-past-date"> 31 October 2026 </span>
 						<h3 class = "evp-past-name"> Halloween at Island Spice </h3>
 					</li>
+
 					<li class = "evp-past-card reveal">
 						<div class = "evp-poster">
-							<img src = "images/events/party.jpg" alt = "Poster for South Sudan Independence Day at Island Spice" width = "800" height = "1000" loading = "lazy" />
+							<img src = "images/events/past-events/soulacousta.jpg" alt = "Poster for Soulacousta" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Soulacousta </span> </span>
+						</div>
+						<span class = "evp-past-date"> 10 September 2026 </span>
+						<h3 class = "evp-past-name"> Soulacousta </h3>
+					</li>
+
+					<li class = "evp-past-card reveal">
+						<div class = "evp-poster">
+							<img src = "images/events/past-events/backstage-borderless.jpg" alt = "Poster for Backstage: Borderless" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Backstage: Borderless </span> </span>
+						</div>
+						<span class = "evp-past-date"> 29 August 2026 </span>
+						<h3 class = "evp-past-name"> Backstage: Borderless </h3>
+					</li>
+
+					<li class = "evp-past-card reveal">
+						<div class = "evp-poster">
+							<img src = "images/events/past-events/ssd-independence.jpg" alt = "Poster for South Sudan Independence Day at Island Spice" width = "800" height = "1000" loading = "lazy" />
 							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Independence Day </span> </span>
 						</div>
 						<span class = "evp-past-date"> 9 July 2026 </span>
 						<h3 class = "evp-past-name"> South Sudan Independence Day </h3>
 					</li>
+
+					<li class = "evp-past-card reveal">
+						<div class = "evp-poster">
+							<img src = "images/events/past-events/spice-and-soul.jpg" alt = "Poster for Spice &amp; Soul" width = "800" height = "1000" loading = "lazy" />
+							<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Spice &amp; Soul </span> </span>
+						</div>
+						<span class = "evp-past-date"> 19 March 2026 </span>
+						<h3 class = "evp-past-name"> Spice &amp; Soul </h3>
+					</li>
+
 				</ul>
 				<!--past events end-->
 
@@ -323,13 +372,14 @@
 		<!--footer-->
 		<footer class = "ft" id = "site-footer">
 
-			<!--call to action band (beige)-->
+			<!--call to action band-->
 			<div class = "ft-cta">
 				<div class = "container">
 					<h2 class = "ft-cta-title"> Good food, great drinks and amazing music in Juba. </h2>
 					<div class = "ft-cta-actions">
-						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table </a>
-						<a href = "https://wa.me/211927053537" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+						<a href = "https://wa.me/211922177153" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+
+						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
 					</div>
 				</div>
 			</div>
@@ -350,7 +400,7 @@
 							<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
 							<a href = "https://www.facebook.com/Islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "Facebook"> <i class = "fab fa-facebook-f" aria-hidden = "true"></i> </a>
 							<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
-							<a href = "https://wa.me/211927053537" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+							<a href = "https://wa.me/211922177153" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
 						</div>
 					</div>
 					<!--brand end-->
@@ -363,6 +413,7 @@
 							<li> <a href = "menu.html"> Menu </a> </li>
 							<li> <a href = "events.html"> Events </a> </li>
 							<li> <a href = "about.html"> About Us </a> </li>
+							<li> <a href = "our-space.html"> Our Space </a> </li>
 							<li> <a href = "contact.html"> Talk to Us </a> </li>
 						</ul>
 					</nav>
@@ -392,9 +443,9 @@
 								</a>
 							</li>
 							<li>
-								<a href = "https://wa.me/211927053537" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+								<a href = "https://wa.me/211922177153" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
 									<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
-									<span> <span class = "ft-label"> WhatsApp </span> +211 927 053 537 </span>
+									<span> <span class = "ft-label"> WhatsApp </span> +211 922 177 153 </span>
 								</a>
 							</li>
 							<li>
@@ -414,8 +465,13 @@
 			<!--footer bottom-->
 			<div class = "ft-bottom">
 				<div class = "container">
-					<p> &copy; 2026 Island Spice SS </p>
-					<p> Designed by <a href = "#"> R.Chan </a> </p>
+					<p> &copy; <span data-year></span> Island Spice SS </p>
+					
+					<nav class = "ft-legal" aria-label = "Legal">
+						<a href = "terms.html"> Terms &amp; Conditions </a>
+						<a href = "privacy.html"> Privacy Policy </a>
+						<span> Designed by <a href = "#"> R.Chan </a> </span>
+					</nav>
 				</div>
 			</div>
 			<!--footer bottom end-->
@@ -432,7 +488,7 @@
 				</svg>
 				<i class = "fas fa-arrow-up" aria-hidden = "true"></i>
 			</button>
-			<a href = "https://wa.me/211927053537" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
+			<a href = "https://wa.me/211922177153" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
 				<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
 				<span class = "wa-float-label" aria-hidden = "true"> Chat with us </span>
 			</a>
@@ -440,7 +496,7 @@
 		<!--floating buttons end-->
 
 		<!--js link-->
-		<script src = "js/script.js"></script>
+		<script src = "js/home.js"></script>
 		<script src = "js/events.js"></script>
 		<!--js link end-->
 
