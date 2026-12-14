@@ -1,5 +1,13 @@
-/* module 5d: events page. Special nights count down and drop off once they start (the "no special nights" card shows when none are left);
-   each weekly night shows its next date, skipping a date a special night has taken, and the soonest one is marked "Next up". Juba time (UTC+2) */
+/*
+
+Theme: Island Spice SS;
+Author: Michael Chan;
+Date of Creation: Tuesday, December 1, 2026;
+
+*/
+
+/* Events JS */
+
 (() => {
 	"use strict";
 

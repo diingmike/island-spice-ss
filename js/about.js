@@ -1,6 +1,13 @@
-/* Island Spice: JS for the about page music & events section. Add this to the end of js/script.js. */
+/*
 
-/* module 8: about page, yearly events. Labels each date Upcoming, Today or Past, using today's date in Juba (UTC+2) */
+Theme: Island Spice SS;
+Author: Michael Chan;
+Date of Creation: Tuesday, December 1, 2026;
+
+*/
+
+/* About JS */
+
 (() => {
 	"use strict";
 
