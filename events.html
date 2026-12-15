@@ -369,6 +369,118 @@
 		</section>
 		<!--events end-->
 
+		<!--rate your visit-->
+		<section class = "rate-visit" id = "rate-visit" aria-labelledby = "rate-visit-title">
+			<div class = "container">
+
+				<!--left: heading + guest score-->
+				<div class = "rv-head reveal">
+					<h2 class = "rv-title" id = "rate-visit-title"> Rate Your Visit </h2>
+					<p class = "rv-intro"> Tell us how your time at Island Spice went. Every rating is read by our team and helps us make your next visit even better. </p>
+
+					<!--guest score: the numbers below are placeholders; PHP will fill them from the ratings table-->
+					<div class = "rv-score" aria-label = "Rated 4.7 out of 5 by 128 guests">
+						<span class = "rv-score-number"> 4.7 </span>
+						<div class = "rv-score-text">
+							<span class = "rv-score-stars" style = "--score: 4.7;" aria-hidden = "true"></span>
+							<span class = "rv-score-count"> from 128 guests </span>
+						</div>
+					</div>
+					<!--guest score end-->
+				</div>
+				<!--left end-->
+
+				<!--right: the question, then the rating form-->
+				<div class = "rv-panel reveal" data-rv>
+
+					<!--step 1: have you visited?-->
+					<div class = "rv-step" data-rv-step = "ask">
+						<p class = "rv-question"> Have you been to Island Spice? </p>
+						<div class = "rv-choices">
+							<button type = "button" class = "rv-link" data-rv-go = "rate"> Yes, I have <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </button>
+							<button type = "button" class = "rv-link rv-link--quiet" data-rv-go = "notyet"> Not yet </button>
+						</div>
+					</div>
+					<!--step 1 end-->
+
+					<!--step 2: the rating form (action = the PHP file that will save it)-->
+					<form class = "rv-step rv-form" data-rv-step = "rate" action = "rate.php" method = "post" data-rv-demo hidden novalidate>
+
+						<fieldset class = "rv-stars-field">
+							<legend class = "rv-question"> How was your visit? </legend>
+							<div class = "rv-stars" data-rv-stars>
+								<input type = "radio" name = "stars" id = "rv-star-1" value = "1" class = "rv-star-input" required />
+								<label for = "rv-star-1" class = "rv-star" data-word = "Poor"><span class = "rv-sr"> 1 star, poor </span></label>
+								<input type = "radio" name = "stars" id = "rv-star-2" value = "2" class = "rv-star-input" />
+								<label for = "rv-star-2" class = "rv-star" data-word = "Fair"><span class = "rv-sr"> 2 stars, fair </span></label>
+								<input type = "radio" name = "stars" id = "rv-star-3" value = "3" class = "rv-star-input" />
+								<label for = "rv-star-3" class = "rv-star" data-word = "Good"><span class = "rv-sr"> 3 stars, good </span></label>
+								<input type = "radio" name = "stars" id = "rv-star-4" value = "4" class = "rv-star-input" />
+								<label for = "rv-star-4" class = "rv-star" data-word = "Great"><span class = "rv-sr"> 4 stars, great </span></label>
+								<input type = "radio" name = "stars" id = "rv-star-5" value = "5" class = "rv-star-input" />
+								<label for = "rv-star-5" class = "rv-star" data-word = "Loved it"><span class = "rv-sr"> 5 stars, loved it </span></label>
+							</div>
+							<p class = "rv-star-word" data-rv-word aria-live = "polite"> Tap a star </p>
+						</fieldset>
+
+						<div class = "rv-field">
+							<label for = "rv-name" class = "rv-label"> Your name <span class = "rv-optional"> (optional) </span> </label>
+							<input type = "text" id = "rv-name" name = "name" class = "rv-input" maxlength = "60" autocomplete = "given-name" />
+						</div>
+
+						<div class = "rv-field">
+							<label for = "rv-comment" class = "rv-label"> Anything you'd like to tell us? <span class = "rv-optional"> (optional) </span> </label>
+							<textarea id = "rv-comment" name = "comment" class = "rv-input rv-textarea" rows = "4" maxlength = "500" data-rv-comment></textarea>
+							<span class = "rv-count" data-rv-count> 0 / 500 </span>
+						</div>
+
+						<!--honeypot: hidden from people, bots fill it in; PHP will reject any rating where it isn't empty-->
+						<div class = "rv-hp" aria-hidden = "true">
+							<label for = "rv-website"> Leave this empty </label>
+							<input type = "text" id = "rv-website" name = "website" tabindex = "-1" autocomplete = "off" />
+						</div>
+
+						<!--CSRF token: PHP will print the real value here-->
+						<input type = "hidden" name = "csrf" value = "" />
+
+						<p class = "rv-error" data-rv-error role = "alert" hidden></p>
+
+						<div class = "rv-actions">
+							<button type = "submit" class = "rv-link"> Send my rating <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </button>
+							<button type = "button" class = "rv-link rv-link--quiet" data-rv-go = "ask"> Back </button>
+						</div>
+					</form>
+					<!--step 2 end-->
+
+					<!--step 3: thank you-->
+					<div class = "rv-step rv-done" data-rv-step = "thanks" hidden tabindex = "-1">
+						<span class = "rv-done-mark" aria-hidden = "true"> <i class = "fas fa-check"></i> </span>
+						<p class = "rv-question"> Thank you for rating us! </p>
+						<p class = "rv-done-text"> We read every rating. We hope to see you again soon. </p>
+						<!--shown only for 4 and 5 stars: put the Google review link in href-->
+						<a href = "#" class = "rv-link" data-rv-google target = "_blank" rel = "noopener noreferrer" hidden> Share it on Google too <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</div>
+					<!--step 3 end-->
+
+					<!--not yet-->
+					<div class = "rv-step rv-done" data-rv-step = "notyet" hidden tabindex = "-1">
+						<p class = "rv-question"> We'd love to have you. </p>
+						<p class = "rv-done-text"> Have a look at what's cooking, or book a table and come see us in Juba. </p>
+						<div class = "rv-choices">
+							<a href = "menu.html" class = "rv-link"> See the menu <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+							<a href = "contact.html" class = "rv-link"> Book a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+						</div>
+						<button type = "button" class = "rv-link rv-link--quiet rv-back" data-rv-go = "ask"> Back </button>
+					</div>
+					<!--not yet end-->
+
+				</div>
+				<!--right end-->
+
+			</div>
+		</section>
+		<!--rate your visit end-->
+
 		<!--footer-->
 		<footer class = "ft" id = "site-footer">
 
