@@ -797,3 +797,52 @@ Date of Creation: Tuesday, December 1, 2026;
 })();
 
 /* rate your visit end */
+
+/* legal pages: highlight the part you are reading in the contents list (terms and privacy pages) */
+/* the page works without this: the contents links still jump to each part */
+(() =>
+{
+	"use strict";
+
+	const initLegalToc = () =>
+	{
+		const links = [...document.querySelectorAll(".legal-toc a[href^='#']")];
+		if (!links.length || !("IntersectionObserver" in window)) return;
+
+		const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+		const parts = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+
+		const setCurrent = (id) =>
+		{
+			links.forEach((a) =>
+			{
+				const on = a === byId.get(id);
+				a.classList.toggle("is-current", on);
+				if (on) a.setAttribute("aria-current", "true");
+				else a.removeAttribute("aria-current");
+			});
+		};
+
+		// a part counts as "current" once its top passes the upper third of the screen
+		const observer = new IntersectionObserver((entries) =>
+		{
+			entries.forEach((entry) =>
+			{
+				if (entry.isIntersecting) setCurrent(entry.target.id);
+			});
+		}, { rootMargin: "-20% 0px -70% 0px" });
+
+		parts.forEach((part) => observer.observe(part));
+	};
+
+	if (document.readyState === "loading")
+	{
+		document.addEventListener("DOMContentLoaded", initLegalToc);
+	}
+	else
+	{
+		initLegalToc();
+	}
+})();
+
+/* legal pages end */
