@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang = "en">
+	<head>
+		<title> Island Spice SS </title>
+
+		<meta charset = "UTF-8" />
+		<meta name = "author" content = "Rebecca Chan" /> <!--date of creation; Tuesday, December 1, 2026-->
+		<meta name = "viewport" content = "width=device-width,initial-scale=1,shrink-to-fit=no" />
+
+		<!--browser icon-->
+		<link 	rel = "icon" 
+      			href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌴</text></svg>' />
+
+      	<!--custom css-->
+		<link rel = "stylesheet" href = "css/style.css" />
+
+		<!--font awesome link-->
+        <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+        <!--google fonts: Outfit for body and Lora for titles-->
+        <link rel = "preconnect" href = "https://fonts.googleapis.com" />
+		<link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
+		<link href = "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@100..900&display=swap" rel = "stylesheet" />
+	</head>
+
+	<body>
+
+		<!--header stripe-->
+		<div class = "header-stripe" id = "header-stripe" role = "region" aria-label = "Announcements">
+			<div class = "container">
+
+				<!--rotating announcements-->
+				<div class = "stripe-rotator" aria-live = "polite">
+
+					<p class = "stripe-msg is-active">
+						<i class = "fas fa-music stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> The Sunday Fix </span>
+						<a href = "contact.html" class = "stripe-cta"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+
+					<p class = "stripe-msg" data-until = "2026-12-25T00:00:00+02:00">
+						<i class = "fas fa-champagne-glasses stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Christmas Eve Party &middot; 24 Dec | 6 pm </span>
+						<a href = "events.html?christmas-eve" class = "stripe-cta"> Get tickets <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</p>
+
+					<p class = "stripe-msg">
+						<i class = "fas fa-bag-shopping stripe-msg-icon" aria-hidden = "true"></i>
+						<span class = "stripe-msg-text"> Order in </span>
+						<a href = "tel:+211922177153" class = "stripe-cta"> <i class = "fas fa-phone" aria-hidden = "true"></i> +211 922 177 153 </a>
+					</p>
+
+				</div>
+				<!--rotating announcements end-->
+
+				<!--controls and socials-->
+				<div class = "stripe-end">
+
+					<button type = "button" class = "stripe-pause" aria-pressed = "false" aria-label = "Pause announcements" hidden>
+						<i class = "fas fa-pause" aria-hidden = "true"></i>
+					</button>
+
+					<div class = "stripe-social">
+						<a 	href = "https://wa.me/211922177153" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "WhatsApp"> 
+							<i class = "fab fa-whatsapp" aria-hidden = "true"></i> 
+						</a>
+
+						<a 	href = "https://www.instagram.com/islandspicess/" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "Instagram"> 
+							<i class = "fab fa-instagram" aria-hidden = "true"></i> 
+						</a>
+
+						<a 	href = "https://www.tiktok.com/@islandspicess" 
+							target = "_blank" 
+							rel = "noopener noreferrer" 
+							aria-label = "TikTok"> 
+							<i class = "fab fa-tiktok" aria-hidden = "true"></i> 
+						</a>
+					</div>
+
+				</div>
+				<!--controls and socials end-->
+
+			</div>
+		</div>
+		<!--header stripe end-->
+
+		<!--header-->
+		<header id = "site-header">
+			<div class = "container">
+				<!--hamburger-->
+				<input type = "checkbox" id = "check" />
+				<label for = "check" class = "checkbtn" aria-label = "Toggle menu">
+					<i class = "fas fa-bars checkbtn-icon" id = "checkbtn-icon"></i>
+				</label>
+				<!--hamburger end-->
+
+				<!--logo-->
+				<a href = "index.html" class = "logo">
+					<img src = "images/logo-white.png" alt = "Island Spice SS" />
+					<!--text logo: shows instead of the image once the page is scrolled-->
+					<span class = "logo-text"> Island Spice SS </span>
+				</a>
+				<!--logo end-->
+
+				<!--nav-->
+				<nav class = "main-nav" id = "main-nav" aria-label = "Main">
+					<a href = "index.html"> Home </a>
+					<a href = "menu.html"> Menu </a>
+					<a href = "events.html"> Events </a>
+					<a href = "about.html"> About Us </a>
+					<a href = "our-space.html"> Our Space </a>
+					<a href = "contact.html" class = "nav-cta"> Talk to Us </a>
+				</nav>
+				<!--nav end-->
+
+				<!--overlay-->
+				<label for = "check" class = "nav-overlay"></label>
+			</div>
+		</header>
+		<!--header end-->
+
+		<!--page intro-->
+		<section class = "page-intro page-intro--legal page-intro--privacy">
+			<!--decorative document with a green padlock seal, floats on the right (hidden from screen readers)-->
+			<div class = "legal-sheet" aria-hidden = "true">
+				<p class = "ls-title"> Your details </p>
+				<div class = "ls-lines"> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> </div>
+				<p class = "ls-sign"> Kept safe </p>
+				<div class = "ls-seal"> <i class = "fas fa-lock"></i> </div>
+			</div>
+
+			<div class = "container">
+				<nav class = "breadcrumb" aria-label = "Breadcrumb">
+					<ol>
+						<li> <a href = "index.html"> Island Spice </a> </li>
+						<li aria-current = "page"> Privacy Policy </li>
+					</ol>
+				</nav>
+
+				<h1 class = "page-title"> Privacy Policy </h1>
+
+				<p class = "page-lede"> What we collect when you rate your visit, call us or message us on WhatsApp, why we keep it and how to ask us to delete it. <br/> The rules for using the site are in our <a href = "terms-and-conditions.html"> terms and conditions</a>. </p>
+
+				<!--jump links (same chip style as the other page intros)-->
+				<nav class = "menu-jump" aria-label = "Jump to">
+					<span class = "menu-jump-label"> Jump to </span>
+					<ul class = "menu-jump-list">
+						<li> <a href = "#what-we-collect"> <i class = "fas fa-list-check" aria-hidden = "true"></i> What we collect </a> </li>
+						<li> <a href = "#cookies"> <i class = "fas fa-cookie-bite" aria-hidden = "true"></i> Cookies </a> </li>
+						<li> <a href = "#your-choices"> <i class = "fas fa-user-shield" aria-hidden = "true"></i> Your choices </a> </li>
+						<li> <a href = "#contact-us"> <i class = "fas fa-arrow-down" aria-hidden = "true"></i> Questions </a> </li>
+					</ul>
+				</nav>
+			</div>
+		</section>
+		<!--page intro end-->
+
+		<!--privacy-->
+		<section class = "legal" aria-label = "Privacy policy">
+			<div class = "container">
+
+				<!--contents list (sticky on desktop)-->
+				<nav class = "legal-toc" aria-label = "On this page">
+					<p class = "legal-toc-label"> On this page </p>
+					<ol>
+						<li> <a href = "#who-we-are"> Who we are </a> </li>
+						<li> <a href = "#what-we-collect"> What we collect </a> </li>
+						<li> <a href = "#ratings"> Ratings and comments </a> </li>
+						<li> <a href = "#phone-and-whatsapp"> Phone and WhatsApp </a> </li>
+						<li> <a href = "#cookies"> Cookies and storage </a> </li>
+						<li> <a href = "#other-services"> Other services we use </a> </li>
+						<li> <a href = "#how-long"> How long we keep it </a> </li>
+						<li> <a href = "#sharing"> Who we share it with </a> </li>
+						<li> <a href = "#security"> Keeping it safe </a> </li>
+						<li> <a href = "#your-choices"> Your choices </a> </li>
+						<li> <a href = "#children"> Children </a> </li>
+						<li> <a href = "#changes"> Changes to this policy </a> </li>
+					</ol>
+				</nav>
+				<!--contents list end-->
+
+				<div class = "legal-body">
+
+					<div class = "legal-meta">
+						<p> <strong> Last updated: </strong> <span class = "legal-fill"> 1/12/2026 </span> </p>
+						<p> <strong> Applies to: </strong> this website and how we handle messages and bookings </p>
+					</div>
+
+					<!--1-->
+					<article class = "legal-part" id = "who-we-are">
+						<h2> Who we are </h2>
+						<p> Island Spice SS is a restaurant and social lounge in Kololo, next to sector 4, Juba, South Sudan. We are responsible for the personal information described on this page. </p>
+						<ul>
+							<li> <strong> Business name: </strong> <span class = "legal-fill"> [registered business or company name] </span> </li>
+							<li> <strong> Address: </strong> <span class = "legal-fill"> [registered address] </span> </li>
+							<li> <strong> Privacy contact: </strong> <span class = "legal-fill"> [name or role, and email address] </span> </li>
+						</ul>
+					</article>
+
+					<!--2-->
+					<article class = "legal-part" id = "what-we-collect">
+						<h2> What we collect </h2>
+						<p> We collect as little as we can. You can browse the whole website without telling us who you are. We only get personal information when you choose to give it to us: </p>
+
+						<table class = "legal-table">
+							<thead>
+								<tr> <th scope = "col"> When </th> <th scope = "col"> What we get </th> <th scope = "col"> Why </th> </tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope = "row"> You rate your visit </th>
+									<td data-label = "What"> Your star rating, the date, and your name and comment if you add them. A scrambled code made from your IP address (not the address itself). </td>
+									<td data-label = "Why"> To show guest ratings, improve our service and stop spam and repeat ratings. </td>
+								</tr>
+								<tr>
+									<th scope = "row"> You call or WhatsApp us </th>
+									<td data-label = "What"> Your phone number, your name if you give it, and what you tell us (for example, booking details). </td>
+									<td data-label = "Why"> To answer you, and to take and manage your booking or order. </td>
+								</tr>
+								<tr>
+									<th scope = "row"> You book a table or event </th>
+									<td data-label = "What"> Your name, phone number, date, time, number of guests and any notes, such as allergies or a birthday. </td>
+									<td data-label = "Why"> To hold your table and prepare for your visit. </td>
+								</tr>
+								<tr>
+									<th scope = "row"> You visit the website </th>
+									<td data-label = "What"> Technical details our web host records automatically, such as your IP address, browser and the pages you open. </td>
+									<td data-label = "Why"> To keep the website running and secure. </td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p> We do not sell your personal information, and we do not use it for advertising. </p>
+					</article>
+
+					<!--3-->
+					<article class = "legal-part" id = "ratings">
+						<h2> Ratings and comments </h2>
+						<p> Our "Rate your visit" form is on the homepage. When you send it, we store it in our own database. </p>
+						<ul>
+							<li> <strong> Star rating: </strong> required. It counts towards the average score shown on the website. </li>
+							<li> <strong> Name and comment: </strong> optional. You can leave both empty. If you write a comment, we read it first and may show it on the website with the name you gave. Please do not put phone numbers or other private details in your comment. </li>
+							<li> <strong> IP code: </strong> when you send a rating, our server turns your IP address into a scrambled code (a "hash") and stores only that code. We use it to allow one rating a day from the same connection and to block spam. We cannot read your IP address back from the code. </li>
+							<li> <strong> Date and time </strong> of your rating. </li>
+						</ul>
+						<p> After you rate, your browser remembers it for 24 hours so the form does not ask you again (see <a href = "#cookies"> cookies and storage</a>). </p>
+					</article>
+
+					<!--4-->
+					<article class = "legal-part" id = "phone-and-whatsapp">
+						<h2> Phone and WhatsApp </h2>
+						<p> When you call us or message us on WhatsApp, we see your phone number and what you send us. We use it only to reply to you and to handle your booking, order or question. </p>
+						<p> WhatsApp is a service run by WhatsApp LLC, part of Meta. Messages you send us there are also handled under <a href = "https://www.whatsapp.com/legal/privacy-policy" target = "_blank" rel = "noopener noreferrer"> WhatsApp's own privacy policy</a>. Our WhatsApp links only open a chat: nothing is sent until you press send. </p>
+						<p> We keep chats and call details on <span class = "legal-fill"> [the business phone(s), and who on the team can see them] </span>. </p>
+					</article>
+
+					<!--5-->
+					<article class = "legal-part" id = "cookies">
+						<h2> Cookies and storage </h2>
+						<p> Cookies and browser storage are small pieces of information a website saves in your browser. We keep ours to the minimum the website needs to work. We do not use advertising or tracking cookies. </p>
+						<ul>
+							<li> <strong> island-spice-rated </strong> (browser storage, not a cookie): remembers that you rated your visit, so the form shows "thank you" for 24 hours instead of asking again. It stays in your browser and is never sent to us. </li>
+							<li> <strong> Session cookie </strong> <span class = "legal-fill"> [name, for example PHPSESSID: confirm once the PHP version is built] </span>: a short-lived cookie that protects the rating form from fake submissions. It is deleted when you close your browser. </li>
+							<li> <span class = "legal-fill"> [Add any analytics or other cookies here if you add them later, such as Google Analytics, and ask for consent first where the law requires it.] </span> </li>
+						</ul>
+						<p> You can clear cookies and browser storage at any time in your browser settings. The website still works, but the rating form may ask you again. </p>
+					</article>
+
+					<!--6-->
+					<article class = "legal-part" id = "other-services">
+						<h2> Other services we use </h2>
+						<p> To look and work the way it does, our website loads a few things from other companies. When your browser loads them, those companies can see your IP address and basic browser details: </p>
+						<ul>
+							<li> <strong> Google Fonts </strong> (Google), for our lettering. </li>
+							<li> <strong> Font Awesome </strong> through cdnjs (Cloudflare), for our icons. </li>
+							<li> <strong> Our web host, </strong> <span class = "legal-fill"> [hosting company and the country where its servers are] </span>, which runs the website and our database. </li>
+						</ul>
+						<p> Links to Google Maps, Instagram, Facebook and TikTok only take you to those services when you click them. Once there, their own privacy policies apply. </p>
+					</article>
+
+					<!--7-->
+					<article class = "legal-part" id = "how-long">
+						<h2> How long we keep it </h2>
+						<ul>
+							<li> <strong> Ratings and comments: </strong> <span class = "legal-fill"> [for example, as long as they are shown on the website, or a set number of years] </span>. You can ask us to delete yours sooner. </li>
+							<li> <strong> IP codes: </strong> <span class = "legal-fill"> [how long, for example 30 days, after which the code is deleted from the rating] </span>. </li>
+							<li> <strong> Booking details: </strong> <span class = "legal-fill"> [how long after the booking date] </span>. </li>
+							<li> <strong> WhatsApp chats and call logs: </strong> <span class = "legal-fill"> [how long, and how they are cleared] </span>. </li>
+							<li> <strong> Web host logs: </strong> <span class = "legal-fill"> [how long your host keeps them] </span>. </li>
+						</ul>
+					</article>
+
+					<!--8-->
+					<article class = "legal-part" id = "sharing">
+						<h2> Who we share it with </h2>
+						<p> Only our own team sees your details, and only when they need them for their job. We share information outside Island Spice only: </p>
+						<ul>
+							<li> with the companies that run services for us, such as our web host, and only so they can provide that service; </li>
+							<li> when the law requires it, or to protect our guests, staff or business. </li>
+						</ul>
+						<p> Approved ratings, with the name you chose to give, are shown publicly on our website. </p>
+					</article>
+
+					<!--9-->
+					<article class = "legal-part" id = "security">
+						<h2> Keeping it safe </h2>
+						<p> We protect your information with sensible steps. The website uses a secure (https) connection <span class = "legal-fill"> [confirm with your host] </span>, the database is not open to the public, only a scrambled code of your IP address is stored, and only <span class = "legal-fill"> [who] </span> can see ratings before they are published. No website can be completely secure, but we will tell you if something goes wrong that affects your details, where the law requires it. </p>
+					</article>
+
+					<!--10-->
+					<article class = "legal-part" id = "your-choices">
+						<h2> Your choices </h2>
+						<p> You can contact us at any time to: </p>
+						<ul>
+							<li> ask what information we hold about you; </li>
+							<li> correct it if it is wrong; </li>
+							<li> ask us to delete your rating, comment, booking details or chat; </li>
+							<li> stop us contacting you. </li>
+						</ul>
+						<p> Because we do not store your name with your IP code, please tell us roughly when you rated and what you wrote, so we can find your rating. We will reply within <span class = "legal-fill"> [number] </span> days. </p>
+						<p> <span class = "legal-fill"> [Any data protection rights under the law that applies to you: to be confirmed by your lawyer.] </span> </p>
+					</article>
+
+					<!--11-->
+					<article class = "legal-part" id = "children">
+						<h2> Children </h2>
+						<p> Our website is not meant for children to use on their own, and we do not knowingly collect information from anyone under <span class = "legal-fill"> [age] </span>. If you think a child has sent us their details, please contact us and we will delete them. </p>
+					</article>
+
+					<!--12-->
+					<article class = "legal-part" id = "changes">
+						<h2> Changes to this policy </h2>
+						<p> We will update this page if we change what we collect or how we use it, for example if we add online booking or analytics. The date at the top of this page shows when it last changed. </p>
+					</article>
+
+					<!--questions-->
+					<div class = "legal-q" id = "contact-us">
+						<div>
+							<h2> Questions about your details? </h2>
+							<p> Call or message us, or ask any of the team on your next visit. </p>
+						</div>
+						<div class = "legal-q-links">
+							<a href = "tel:+211922177153" class = "legal-q-link"> <i class = "fas fa-phone" aria-hidden = "true"></i> +211 922 177 153 </a>
+							<a href = "https://wa.me/211922177153?text=Hi%20Island%20Spice%21" class = "legal-q-link" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+							<a href = "contact.html" class = "legal-q-link"> <i class = "fas fa-location-dot" aria-hidden = "true"></i> Contact page </a>
+						</div>
+					</div>
+					<!--questions end-->
+
+				</div>
+			</div>
+		</section>
+		<!--privacy end-->
+
+		<!--footer-->
+		<footer class = "ft" id = "site-footer">
+
+			<!--call to action band-->
+			<div class = "ft-cta">
+				<div class = "container">
+					<h2 class = "ft-cta-title"> Good food, great drinks and amazing music in Juba. </h2>
+					<div class = "ft-cta-actions">
+						<a href = "https://wa.me/211922177153" class = "ft-btn ft-btn--light" target = "_blank" rel = "noopener noreferrer"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> WhatsApp us </a>
+
+						<a href = "contact.html" class = "ft-btn ft-btn--dark"> Reserve a table <i class = "fas fa-arrow-right" aria-hidden = "true"></i> </a>
+					</div>
+				</div>
+			</div>
+			<!--call to action band end-->
+
+			<!--main footer-->
+			<div class = "ft-main">
+				<div class = "container">
+
+					<!--brand-->
+					<div class = "ft-brand">
+						<a href = "index.html" class = "ft-logo" aria-label = "Island Spice SS home">
+							<img src = "images/logo-white.png" alt = "Island Spice SS" loading = "lazy" />
+						</a>
+						<p class = "ft-about"> A Jamaican-inspired restaurant and social lounge serving Caribbean and international dishes, coffee, cocktails and nightlife. </p>
+
+						<div class = "ft-social">
+							<a href = "https://www.instagram.com/islandspicess/" target = "_blank" rel = "noopener noreferrer" aria-label = "Instagram"> <i class = "fab fa-instagram" aria-hidden = "true"></i> </a>
+							<a href = "https://www.facebook.com/Islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "Facebook"> <i class = "fab fa-facebook-f" aria-hidden = "true"></i> </a>
+							<a href = "https://www.tiktok.com/@islandspicess" target = "_blank" rel = "noopener noreferrer" aria-label = "TikTok"> <i class = "fab fa-tiktok" aria-hidden = "true"></i> </a>
+							<a href = "https://wa.me/211922177153" target = "_blank" rel = "noopener noreferrer" aria-label = "WhatsApp"> <i class = "fab fa-whatsapp" aria-hidden = "true"></i> </a>
+						</div>
+					</div>
+					<!--brand end-->
+
+					<!--explore-->
+					<nav class = "ft-col" aria-label = "Footer">
+						<h3 class = "ft-title"> Explore </h3>
+						<ul class = "ft-links">
+							<li> <a href = "index.html"> Home </a> </li>
+							<li> <a href = "menu.html"> Menu </a> </li>
+							<li> <a href = "events.html"> Events </a> </li>
+							<li> <a href = "about.html"> About Us </a> </li>
+							<li> <a href = "our-space.html"> Our Space </a> </li>
+							<li> <a href = "contact.html"> Talk to Us </a> </li>
+						</ul>
+					</nav>
+					<!--explore end-->
+
+					<!--visit-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Visit </h3>
+						<p class = "ft-item ft-address">
+							<i class = "fas fa-location-dot" aria-hidden = "true"></i>
+							<span> Kololo, next to Sector 4, Juba, South Sudan </span>
+						</p>
+						<a href = "https://www.google.com/maps/search/?api=1&amp;query=Kololo+Sector+4+Juba+South+Sudan" class = "ft-directions" target = "_blank" rel = "noopener noreferrer">
+							<i class = "fas fa-diamond-turn-right" aria-hidden = "true"></i> Get directions
+						</a>
+					</div>
+					<!--visit end-->
+
+					<!--contact-->
+					<div class = "ft-col">
+						<h3 class = "ft-title"> Contact </h3>
+						<ul class = "ft-contact">
+							<li>
+								<a href = "tel:+211927053537" class = "ft-item">
+									<i class = "fas fa-phone" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Phone </span> +211 927 053 537 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "https://wa.me/211922177153" class = "ft-item" target = "_blank" rel = "noopener noreferrer">
+									<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> WhatsApp </span> +211 922 177 153 </span>
+								</a>
+							</li>
+							<li>
+								<a href = "tel:+211922177153" class = "ft-item">
+									<i class = "fas fa-bag-shopping" aria-hidden = "true"></i>
+									<span> <span class = "ft-label"> Orders </span> +211 922 177 153 </span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<!--contact end-->
+
+				</div>
+			</div>
+			<!--main footer end-->
+
+			<!--footer bottom-->
+			<div class = "ft-bottom">
+				<div class = "container">
+					<p> &copy; <span data-year></span> Island Spice SS </p>
+					
+					<nav class = "ft-legal" aria-label = "Legal">
+						<a href = "terms-and-conditions.html"> Terms &amp; Conditions </a>
+						<a href = "privacy-policy.html"> Privacy Policy </a>
+						<span> Designed by <a href = "#"> R.Chan </a> </span>
+					</nav>
+				</div>
+			</div>
+			<!--footer bottom end-->
+
+		</footer>
+		<!--footer end-->
+
+		<!--floating buttons: go up (appears after scrolling) and whatsapp. paste it right after the footer end comment, before the script tag-->
+		<div class = "float-actions">
+			<button type = "button" class = "to-top" aria-label = "Back to top" hidden>
+				<svg class = "to-top-ring" viewBox = "0 0 48 48" aria-hidden = "true">
+					<circle class = "to-top-track" cx = "24" cy = "24" r = "22" />
+					<circle class = "to-top-bar" cx = "24" cy = "24" r = "22" pathLength = "100" />
+				</svg>
+				<i class = "fas fa-arrow-up" aria-hidden = "true"></i>
+			</button>
+			<a href = "https://wa.me/211922177153" class = "wa-float" target = "_blank" rel = "noopener noreferrer" aria-label = "Chat with us on WhatsApp">
+				<i class = "fab fa-whatsapp" aria-hidden = "true"></i>
+				<span class = "wa-float-label" aria-hidden = "true"> Chat with us </span>
+			</a>
+		</div>
+		<!--floating buttons end-->
+
+		<!--js link-->
+		<script src = "js/home.js"></script>
+		<!--js link end-->
+
+	</body>
+</html>
