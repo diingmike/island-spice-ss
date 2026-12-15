@@ -670,3 +670,130 @@ Date of Creation: Tuesday, December 1, 2026;
 })();
 
 /* go up button end */
+
+/* rate your visit */
+
+(() => {
+	"use strict";
+
+	const MAX_COMMENT = 500;
+	const DONE_KEY = "island-spice-rated"; // remembers on this device that a rating was sent
+
+	const init = () => {
+		const box = document.querySelector("[data-rv]");
+		if (!box) return;
+
+		const steps = box.querySelectorAll("[data-rv-step]");
+		const form = box.querySelector("form[data-rv-step='rate']");
+		const stars = Array.from(box.querySelectorAll(".rv-star"));
+		const inputs = Array.from(box.querySelectorAll(".rv-star-input"));
+		const word = box.querySelector("[data-rv-word]");
+		const comment = box.querySelector("[data-rv-comment]");
+		const count = box.querySelector("[data-rv-count]");
+		const error = box.querySelector("[data-rv-error]");
+		const google = box.querySelector("[data-rv-google]");
+
+		/* show one step, hide the rest, move focus to it */
+		const show = (name, focus = true) => {
+			steps.forEach((step) => { step.hidden = step.dataset.rvStep !== name; });
+			const current = box.querySelector(`[data-rv-step='${name}']`);
+			if (!focus || !current) return;
+			const target = name === "rate" ? (inputs.find((i) => i.checked) || inputs[0]) : current;
+			if (target) target.focus({ preventScroll: true });
+		};
+
+		box.querySelectorAll("[data-rv-go]").forEach((btn) => {
+			btn.addEventListener("click", () => show(btn.dataset.rvGo));
+		});
+
+		/* stars: fill up to the hovered or picked star */
+		const picked = () => {
+			const on = inputs.find((i) => i.checked);
+			return on ? Number(on.value) : 0;
+		};
+
+		const paint = (value) => {
+			stars.forEach((star, i) => star.classList.toggle("is-on", i < value));
+			const label = value ? stars[value - 1].dataset.word : "Tap a star";
+			word.textContent = label;
+			word.classList.toggle("is-set", value > 0);
+		};
+
+		stars.forEach((star, i) => {
+			star.addEventListener("mouseenter", () => paint(i + 1));
+		});
+		box.querySelector("[data-rv-stars]").addEventListener("mouseleave", () => paint(picked()));
+		inputs.forEach((input) => {
+			input.addEventListener("change", () => {
+				paint(picked());
+				error.hidden = true;
+			});
+		});
+
+		/* comment counter */
+		const updateCount = () => {
+			count.textContent = `${comment.value.length} / ${MAX_COMMENT}`;
+		};
+		comment.addEventListener("input", updateCount);
+		updateCount();
+
+		const thank = (value) => {
+			if (google) google.hidden = !(value >= 4 && (google.getAttribute("href") !== "#" || form.hasAttribute("data-rv-demo")));
+			show("thanks");
+		};
+
+		/* send */
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const value = picked();
+
+			if (!value) {
+				error.textContent = "Please pick from 1 to 5 stars.";
+				error.hidden = false;
+				inputs[0].focus();
+				return;
+			}
+
+			const button = form.querySelector("button[type='submit']");
+			button.disabled = true;
+
+			try {
+				/* design placeholder: until rate.php exists, skip the request */
+				if (!form.hasAttribute("data-rv-demo")) {
+					const res = await fetch(form.action, {
+						method: "POST",
+						body: new FormData(form),
+						headers: { "Accept": "application/json" }
+					});
+					if (!res.ok) throw new Error(String(res.status));
+				}
+
+				if (!form.hasAttribute("data-rv-demo")) {
+					try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (err) { /* private mode */ }
+				}
+				thank(value);
+			} catch (err) {
+				error.textContent = "Sorry, that didn't go through. Please try again in a moment.";
+				error.hidden = false;
+			} finally {
+				button.disabled = false;
+			}
+		});
+
+		/* already rated on this device in the last day: go straight to thank you */
+		try {
+			const at = Number(localStorage.getItem(DONE_KEY));
+			if (at && Date.now() - at < 24 * 60 * 60 * 1000) {
+				show("thanks", false);
+			}
+		} catch (err) { /* private mode */ }
+	};
+
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", init);
+	} else {
+		init();
+	}
+})();
+
+/* rate your visit end */
