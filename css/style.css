@@ -3358,6 +3358,535 @@ body.stripe-is-hidden #site-header
 
 /* shisha corner responsive end */
 
+/* rate your visit */
+
+.rate-visit
+{
+	padding: 100px 0 110px;
+	background: var(--white);
+	color: var(--black);
+}
+
+.rate-visit .container
+{
+	width: 100%;
+	max-width: 1300px;
+	margin: 0 auto;
+	padding: 0 40px;
+
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	align-items: start;	/* top-aligned so the heading stays put when the panel grows */
+	gap: clamp(36px, 6vw, 96px);
+}
+
+/* left: heading */
+.rv-title
+{
+	margin-bottom: 16px;
+
+	font-family: var(--font-body);
+	font-size: clamp(2.2rem, 5vw, 3.8rem);
+	font-weight: 900;
+	line-height: 1.05;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	color: var(--green);
+}
+
+.rv-intro
+{
+	max-width: 460px;
+	font-size: 1.1rem;
+	line-height: 1.7;
+	color: var(--muted-on-cream);
+}
+
+/* guest score */
+.rv-score
+{
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: 36px;
+	padding-top: 28px;
+	border-top: 1px solid var(--border-light);
+}
+
+.rv-score-number
+{
+	font-family: var(--font-body);
+	font-size: 3.4rem;
+	font-weight: 900;
+	line-height: 1;
+	color: var(--green);
+}
+
+.rv-score-text
+{
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* five stars filled to the score: a star mask over a flat green bar sized by --score */
+.rv-score-stars
+{
+	--star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E");
+	display: block;
+	width: 120px;
+	height: 24px;
+	position: relative;
+	background: var(--border-light);
+	-webkit-mask: var(--star) left center / 24px 24px repeat-x;
+	mask: var(--star) left center / 24px 24px repeat-x;
+}
+
+/* the green part, as wide as the score */
+.rv-score-stars::before
+{
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: calc(var(--score) / 5 * 100%);
+	background: var(--green);
+}
+
+.rv-score-count
+{
+	font-size: 0.98rem;
+	color: var(--muted-on-cream);
+}
+
+/* right: cream panel */
+.rv-panel
+{
+	padding: clamp(28px, 4vw, 52px);
+	border: 1px solid var(--border-light);
+	background: var(--cream);
+}
+
+.rv-step[hidden]
+{
+	display: none;
+}
+
+.rv-step
+{
+	animation: rv-in 0.35s ease;
+}
+
+.rv-step:focus
+{
+	outline: none;
+}
+
+@keyframes rv-in
+{
+	from { opacity: 0; translate: 0 8px; }
+	to { opacity: 1; translate: 0 0; }
+}
+
+.rv-question
+{
+	margin-bottom: 20px;
+	padding: 0;
+
+	font-family: var(--font-body);
+	font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--green);
+}
+
+.rv-choices,
+.rv-actions
+{
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 32px;
+}
+
+/* text links (also used on buttons) */
+.rv-link
+{
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+
+	color: var(--green);
+	font-family: var(--font-body);
+	font-size: 1.05rem;
+	font-weight: 700;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.rv-link::after
+{
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 8px;
+	height: 2px;
+	background: currentColor;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.3s ease;
+}
+
+.rv-link:hover::after
+{
+	transform: scaleX(1);
+}
+
+.rv-link i
+{
+	font-size: 0.85rem;
+	transition: transform 0.3s ease;
+}
+
+.rv-link:hover i
+{
+	transform: translateX(3px);
+}
+
+.rv-link--quiet
+{
+	color: var(--muted-on-cream);
+	font-weight: 500;
+}
+
+.rv-link:focus-visible
+{
+	outline: 3px solid var(--green);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.rv-link[hidden]
+{
+	display: none;
+}
+
+/* stars */
+.rv-stars-field
+{
+	margin: 0 0 28px;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.rv-stars
+{
+	display: flex;
+	gap: 6px;
+}
+
+/* the radio itself is hidden; its label is the star */
+.rv-star-input
+{
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.rv-star
+{
+	--star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E");
+	--star-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E");
+	position: relative;
+	display: block;
+	width: 48px;
+	height: 48px;
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+/* outline star */
+.rv-star::before,
+.rv-star::after
+{
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.rv-star::before
+{
+	background: var(--green);
+	-webkit-mask: var(--star-line) center / contain no-repeat;
+	mask: var(--star-line) center / contain no-repeat;
+}
+
+/* solid star, shown when on */
+.rv-star::after
+{
+	background: var(--green);
+	-webkit-mask: var(--star) center / contain no-repeat;
+	mask: var(--star) center / contain no-repeat;
+	transform: scale(0);
+	transition: transform 0.2s ease;
+}
+
+.rv-star.is-on::after
+{
+	transform: scale(1);
+}
+
+.rv-star:hover
+{
+	transform: scale(1.08);
+}
+
+.rv-star-input:focus-visible + .rv-star
+{
+	outline: 3px solid var(--green);
+	outline-offset: 2px;
+	border-radius: 8px;
+}
+
+.rv-star-word
+{
+	min-height: 1.5em;
+	margin-top: 10px;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--muted-on-cream);
+}
+
+.rv-star-word.is-set
+{
+	color: var(--green);
+}
+
+/* text for screen readers only */
+.rv-sr
+{
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* fields */
+.rv-field
+{
+	position: relative;
+	margin-bottom: 20px;
+}
+
+.rv-label
+{
+	display: block;
+	margin-bottom: 8px;
+	font-size: 0.98rem;
+	font-weight: 600;
+	color: var(--green);
+}
+
+.rv-optional
+{
+	font-weight: 400;
+	color: var(--muted-on-cream);
+}
+
+.rv-input
+{
+	width: 100%;
+	padding: 12px 16px;
+	border: 1px solid var(--border-light);
+	
+	background: var(--white);
+	color: var(--black);
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.5;
+	transition: border-color 0.2s ease;
+}
+
+.rv-input:hover
+{
+	border-color: #CDBFA8;
+}
+
+.rv-input:focus
+{
+	outline: none;
+	border-color: var(--green);
+	box-shadow: 0 0 0 3px rgba(0, 55, 28, 0.15);
+}
+
+.rv-textarea
+{
+	min-height: 120px;
+	resize: vertical;
+}
+
+.rv-count
+{
+	display: block;
+	margin-top: 6px;
+	text-align: right;
+	font-size: 0.85rem;
+	color: var(--muted-on-cream);
+}
+
+/* honeypot: off screen, never seen by people */
+.rv-hp
+{
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.rv-error
+{
+	margin-bottom: 12px;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--black);
+}
+
+.rv-error[hidden]
+{
+	display: none;
+}
+
+.rv-actions
+{
+	margin-top: 8px;
+}
+
+/* thank you and not yet */
+.rv-done-mark
+{
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 18px;
+	border-radius: 50%;
+	background: var(--green);
+	color: var(--cream);
+	font-size: 1.3rem;
+}
+
+.rv-done .rv-question
+{
+	margin-bottom: 10px;
+}
+
+.rv-done-text
+{
+	margin-bottom: 18px;
+	font-size: 1.05rem;
+	line-height: 1.7;
+	color: var(--muted-on-cream);
+}
+
+.rv-back
+{
+	margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+	.rv-step,
+	.rv-star,
+	.rv-star::after,
+	.rv-link::after,
+	.rv-link i
+	{
+		animation: none;
+		transition: none;
+	}
+}
+
+/* rate your visit end */
+
+/* rate your visit responsive */
+
+@media (max-width: 900px)
+{
+	.rate-visit .container
+	{
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 768px)
+{
+	.rate-visit
+	{
+		padding: 80px 0 90px;
+	}
+
+	.rate-visit .container
+	{
+		padding: 0 24px;
+	}
+}
+
+@media (max-width: 480px)
+{
+	.rate-visit
+	{
+		padding: 60px 0 70px;
+	}
+
+	.rate-visit .container
+	{
+		padding: 0 16px;
+	}
+
+	.rv-intro
+	{
+		font-size: 1rem;
+	}
+
+	.rv-score-number
+	{
+		font-size: 2.8rem;
+	}
+
+	.rv-stars
+	{
+		justify-content: space-between;
+		max-width: 280px;
+	}
+
+	.rv-star
+	{
+		width: 44px;
+		height: 44px;
+	}
+
+	.rv-choices,
+	.rv-actions
+	{
+		gap: 4px 24px;
+	}
+}
+
+/* rate your visit responsive end */
+
 /* footer */
 
 .ft
