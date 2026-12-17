@@ -5782,7 +5782,7 @@ a.ft-item:hover
 	border-radius: 999px;
 
 	background: var(--cream-deep);
-	color: var(--orange-text);
+	color: var(--green);
 	font-size: 0.98rem;
 	font-weight: 600;
 }
@@ -5898,6 +5898,14 @@ a.ft-item:hover
 	color: var(--green);
 }
 
+.food-group-title::after
+{
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: var(--border-light);
+}
+
 /* dishes: two columns */
 .dish-list
 {
@@ -5950,12 +5958,45 @@ a.ft-item:hover
 .dish-price
 {
 	flex-shrink: 0;
-	color: var(--orange-text);
+	color: var(--green);
 	font-family: var(--font-body);
 	font-size: 1.14rem;
 	font-weight: 800;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
+}
+
+/* drinks with more than one price (spirits: shot, double, bottle; wines: bottle) */
+.dish-list--sizes
+{
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.dish-prices
+{
+	flex-shrink: 0;
+	display: flex;
+	gap: 22px;
+}
+
+.dish-prices .dish-price
+{
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	min-width: 52px;
+	line-height: 1.15;
+}
+
+/* small "Shot" / "Double" / "Bottle" label above each price */
+.dish-price-label
+{
+	margin-bottom: 2px;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--muted-on-cream);
 }
 
 @media (hover: hover)
@@ -6170,9 +6211,51 @@ a.ft-item:hover
 	{
 		font-size: 1rem;
 	}
+
+	.dish-prices
+	{
+		gap: 14px;
+	}
+
+	.dish-prices .dish-price
+	{
+		min-width: 44px;
+	}
+
+	/* shot / double / bottle prices drop under the drink name (single bottle prices stay on the row) */
+	.dish-list--sizes .dish-row--sizes
+	{
+		flex-wrap: wrap;
+		row-gap: 4px;
+	}
+
+	.dish-list--sizes .dish-row--sizes .dish-name
+	{
+		flex: 1;
+	}
+
+	.dish-list--sizes .dish-row--sizes .dish-leader
+	{
+		display: none;
+	}
+
+	.dish-list--sizes .dish-row--sizes .dish-prices
+	{
+		flex-basis: 100%;
+		justify-content: flex-start;
+		gap: 18px;
+		padding-left: 74px;
+	}
+
+	.dish-list--sizes .dish-row--sizes .dish-prices .dish-price
+	{
+		align-items: flex-start;
+		min-width: 0;
+	}
 }
 
 /* food menu responsive end */
+
 
 /* drinks menu */
 
