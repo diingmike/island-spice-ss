@@ -1622,6 +1622,18 @@ body.stripe-is-hidden #site-header
 
 /* menu overview */
 
+/*
+	Colors (all from the :root in root-colors.css). No icons in this section.
+	- section: cream
+	- title: green, Outfit 900 like the hero
+	- buttons: solid green with cream text, and a green outline button
+	- cards: white with a border-light edge, photo on top
+	- price: green pill with cream text
+	- dishes: deep cream tags with green text
+	- link: green, underlined on hover
+	- "also on the menu": green outline pills under the cards (sides, bottle service, shisha)
+*/
+
 .menu-overview
 {
 	padding: 100px 0 110px;
@@ -1783,7 +1795,7 @@ body.stripe-is-hidden #site-header
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: 12px;
-	margin-bottom: 15px;
+	margin-bottom: 4px;
 }
 
 .menu-card-title
@@ -1798,14 +1810,14 @@ body.stripe-is-hidden #site-header
 .menu-card-price
 {
 	flex-shrink: 0;
-	padding: 5px 10px;
+	padding: 5px 12px;
 	border-radius: 999px;
 
-	background: var(--orange-text);
-	color: var(--white);
+	background: var(--green);
+	color: var(--cream);
 	font-family: var(--font-body);
 	font-size: 0.82rem;
-	font-weight: 300;
+	font-weight: 700;
 	white-space: nowrap;
 }
 
@@ -1855,7 +1867,7 @@ body.stripe-is-hidden #site-header
 	font-size: 1rem;
 	font-weight: 700;
 	text-decoration: none;
-	text-underline-offset: 10px;
+	text-underline-offset: 5px;
 }
 
 .menu-link:hover
@@ -1876,6 +1888,7 @@ body.stripe-is-hidden #site-header
 	.menu-card:hover
 	{
 		transform: translateY(-6px);
+		border-color: var(--green);
 		box-shadow: 0 22px 44px rgba(0, 36, 18, 0.14);
 	}
 
@@ -1885,74 +1898,61 @@ body.stripe-is-hidden #site-header
 	}
 }
 
-/* orange full menu button and card links, with a right arrow */
-.menu-btn--outline
+/* "also on the menu" links under the cards: small green outline pills */
+.menu-more
 {
-	border-color: var(--orange);
-	color: var(--orange);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 12px 18px;
+	margin-top: 44px;
 }
 
-.menu-btn--outline:hover
+.menu-more-label
 {
-	background: var(--orange);
-	border-color: var(--orange);
+	color: var(--muted-on-cream);
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.menu-more-list
+{
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.menu-more-list a
+{
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 8px 18px;
+	border-radius: 999px;
+	border: 1.5px solid var(--green);
+
 	color: var(--green);
+	font-family: var(--font-body);
+	font-size: 0.95rem;
+	font-weight: 600;
+	transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.menu-link
+.menu-more-list a:hover
 {
-	display: inline-block;
-	line-height: 44px;
-	color: var(--orange);
+	background: var(--green);
+	color: var(--cream);
 }
 
-.menu-btn--outline::after,
-.menu-link::after
+.menu-more-list a:focus-visible
 {
-	content: "\f061";
-	font-family: "Font Awesome 6 Free";
-	font-weight: 900;
-	font-size: 0.8em;
-}
-
-.menu-link::after
-{
-	padding-left: 8px;
-}
-
-.menu-link:focus-visible
-{
-	outline-color: var(--orange);
-}
-
-.menu-link
-{
-	position: relative;
-	text-decoration: none;
-}
-
-.menu-link:hover
-{
-	text-decoration: none;
-}
-
-/* one continuous line under the text and the arrow */
-.menu-link::before
-{
-	content: "";
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 9px;
-	height: 1.5px;
-	background: currentColor;
-	opacity: 0;
-	transition: opacity 0.25s ease;
-}
-
-.menu-link:hover::before
-{
-	opacity: 1;
+	outline: 3px solid var(--green);
+	outline-offset: 3px;
 }
 
 /* menu overview end */
@@ -2032,6 +2032,11 @@ body.stripe-is-hidden #site-header
 		margin-bottom: 40px;
 	}
 
+	.menu-more
+	{
+		margin-top: 36px;
+	}
+
 	.menu-cards
 	{
 		gap: 20px;
@@ -2102,6 +2107,11 @@ body.stripe-is-hidden #site-header
 		text-align: center;
 	}
 
+	.menu-card
+	{
+		border-radius: 16px;
+	}
+
 	.menu-card-title
 	{
 		font-size: 1.25rem;
@@ -2109,6 +2119,7 @@ body.stripe-is-hidden #site-header
 }
 
 /* menu overview responsive end */
+
 
 /* events overview, homepage "What's On" */
 
@@ -5782,7 +5793,7 @@ a.ft-item:hover
 	border-radius: 999px;
 
 	background: var(--cream-deep);
-	color: var(--green);
+	color: var(--orange-text);
 	font-size: 0.98rem;
 	font-weight: 600;
 }
@@ -5898,14 +5909,6 @@ a.ft-item:hover
 	color: var(--green);
 }
 
-.food-group-title::after
-{
-	content: "";
-	flex: 1;
-	height: 1px;
-	background: var(--border-light);
-}
-
 /* dishes: two columns */
 .dish-list
 {
@@ -5958,7 +5961,7 @@ a.ft-item:hover
 .dish-price
 {
 	flex-shrink: 0;
-	color: var(--green);
+	color: var(--orange-text);
 	font-family: var(--font-body);
 	font-size: 1.14rem;
 	font-weight: 800;
