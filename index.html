@@ -160,7 +160,7 @@
 					<!--event: christmas eve party-->
 					<article class = "poster" data-until = "2026-12-25T00:00:00+02:00">
 						<a href = "events.html?christmas-eve" class = "poster-frame">
-							<img src = "images/christmas-eve.jpg" alt = "Poster for the Christmas Eve Party at Island Spice, 24 December from 6 pm" width = "800" height = "919" />
+							<img src = "images/dj-booth.jpg" alt = "Poster for the Christmas Eve Party at Island Spice, 24 December from 6 pm" width = "800" height = "919" />
 						</a>
 						<div class = "poster-caption">
 							<span class = "poster-tag"> Next up </span>
@@ -197,7 +197,7 @@
 		</section>
 		<!--hero end-->
 
-		<!--menu overview-->
+				<!--menu overview-->
 		<section class = "menu-overview" id = "menu-overview" aria-labelledby = "menu-title">
 			<div class = "container">
 
@@ -205,7 +205,7 @@
 				<div class = "menu-head reveal">
 					<div class = "menu-head-text">
 						<h2 class = "menu-title" id = "menu-title"> Our Menu </h2>
-						<p class = "menu-intro"> Caribbean classics, South Sudanese favourites, fresh juices and cocktails from the bar. Dine in with us or order to your door. Prices are in USD. </p>
+						<p class = "menu-intro"> Full breakfasts, Caribbean classics, steaks, South Sudanese favourites, fresh juices and a full bar. Dine in with us or order to your door. Prices are in USD. </p>
 					</div>
 
 					<div class = "menu-head-actions">
@@ -217,225 +217,242 @@
 				</div>
 				<!--heading end-->
 
-				<!--category cards (photo, price, a few dishes, link to the menu page). Prices are the lowest on the printed menu-->
+				<!--category cards (photo, starting price, a few dishes, link to that part of the menu page). Built from the Dec 17 menu spreadsheet: "From" = the lowest price in that part of menu.html-->
 				<div class = "menu-cards">
+
+					<!--breakfast-->
+					<article class = "menu-card reveal">
+						<div class = "menu-card-photo">
+							<img src = "images/food-categories/breakfast/english-breakfast/french-toast.jpg" alt = "" loading = "lazy" />
+						</div>
+
+						<div class = "menu-card-body">
+							<div class = "menu-card-head">
+								<h3 class = "menu-card-title"> Breakfast </h3>
+								<span class = "menu-card-price"> From $4 </span>
+							</div>
+							<p class = "menu-card-sub"> English, African and sweet </p>
+							<ul class = "menu-list">
+								<li> Full English breakfast </li>
+								<li> Pancakes with honey </li>
+								<li> French toast </li>
+								<li> Chapati &amp; beans </li>
+								<li> Mandazi &amp; tea </li>
+								<li> African breakfast platter </li>
+							</ul>
+							<a href = "menu.html#breakfast" class = "menu-link"> Breakfast menu </a>
+						</div>
+					</article>
 
 					<!--caribbean kitchen-->
 					<article class = "menu-card reveal">
 						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/caribbean-kitchen.jpg" alt = "" loading = "lazy" />
+							<img src = "images/food-categories/caribbean-kitchen/curry-dishes/chicken-curry.jpg" alt = "" loading = "lazy" />
 						</div>
 
 						<div class = "menu-card-body">
 							<div class = "menu-card-head">
 								<h3 class = "menu-card-title"> Caribbean kitchen </h3>
-								<span class = "menu-card-price"> From USD 5 </span>
+								<span class = "menu-card-price"> From $5 </span>
 							</div>
-							<p class = "menu-card-sub"> Starters, mains and grilled fish </p>
+							<p class = "menu-card-sub"> Curries, jerk and roasts </p>
 							<ul class = "menu-list">
-								<li> Jamaican oxtail </li>
+								<li> Jamaican oxtail stew </li>
 								<li> Jerk chicken </li>
 								<li> Goat curry </li>
 								<li> Jamaican beef patties </li>
 								<li> Grilled jerk tilapia </li>
-								<li> Honey garlic wings </li>
+								<li> Caribbean BBQ jerk wings </li>
 							</ul>
-							<a href = "menu.html?lunch-and-dinner" class = "menu-link"> Caribbean menu </a>
+							<a href = "menu.html#caribbean-kitchen" class = "menu-link"> Caribbean menu </a>
 						</div>
 					</article>
 
-					<!--burgers, pizza &amp; tacos-->
+					<!--steaks &amp; sizzlers-->
 					<article class = "menu-card reveal">
 						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/burgers-and-pizzas.jpg" alt = "" loading = "lazy" />
+							<img src = "images/food-categories/steaks-and-sizzlers/premium-steaks/beef-steak.jpg" alt = "" loading = "lazy" />
 						</div>
 
 						<div class = "menu-card-body">
 							<div class = "menu-card-head">
-								<h3 class = "menu-card-title"> Burgers, pizzas &amp; tacos </h3>
-								<span class = "menu-card-price"> From USD 6 </span>
+								<h3 class = "menu-card-title"> Steaks &amp; sizzlers </h3>
+								<span class = "menu-card-price"> From $12 </span>
 							</div>
-							<p class = "menu-card-sub"> Plus sandwiches </p>
+							<p class = "menu-card-sub"> Off the grill, served sizzling </p>
+							<ul class = "menu-list">
+								<li> Rib-eye steak </li>
+								<li> T-bone steak </li>
+								<li> Pepper steak </li>
+								<li> Mushroom steak </li>
+								<li> Mixed grill sizzling </li>
+								<li> Chicken sizzling </li>
+							</ul>
+							<a href = "menu.html#grill-and-steaks" class = "menu-link"> Steaks and sizzlers </a>
+						</div>
+					</article>
+
+					<!--burgers &amp; pizza-->
+					<article class = "menu-card reveal">
+						<div class = "menu-card-photo">
+							<img src = "images/food-categories/burgers-and-pizza/burgers/beef-burger.jpg" alt = "" loading = "lazy" />
+						</div>
+
+						<div class = "menu-card-body">
+							<div class = "menu-card-head">
+								<h3 class = "menu-card-title"> Burgers &amp; pizza </h3>
+								<span class = "menu-card-price"> From $6 </span>
+							</div>
+							<p class = "menu-card-sub"> Plus sandwiches, wraps and tacos </p>
 							<ul class = "menu-list">
 								<li> Jerk beef burger </li>
-								<li> Double cheese burger </li>
+								<li> Double cheeseburger </li>
 								<li> Island Spice special pizza </li>
-								<li> Jerk chicken pizza </li>
-								<li> Beef tacos </li>
-								<li> Tuna sandwich </li>
+								<li> Mexicano pizza </li>
+								<li> Chicken Caesar wrap </li>
+								<li> Fish tacos </li>
 							</ul>
-							<a href = "menu.html?lunch-and-dinner" class = "menu-link"> Burgers and pizzas </a>
+							<a href = "menu.html#burgers-and-pizza" class = "menu-link"> Burgers and pizza </a>
+						</div>
+					</article>
+
+					<!--pasta, soups &amp; salads-->
+					<article class = "menu-card reveal">
+						<div class = "menu-card-photo">
+							<img src = "images/food-categories/pasta-soups-and-salads/pasta/lasagna.jpg" alt = "" loading = "lazy" />
+						</div>
+
+						<div class = "menu-card-body">
+							<div class = "menu-card-head">
+								<h3 class = "menu-card-title"> Pasta, soups &amp; salads </h3>
+								<span class = "menu-card-price"> From $5 </span>
+							</div>
+							<p class = "menu-card-sub"> Light or filling </p>
+							<ul class = "menu-list">
+								<li> Lasagna </li>
+								<li> Chicken Alfredo </li>
+								<li> Seafood pasta </li>
+								<li> Hangover soup </li>
+								<li> Goat soup </li>
+								<li> Greek salad </li>
+							</ul>
+							<a href = "menu.html#pasta-soups-and-salads" class = "menu-link"> Pasta, soups and salads </a>
 						</div>
 					</article>
 
 					<!--local food-->
 					<article class = "menu-card reveal">
 						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/local-food.jpg" alt = "" loading = "lazy" />
+							<img src = "images/food-categories/local-food/fasolia.jpg" alt = "" loading = "lazy" />
 						</div>
 
 						<div class = "menu-card-body">
 							<div class = "menu-card-head">
 								<h3 class = "menu-card-title"> Local food </h3>
-								<span class = "menu-card-price"> From USD 3 </span>
+								<span class = "menu-card-price"> From $3 </span>
 							</div>
 							<p class = "menu-card-sub"> South Sudanese favourites </p>
 							<ul class = "menu-list">
-								<li> Kombo laham </li>
-								<li> Shorba laham </li>
-								<li> Kudura mofuruk </li>
-								<li> Bamia tabik </li>
-								<li> Wal wal </li>
-								<li> Foul masri </li>
+								<li> Kombo Laham </li>
+								<li> Shorba Laham </li>
+								<li> Kudura Mofuruk </li>
+								<li> Bamia Tabik </li>
+								<li> Wal Wal </li>
+								<li> Foul Masri </li>
 							</ul>
-							<a href = "menu.html" class = "menu-link"> Local food menu </a>
+							<a href = "menu.html#local-food" class = "menu-link"> Local food menu </a>
 						</div>
 					</article>
 
-					<!--coffee &amp; tea-->
+					<!--desserts-->
 					<article class = "menu-card reveal">
 						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/coffee-and-tea.jpg" alt = "" loading = "lazy" />
+							<img src = "images/food-categories/dessert/ice-cream.jpg" alt = "" loading = "lazy" />
 						</div>
 
 						<div class = "menu-card-body">
 							<div class = "menu-card-head">
-								<h3 class = "menu-card-title"> Coffee &amp; tea </h3>
-								<span class = "menu-card-price"> From USD 2 </span>
+								<h3 class = "menu-card-title"> Desserts </h3>
+								<span class = "menu-card-price"> From $5 </span>
 							</div>
-							<p class = "menu-card-sub"> Hot and iced </p>
+							<p class = "menu-card-sub"> Something sweet to finish </p>
 							<ul class = "menu-list">
-								<li> Jamaican special tea </li>
+								<li> Cheesecake </li>
+								<li> Chocolate mousse </li>
+								<li> Brownie </li>
+								<li> Waffles </li>
+								<li> Banana split </li>
+								<li> Ice cream </li>
+							</ul>
+							<a href = "menu.html#desserts" class = "menu-link"> Desserts </a>
+						</div>
+					</article>
+
+					<!--coffee, juices &amp; shakes-->
+					<article class = "menu-card reveal">
+						<div class = "menu-card-photo">
+							<img src = "images/drinks-category/non-alcoholic/coffee-and-tea/black-coffee.jpg" alt = "" loading = "lazy" />
+						</div>
+
+						<div class = "menu-card-body">
+							<div class = "menu-card-head">
+								<h3 class = "menu-card-title"> Coffee, juices &amp; shakes </h3>
+								<span class = "menu-card-price"> From $1 </span>
+							</div>
+							<p class = "menu-card-sub"> Hot, fresh and blended </p>
+							<ul class = "menu-list">
 								<li> Dawa tea </li>
-								<li> Masala tea </li>
 								<li> Cappuccino </li>
-								<li> Caffe latte </li>
-								<li> Iced Americano </li>
-							</ul>
-							<a href = "menu.html?drinks" class = "menu-link"> Coffee and tea </a>
-						</div>
-					</article>
-
-					<!--juices &amp; shakes-->
-					<article class = "menu-card reveal">
-						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/juices-and-shakes.jpg" alt = "" loading = "lazy" />
-						</div>
-
-						<div class = "menu-card-body">
-							<div class = "menu-card-head">
-								<h3 class = "menu-card-title"> Juices &amp; shakes </h3>
-								<span class = "menu-card-price"> From USD 5 </span>
-							</div>
-							<p class = "menu-card-sub"> Fresh every day </p>
-							<ul class = "menu-list">
-								<li> Mango </li>
-								<li> Passion </li>
-								<li> Jamaican lemonade </li>
+								<li> Mango juice </li>
+								<li> Strawberry smoothie </li>
+								<li> Oreo milkshake </li>
 								<li> Virgin mojito </li>
-								<li> Avocado shake </li>
-								<li> Strawberry shake </li>
 							</ul>
-							<a href = "menu.html?drinks" class = "menu-link"> Juices and shakes </a>
+							<a href = "menu.html#drinks" class = "menu-link"> Drinks menu </a>
 						</div>
 					</article>
 
-					<!--cocktails &amp; shooters-->
+					<!--cocktails &amp; bar-->
 					<article class = "menu-card reveal">
 						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/cocktails-and-shooters.jpg" alt = "" loading = "lazy" />
+							<img src = "images/drinks-category/alcoholic/wines/white-wine-glass.jpg" alt = "" loading = "lazy" />
 						</div>
 
 						<div class = "menu-card-body">
 							<div class = "menu-card-head">
-								<h3 class = "menu-card-title"> Cocktails &amp; shooters </h3>
-								<span class = "menu-card-price"> From USD 3 </span>
+								<h3 class = "menu-card-title"> Cocktails &amp; bar </h3>
+								<span class = "menu-card-price"> From $3 </span>
 							</div>
-							<p class = "menu-card-sub"> From the bar </p>
+							<p class = "menu-card-sub"> Cocktails, beers, wines and spirits </p>
 							<ul class = "menu-list">
 								<li> Island breeze </li>
-								<li> Jamaican rum punch </li>
-								<li> Mojito </li>
-								<li> Pina colada </li>
-								<li> Long Island </li>
-								<li> Baby Guinness </li>
+								<li> Long Island iced tea </li>
+								<li> Paloma </li>
+								<li> Tusker Lager </li>
+								<li> Hennessy VSOP </li>
+								<li> Don Julio 1942 </li>
 							</ul>
-							<a href = "menu.html?alcoholic" class = "menu-link"> Bar menu </a>
-						</div>
-					</article>
-
-					<!--beers &amp; ciders (new: add the starting price in .menu-card-price)-->
-					<article class = "menu-card reveal">
-						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/beers-and-ciders.jpg" alt = "" loading = "lazy" />
-						</div>
-
-						<div class = "menu-card-body">
-							<div class = "menu-card-head">
-								<h3 class = "menu-card-title"> Beers &amp; ciders </h3>
-								<!--<span class = "menu-card-price"> From $0 </span>-->
-							</div>
-							<p class = "menu-card-sub"> Lagers and ciders </p>
-							<ul class = "menu-list">
-								<li> Tusker lager </li>
-								<li> Tusker cider </li>
-								<li> Heineken </li>
-								<li> White Cap </li>
-								<li> Savanna dry </li>
-							</ul>
-							<a href = "menu.html?alcoholic" class = "menu-link"> Beers and ciders </a>
-						</div>
-					</article>
-
-					<!--wines (new: add the starting price in .menu-card-price)-->
-					<article class = "menu-card reveal">
-						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/wines.jpg" alt = "" loading = "lazy" />
-						</div>
-
-						<div class = "menu-card-body">
-							<div class = "menu-card-head">
-								<h3 class = "menu-card-title"> Wines </h3>
-								<!--<span class = "menu-card-price"> From $0 </span>-->
-							</div>
-							<p class = "menu-card-sub"> From the wine list </p>
-							<ul class = "menu-list">
-								<li> Uneori moscato rose </li>
-								<li> Cabernet Sauvignon </li>
-								<li> Merlot </li>
-								<li> Nederburg </li>
-							</ul>
-							<a href = "menu.html?alcoholic" class = "menu-link"> Wine list </a>
-						</div>
-					</article>
-
-					<!--spirits &amp; liquor (new: add the starting price in .menu-card-price)-->
-					<article class = "menu-card reveal">
-						<div class = "menu-card-photo">
-							<img src = "images/menu-overview/spirits-and-liquor.jpg" alt = "" loading = "lazy" />
-						</div>
-
-						<div class = "menu-card-body">
-							<div class = "menu-card-head">
-								<h3 class = "menu-card-title"> Spirits &amp; liquor </h3>
-								<!--<span class = "menu-card-price"> From $0 </span>-->
-							</div>
-							<p class = "menu-card-sub"> Whiskey, tequila and rum </p>
-							<ul class = "menu-list">
-								<li> Jack Daniel's </li>
-								<li> Don Julio </li>
-								<li> Bacardi </li>
-							</ul>
-							<a href = "menu.html?alcoholic" class = "menu-link"> Spirits </a>
+							<a href = "menu.html#alcoholic" class = "menu-link"> Bar menu </a>
 						</div>
 					</article>
 
 				</div>
 				<!--category cards end-->
 
+				<!--the rest of the menu page, as small links under the cards-->
+				<div class = "menu-more reveal">
+					<span class = "menu-more-label"> Also on the menu </span>
+					<ul class = "menu-more-list">
+						<li> <a href = "menu.html#sides"> Sides </a> </li>
+						<li> <a href = "menu.html#tequila-bottle-service"> Bottle service </a> </li>
+						<li> <a href = "menu.html#shisha"> Shisha </a> </li>
+					</ul>
+				</div>
+
 			</div>
 		</section>
 		<!--menu overview end-->
+
 
 		<!--events overview ("What's On")-->
 		<section class = "eo" id = "events-overview" aria-labelledby = "eo-title">
@@ -505,12 +522,12 @@
 					<li class = "eo-week reveal" data-eo-event data-day = "wed" data-time = "16:00">
 						<a href = "events.html#recurring" class = "eo-week-link">
 							<span class = "eo-week-poster">
-								<img src = "images/events/rnb-spice.jpg" alt = "Poster for R&amp;B Spice" width = "800" height = "1000" loading = "lazy" data-eo-img />
+								<img src = "images/events/rnb-and-spice.jpg" alt = "Poster for R&amp;B Spice" width = "800" height = "1000" loading = "lazy" data-eo-img />
 								<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> R&amp;B Spice </span> </span>
 							</span>
 							<span class = "eo-week-body">
 								<span class = "eo-week-day"> Wednesdays </span>
-								<span class = "eo-week-name" data-eo-name> R&amp;B Spice </span>
+								<span class = "eo-week-name" data-eo-name> RNB &amp; Spice </span>
 								<span class = "eo-week-dj" data-eo-dj> DJ Genius </span>
 								<span class = "eo-week-flag"> Next up </span>
 							</span>
@@ -521,7 +538,7 @@
 					<li class = "eo-week reveal" data-eo-event data-day = "thu" data-time = "16:00">
 						<a href = "events.html#recurring" class = "eo-week-link">
 							<span class = "eo-week-poster">
-								<img src = "images/events/chill-and-vibe.jpg" alt = "Poster for Chill &amp; Vibe" width = "800" height = "1000" loading = "lazy" data-eo-img />
+								<img src = "images/events/chill-and-vibe-thursdays.jpg" alt = "Poster for Chill &amp; Vibe" width = "800" height = "1000" loading = "lazy" data-eo-img />
 								<span class = "eo-poster-missing" aria-hidden = "true"> <span class = "eo-poster-missing-name"> Chill &amp; Vibe </span> </span>
 							</span>
 							<span class = "eo-week-body">
@@ -617,6 +634,7 @@
 							<li> Trivia nights </li>
 							<li> Comedy nights </li>
 							<li> Open mic </li>
+							<li> Wedding afterparty </li>
 						</ul>
 					</div>
 
@@ -638,7 +656,7 @@
 
 				<!--photo-->
 				<figure class = "sc-photo reveal">
-					<img src = "images/shisha.jpg" alt = "Shisha at Island Spice" loading = "lazy" />
+					<img src = "images/shisha-corner.jpg" alt = "Shisha at Island Spice" loading = "lazy" />
 				</figure>
 				<!--photo end-->
 
